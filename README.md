@@ -6,6 +6,8 @@ DeepSeek Chat 是一款非官方 DeepSeek Android 客户端。可以登录自己
 
 **[下载 v4.6.20 APK](https://github.com/Temeowde/deepseek-chat-android/releases/download/v4.6.20/DeepSeek-Chat-4.6.20.apk)** · [所有版本](https://github.com/Temeowde/deepseek-chat-android/releases) · [更新记录](CHANGELOG.md)
 
+> 源码版本已到 **4.7.2**（见 [CHANGELOG.md](CHANGELOG.md)），但 4.6.21 之后都没有创建 release、没有发布 APK；上面的下载链接仍指向公开版 v4.6.20。想用最新代码请自行构建。
+
 支持 Android 8.0 及以上。在侧栏底部打开设置，填写在 [DeepSeek 开放平台](https://platform.deepseek.com/api_keys) 创建的 API Key；也可以在侧栏底部的账号行登录官方账号，同步官方会话。
 
 > 登录官方账号只用于同步官方会话历史。发送消息走 DeepSeek 开放平台，需要单独配置 API Key，两者是分开的。
@@ -38,7 +40,7 @@ $env:ANDROID_SDK = 'D:\AndroidToolchain\sdk'
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-产物：`DeepSeek-Chat-<版本号>.apk`（版本号见 `web/package.json`；4.6.21/4.6.22 为本地验证版，未发布）
+产物：`DeepSeek-Chat-<版本号>.apk`（版本号见 `web/package.json`；4.6.21 之后为本地验证版，未发布 release）
 
 安装：
 
