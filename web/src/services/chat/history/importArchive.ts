@@ -381,7 +381,13 @@ export const importArchive = async (
       return
     }
     const sessionId = parseSessionPath(path)
-    if (sessionId !== null && state.index === undefined) {
+    if (sessionId !== null) {
+      /*
+       * 会话 JSON 出现在 index 之后也要导入。
+       * 以前这里要求 "index 还没读到"，导致「index 在前、会话在后」的包
+       * 整包判成结构不合法（用户看到的是"文件内容不完整"），
+       * 明明每条会话都完整。条目顺序不影响内容，交给后面的 index 对账去校验。
+       */
       await importSession(entry, sessionId)
       return
     }

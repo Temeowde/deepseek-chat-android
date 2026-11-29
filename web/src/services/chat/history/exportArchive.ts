@@ -344,6 +344,13 @@ export const exportArchive = async (
         }
       }
     }
+    /*
+     * 一条会话都没写出来时直接失败，绝不产出一个「能导入但里面什么都没有」的空包。
+     * 用户之前遇到的就是这种包导入后提示「这个归档里没有任何会话」。
+     */
+    if (index.length === 0) {
+      throw new Error('没有可导出的对话内容（选中的会话本地都没有正文）')
+    }
     await writer.add(INDEX_PATH, json(index))
     // 第二遍：图片按会话逐个读原件 → 写入 → 释放，任意时刻只驻留当前会话的图片。
     let images = 0
