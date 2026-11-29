@@ -1,7 +1,7 @@
 {
   "name": "chat-demo",
-  "version": "4.6.65",
-  "androidVersionCode": 339,
+  "version": "4.7.1",
+  "androidVersionCode": 341,
   "description": "基于 DeepSeek API 的静态聊天示例。",
   "license": "MIT",
   "private": true,
