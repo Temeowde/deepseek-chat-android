@@ -240,20 +240,21 @@ const toAssistant = (message: ChatMessage): AssistantMessage => {
 }
 
 /**
- * 按 id 排序还原消息树：父消息的 id 必须更小、角色交替、根为提问。
- * current_message_id 到根的路径为当前分支；其余节点默认选中 id 最大的子消息。
+ * 按 id 排序还原消息树：只要求父消息存在且 id 更小；不再强制「根必须是提问、角色必须交替」。
+ *
+ * 官方会话/旧导出里存在以 AI 剧情面板开头、或者连续两条 AI（思考/系统提示）的情况，
+ * 旧逻辑会直接判「消息分支已损坏」整包拒绝，结果用户明明有数据却导入不了。
+ * 这类结构对本地展示/继续聊天没有影响，允许导入后在运行时由树修复兜底。
  */
-const buildTree = (file: SessionFile): Pick<Session, 'messages' | 'rootMessageId'> => {
+const buildTree = (
+  file: SessionFile
+): Pick<Session, 'messages' | 'rootMessageId' | 'activeLeafId' | 'activeLeafSource'> => {
   const sorted = [...file.messages].sort((a, b) => a.id - b.id)
   const byId = new Map<number, Message>()
   const messages = sorted.map((message) => {
     const { id, parent_id } = message
     const parent = parent_id === null ? undefined : byId.get(parent_id)
-    if (
-      byId.has(id) ||
-      (parent_id === null ? message.role !== 'USER' : !parent) ||
-      (parent && parent.role === (message.role === 'USER' ? 'user' : 'assistant'))
-    ) {
+    if (byId.has(id) || (parent_id !== null && !parent)) {
       fail('backupInvalidBranches')
     }
     const local = message.role === 'USER' ? toUser(message) : toAssistant(message)
@@ -265,9 +266,10 @@ const buildTree = (file: SessionFile): Pick<Session, 'messages' | 'rootMessageId
     return local
   })
   if (messages.length === 0) {
-    return { messages, rootMessageId: null }
+    return { messages, rootMessageId: null, activeLeafId: null, activeLeafSource: 'imported' }
   }
   let current = byId.get(file.current_message_id) ?? fail('backupInvalidBranches')
+  const leafId = current.id
   // 当前消息就是用户停留的位置，后面即使还有消息也不继续展开。
   current.selectedChildId = undefined
   while (current.parentId) {
@@ -275,7 +277,11 @@ const buildTree = (file: SessionFile): Pick<Session, 'messages' | 'rootMessageId
     parent.selectedChildId = current.id
     current = parent
   }
-  return { messages, rootMessageId: current.id }
+  /*
+   * current_message_id 就是「用户当时停在哪」——直接作为 activeLeafId 恢复。
+   * 这样导出再导入之后，看到的仍是同一条分支，不会被「最长分支」重新挑一次。
+   */
+  return { messages, rootMessageId: current.id, activeLeafId: leafId, activeLeafSource: 'imported' }
 }
 
 /** 转换单个会话，并列出本会话目录下需要从 ZIP 读取的图片。 */

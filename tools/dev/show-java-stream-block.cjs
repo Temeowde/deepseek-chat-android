@@ -1,0 +1,5 @@
+const fs = require('node:fs')
+const t = fs.readFileSync('C:/Users/zzzy/Desktop/1121/ds-merged/src/java/com/temeowde/dschat/CustomProvider.java', 'utf8').split(/\r?\n/)
+const a = t.findIndex((l) => l.includes('BufferedReader reader = new BufferedReader'))
+const b = t.findIndex((l, i) => i > a && l.includes('done.put("status", 200);'))
+for (let i = a - 3; i < b + 8; i += 1) console.log(`${i + 1}: ${t[i]}`)

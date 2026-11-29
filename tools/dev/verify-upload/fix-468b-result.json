@@ -1,0 +1,151 @@
+{
+  "before": {
+    "version": "4.6.10",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "custom": "{}",
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  },
+  "realKeyLen": 35,
+  "f": {
+    "failedCard": {
+      "name": "vr-tiny-7.png",
+      "title": "上传失败",
+      "retryLabel": "上传失败，点击重试",
+      "staticLabel": null,
+      "overlayText": "",
+      "hasSpinner": false
+    },
+    "nav": {
+      "gear": true,
+      "data": true,
+      "apiRow": true,
+      "inKeyPage": true
+    },
+    "keyPageBody": "欢迎回来，想从哪里开始？\n深度思考\n智能搜索\n自定义 API\nAPI 供应商\nDeepSeek\nDeepSeek官方 · 推荐\nWorkBuddy免费额度\n自定义\n修改 API Key\n••••••••••••••••••••••\n删除\n填了这个 Key，聊天、识图、语音输入、联网搜索就都能用了——消息走你自己的 DeepSeek 账号额度，按用量计费。\n1. 打开 DeepSeek 开放平台并登录；没有账号先注册。\n2. 进入「API Keys」页面，点「创建 API Key」。\n3. 复制生成的 Key（通常只完整显示一次）。\n4. 回到这里粘贴并点「确定」；如果提示余额不足，请先充值。\n去 DeepSeek 开放平台获取 →",
+    "deleteKey": {
+      "clicked": true,
+      "confirmed": true
+    },
+    "keyLenAfterDelete": 0,
+    "homeAfterClose": "欢迎回来，想从哪里开始？\n深度思考\n智能搜索\n自定义 API\nAPI 供应商\nDeepSeek\nDeepSeek官方 ·",
+    "composerAfterClose": {
+      "images": [
+        {
+          "name": "vr-tiny-7.png",
+          "title": "上传失败",
+          "retryLabel": "上传失败，点击重试",
+          "staticLabel": null,
+          "overlayText": "",
+          "hasSpinner": false
+        }
+      ],
+      "cards": []
+    },
+    "retryClicked": "上传失败，点击重试",
+    "toasts": [
+      "附件/识图需要 DeepSeek API Key，请到设置 → 数据管理填写。"
+    ],
+    "filesBeforeRetry": 2,
+    "filesAfterRetry": 2,
+    "composerAfterRetry": {
+      "images": [
+        {
+          "name": "vr-tiny-7.png",
+          "title": "上传失败",
+          "retryLabel": "上传失败，点击重试",
+          "staticLabel": null,
+          "overlayText": "",
+          "hasSpinner": false
+        }
+      ],
+      "cards": []
+    }
+  },
+  "boundary_H1": {
+    "name": "0 字节 .png（真实 file input）",
+    "toasts": [
+      "这个文件是空的（0 字节），换一个文件"
+    ],
+    "toastLatencyMs": 629,
+    "composer": {
+      "images": [],
+      "cards": []
+    },
+    "filesRequests": 0
+  },
+  "boundary_H2": {
+    "name": "65MB .png（超 64MB）",
+    "toasts": [
+      "单个文件大小超过限制（64MB），请调整后重试"
+    ],
+    "toastLatencyMs": 613,
+    "composer": {
+      "images": [],
+      "cards": []
+    },
+    "filesRequests": 0
+  },
+  "boundary_H3": {
+    "name": "无扩展名 vr-noext",
+    "toasts": [
+      "上传的文件包含暂未支持的文件格式，请转换文件格式后重试。支持 PDF、DOC、XLSX、PPT、图片、文本、代码等。"
+    ],
+    "toastLatencyMs": 595,
+    "composer": {
+      "images": [],
+      "cards": []
+    },
+    "filesRequests": 0
+  },
+  "gAfterReload": {
+    "version": "4.6.10",
+    "provider": "custom",
+    "keyLen": 22,
+    "custom": "{\"name\":\"vr-mock\",\"baseUrl\":\"http:\\/\\/127.0.0.1:11434\\/v1\",\"model\":\"mock-model\",\"hasKey\":false,\"local\":true,\"keyLength\":0}",
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  },
+  "g": {
+    "composerBeforeSend": {
+      "images": [
+        {
+          "name": "vr-tiny-8.png",
+          "title": "vr-tiny-8.png",
+          "retryLabel": "删除",
+          "staticLabel": null,
+          "overlayText": "",
+          "hasSpinner": false
+        }
+      ],
+      "cards": []
+    },
+    "bodyTail": "VR 回归自定义内联图片\n欢迎回来，想从哪里开始？\nVR 回归自定义内联图片\n\nMOCK-REPLY 1\n\n发消息或按住说话\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考",
+    "mockTotal": 1,
+    "mockRequest": {
+      "hasImagePart": false,
+      "imageBase64Len": 0,
+      "bodyLen": 167,
+      "preview": "{\"model\":\"mock-model\",\"messages\":[{\"role\":\"system\",\"content\":\"You are a helpful assistant.\"},{\"role\":\"user\",\"content\":\"VR 回归自定义内联图片\\n\\n[较早的 1 张图片已省略]\"}],\"stream\":true}"
+    },
+    "console": []
+  },
+  "realKeyRestored": true,
+  "afterRestore": {
+    "version": "4.6.10",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "custom": "{}",
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  },
+  "cleanup": {
+    "deleted": [
+      "142f5ef7-37e0-475f-b95e-0330a5e6f11c",
+      "4d55a3a6-ea30-4ac8-9318-05e313ffd1a3"
+    ],
+    "count": 743
+  },
+  "finalBody": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+}

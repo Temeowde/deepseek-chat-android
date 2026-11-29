@@ -1,0 +1,172 @@
+--------- beginning of main
+11-28 15:27:08.197  3004  3321 D CommonScenarios-175-10467: transportLayerQosChange TransportLayerData{link_index=38, uid=10467, uplink_srtt=0, uplink_packets=0, uplink_retrans_packets=0, uplink_retrans_rate=0, downlink_srtt=0, downlink_packets=0, downlink_retrans_packets=0, downlink_retrans_rate=0, downlink_rate=0, uplink_udp_packets=0, downlink_udp_packets=0, uplink_tcp_rate=0, uplink_udp_rate=0, downlink_tcp_rate=0, downlink_udp_rate=0}
+11-28 15:27:08.198  3004  3321 D CommonScenarios-175-10467: ActiveState process message 2
+11-28 15:27:08.198  3004  3321 D CommonScenarios-175-10467: ActiveState EVENT_NETWORK_KPI_CHANGE
+11-28 15:27:08.198  3004  3321 D CommonScenarios-175-10467: transport layer data is invalid
+11-28 15:27:08.198  3004  3321 D CommonScenarios-175-10467: ActiveState EVENT_NETWORK_KPI_CHANGE score is invalid
+11-28 15:27:08.207   714   714 D TlcKM   : TEE_Begin 5.0 purpose = 0x00000000
+11-28 15:27:08.214   714   714 D TlcKM   : find_spare_operation_slot: allocate op 0x5c2c48ab2098ccab to slot #0 (1 ops live)
+11-28 15:27:08.218   714   714 D TlcKM   : TEE_Begin exiting with 0
+11-28 15:27:08.223   714   714 D TlcKM   : split_update_chunks
+11-28 15:27:08.231   714   714 D TlcKM   : TEE_Update exiting with 0
+11-28 15:27:08.233   714   714 D TlcKM   : split_update_chunks
+11-28 15:27:08.239   714   714 D TlcKM   : release_operation_slot: release op slot #0 (handle 0x5c2c48ab2098ccab; 0 ops live)
+11-28 15:27:08.239   714   714 D TlcKM   : TEE_Finish exiting with 0
+11-28 15:27:08.240   714   714 E TlcKM   : lookup_operation: op 0x5c2c48ab2098ccab not found
+11-28 15:27:08.240   714   714 E TlcKM   : lookup_operation(session, operation_handle, &op) == -28
+11-28 15:27:08.241   714   714 D TlcKM   : TEE_Abort exiting with -28
+11-28 15:27:08.257  1079  1202 D vendor.oplus.hardware.charger-V3-service: read content:,367,354,4378,4377,0,1500,1100,100,100,1,17,-1,5075,100,1,1048704,1,1,0,0,4435,0,5,0,5,3,1,0,-2740,0,4,2,0,0,0,0,0,0x1e,0x2d,0x0c,0x73,0x26,0x16,0x03,0x00,0xea
+11-28 15:27:08.257  1079  1202 D vendor.oplus.hardware.charger-V3-service: , ret_value:160
+11-28 15:27:08.258  1079  1202 D vendor.oplus.hardware.charger-V3-service: gmtime: 2026-11-28-15-27-08
+11-28 15:27:08.268  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[0].type is 65627,data[0].sensor is 91:[320.000000,,200.000000,,35.000000,0.000000,811323447940279]
+--------- beginning of system
+11-28 15:27:08.283 31120 31120 I Quality : Skipped: true 2 cost 20.453264 refreshRate 8323878 bit true processName com.temeowde.dschat
+11-28 15:27:08.284  9183 22552 D ShellSubscriberWorkerThread: the first 8 bytes empty, and RestData length > 8 
+11-28 15:27:08.397  2417  2417 I WifiHAL : wifi_get_link_stats: result=0
+11-28 15:27:08.436   714   714 D TlcKM   : TEE_Begin 5.0 purpose = 0x00000001
+11-28 15:27:08.444   714   714 D TlcKM   : find_spare_operation_slot: allocate op 0xaa47f1aaa809f62 to slot #0 (1 ops live)
+11-28 15:27:08.449   714   714 D TlcKM   : TEE_Begin exiting with 0
+11-28 15:27:08.454   714   714 D TlcKM   : split_update_chunks
+11-28 15:27:08.461   714   714 D TlcKM   : TEE_Update exiting with 0
+11-28 15:27:08.464   714   714 D TlcKM   : split_update_chunks
+11-28 15:27:08.468  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[0].type is 65627,data[0].sensor is 91:[319.000000,,200.000000,,35.000000,0.000000,811323647954812]
+11-28 15:27:08.469   714   714 D TlcKM   : release_operation_slot: release op slot #0 (handle 0xaa47f1aaa809f62; 0 ops live)
+11-28 15:27:08.469   714   714 D TlcKM   : TEE_Finish exiting with 0
+11-28 15:27:08.470   714   714 E TlcKM   : lookup_operation: op 0xaa47f1aaa809f62 not found
+11-28 15:27:08.470   714   714 E TlcKM   : lookup_operation(session, operation_handle, &op) == -28
+11-28 15:27:08.470   714   714 D TlcKM   : TEE_Abort exiting with -28
+11-28 15:27:08.551 31120 31120 D ViewRootImplExtImpl: wrapConfigInfoIntoFlags rotation=0, smallestScreenWidthDp=360, relayoutAsync=true, newFlags=23592960, title=com.temeowde.dschat/com.temeowde.dschat.MainActivity
+11-28 15:27:08.552  1881  3223 D WindowManagerServiceExtImpl: extractConfigInfoAndRealFlags rotation=0, screenDp=360, win=Window{c320005 u0 com.temeowde.dschat/com.temeowde.dschat.MainActivity}
+11-28 15:27:08.553 31120 31120 D VRI[MainActivity]: relayoutWindow result, sizeChanged:false, surfaceControlChanged:false, transformHintChanged:false, mSurfaceSize:Point(1080, 2412), mLastSurfaceSize:Point(1080, 2412), mWidth:1080, mHeight:2412, requestedWidth:1080, requestedHeight:2412, transformHint:0, lastTransformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:true, attr.flag:-2122251904, useBlast:true, tmpFrames:ClientWindowFrames{frame=[0,0][1080,2412] display=[0,0][1080,2412] parentFrame=[0,0][1080,2412]}
+11-28 15:27:08.553 31120 31120 W VRI[MainActivity]: updateBlastSurfaceIfNeeded, surfaceSize:Point(1080, 2412), lastSurfaceSize:Point(1080, 2412), format:-1, blastBufferQueue:android.graphics.BLASTBufferQueue@7f003e2
+11-28 15:27:08.554 31120 31120 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=com.temeowde.dschat/com.temeowde.dschat.MainActivity)/@0x61ac6c,currentBufferRatio=1.0,desiredRatio=1.0
+11-28 15:27:08.555  1881  3223 V WindowManager: Relayout Window{c320005 u0 com.temeowde.dschat/com.temeowde.dschat.MainActivity}: viewVisibility=0, oldvis=0, req=1080x2412, vsysui=LIGHT_STATUS_BAR LIGHT_NAVIGATION_BAR
+11-28 15:27:08.566  1130  1130 I BufferQueueProducer: [com.temeowde.dschat/com.temeowde.dschat.MainActivity#58999](this:0xb4000071865c08f8,id:-1,api:0,p:-1,c:1130) queueBuffer: fps=0.46 dur=28062.11 max=27953.41 min=7.10
+11-28 15:27:08.653 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:08.653 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:08.663 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:08.664 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:08.669  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[0].type is 65627,data[0].sensor is 91:[320.000000,,100.000000,,35.000000,0.000000,811323847957510]
+11-28 15:27:08.672  1130  3885 D SurfaceFlinger: captureDisplay from pid 1130 uid -1 display 4627039422300187648
+11-28 15:27:08.678 31120 31120 I Quality : Skipped: true 5 cost 49.58586 refreshRate 8323897 bit true processName com.temeowde.dschat
+11-28 15:27:08.735  1130  3885 D SurfaceFlinger: captureDisplay from pid 1130 uid -1 display 4627039422300187648
+11-28 15:27:08.745 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:08.745 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:08.784  1021  1021 D IRIS_LOG_SERV: video stop playing
+11-28 15:27:08.785 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:08.791  1130  3885 D SurfaceFlinger: captureDisplay from pid 1130 uid -1 display 4627039422300187648
+11-28 15:27:08.817  1021  1021 D IRIS_LOG_SERV: video stop playing
+11-28 15:27:08.830 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:08.830 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:08.830 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:08.838 31120 31120 I Quality : Skipped: true 2 cost 18.343603 refreshRate 8317820 bit true processName com.temeowde.dschat
+11-28 15:27:08.841 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:08.853  1130  3885 D SurfaceFlinger: captureDisplay from pid 1130 uid -1 display 4627039422300187648
+11-28 15:27:08.871  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[0].type is 65627,data[0].sensor is 91:[318.000000,,200.000000,,35.000000,0.000000,811324047947442]
+11-28 15:27:08.872  1130  3885 D SurfaceFlinger: captureDisplay from pid 1130 uid -1 display 4627039422300187648
+11-28 15:27:08.970 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:09.075 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:09.076 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:09.076 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:09.088  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[0].type is 65627,data[0].sensor is 91:[321.000000,,200.000000,,35.000000,0.000000,811324267756279]
+11-28 15:27:09.091  1130  3885 D SurfaceFlinger: captureDisplay from pid 1130 uid -1 display 4627039422300187648
+11-28 15:27:09.111  1037  1131 E UxUtility: notifyAppState error = NULL
+11-28 15:27:09.111  1037  1131 I TouchUtility: notifyAppState error = NULL
+11-28 15:27:09.136  1881  3150 I OplusHansManager : uid=10331, pkg=com.iflytek.inputmethod cannot transition from R to M, importance=input
+11-28 15:27:09.221  3004  3321 D CommonScenarios-175-10467: transportLayerQosChange TransportLayerData{link_index=38, uid=10467, uplink_srtt=0, uplink_packets=0, uplink_retrans_packets=0, uplink_retrans_rate=0, downlink_srtt=0, downlink_packets=0, downlink_retrans_packets=0, downlink_retrans_rate=0, downlink_rate=0, uplink_udp_packets=0, downlink_udp_packets=0, uplink_tcp_rate=0, uplink_udp_rate=0, downlink_tcp_rate=0, downlink_udp_rate=0}
+11-28 15:27:09.221  3004  3321 D CommonScenarios-175-10467: ActiveState process message 2
+11-28 15:27:09.221  3004  3321 D CommonScenarios-175-10467: ActiveState EVENT_NETWORK_KPI_CHANGE
+11-28 15:27:09.221  3004  3321 D CommonScenarios-175-10467: transport layer data is invalid
+11-28 15:27:09.221  3004  3321 D CommonScenarios-175-10467: ActiveState EVENT_NETWORK_KPI_CHANGE score is invalid
+11-28 15:27:09.308  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[1].type is 65627,data[1].sensor is 91:[320.000000,,160.000000,,35.000000,0.000000,811324487176241]
+11-28 15:27:09.508  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[0].type is 65627,data[0].sensor is 91:[320.000000,,140.000000,,35.000000,0.000000,811324687808211]
+11-28 15:27:09.668  1139  1156 D ccci_mdinit: (1):monitor_time_update_thread round:24955 ########
+11-28 15:27:09.708  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[0].type is 65627,data[0].sensor is 91:[322.000000,,120.000000,,35.000000,0.000000,811324887826043]
+11-28 15:27:09.908  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[0].type is 65627,data[0].sensor is 91:[323.000000,,200.000000,,35.000000,0.000000,811325087729409]
+11-28 15:27:09.944   714   714 D TlcKM   : TEE_Begin 5.0 purpose = 0x00000001
+11-28 15:27:09.949   714   714 D TlcKM   : find_spare_operation_slot: allocate op 0x55804d07a24c8861 to slot #0 (1 ops live)
+11-28 15:27:09.952   714   714 D TlcKM   : TEE_Begin exiting with 0
+11-28 15:27:09.957   714   714 D TlcKM   : split_update_chunks
+11-28 15:27:09.964   714   714 D TlcKM   : TEE_Update exiting with 0
+11-28 15:27:09.966   714   714 D TlcKM   : split_update_chunks
+11-28 15:27:09.971   714   714 D TlcKM   : release_operation_slot: release op slot #0 (handle 0x55804d07a24c8861; 0 ops live)
+11-28 15:27:09.972   714   714 D TlcKM   : TEE_Finish exiting with 0
+11-28 15:27:09.972   714   714 E TlcKM   : lookup_operation: op 0x55804d07a24c8861 not found
+11-28 15:27:09.973   714   714 E TlcKM   : lookup_operation(session, operation_handle, &op) == -28
+11-28 15:27:09.973   714   714 D TlcKM   : TEE_Abort exiting with -28
+11-28 15:27:09.995  1881  1976 D OplusSmartBrightnessController: handleMessage MSG_LUX_CHANGED, mLux:11.0 luxQueue=[11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0]
+11-28 15:27:10.074 31120 31120 I Quality : Skipped: true 1 cost 13.741205 refreshRate 8323815 bit true processName com.temeowde.dschat
+11-28 15:27:10.090 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.091 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.091 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.105 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.105 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.106 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.109  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[0].type is 65627,data[0].sensor is 91:[320.000000,,200.000000,,35.000000,0.000000,811325287743865]
+11-28 15:27:10.113  1037  1131 E UxUtility: notifyAppState error = NULL
+11-28 15:27:10.113  1037  1131 I TouchUtility: notifyAppState error = NULL
+11-28 15:27:10.122  1130  1130 I BufferQueueProducer: [com.temeowde.dschat/com.temeowde.dschat.MainActivity#58999](this:0xb4000071865c08f8,id:-1,api:0,p:-1,c:1130) queueBuffer: fps=28.28 dur=1556.13 max=1039.90 min=6.30
+11-28 15:27:10.122 31120 31120 I Quality : Skipped: true 4 cost 37.44945 refreshRate 8323815 bit true processName com.temeowde.dschat
+11-28 15:27:10.123 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.140 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.141 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.152 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.153 31120 31120 I Quality : Skipped: true 1 cost 9.840006 refreshRate 8322194 bit true processName com.temeowde.dschat
+11-28 15:27:10.153 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.167 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.170 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.177 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.178 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.187 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.188 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.198 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.199 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.205 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.206 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.214 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.216 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.222 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.222 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.233 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.234 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.241 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.243 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.247  3004  3321 D CommonScenarios-175-10467: transportLayerQosChange TransportLayerData{link_index=38, uid=10467, uplink_srtt=168, uplink_packets=2, uplink_retrans_packets=0, uplink_retrans_rate=0, downlink_srtt=0, downlink_packets=0, downlink_retrans_packets=0, downlink_retrans_rate=0, downlink_rate=0, uplink_udp_packets=0, downlink_udp_packets=0, uplink_tcp_rate=681, uplink_udp_rate=0, downlink_tcp_rate=0, downlink_udp_rate=0}
+11-28 15:27:10.248  3004  3321 D CommonScenarios-175-10467: ActiveState process message 2
+11-28 15:27:10.248  3004  3321 D CommonScenarios-175-10467: ActiveState EVENT_NETWORK_KPI_CHANGE
+11-28 15:27:10.248  3004  3321 D CommonScenarios-175-10467: scenarios low package
+11-28 15:27:10.248  3004  3321 D CommonScenarios-175-10467: ActiveState EVENT_NETWORK_KPI_CHANGE score is invalid
+11-28 15:27:10.258 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.258 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.292  1532  1802 D ULogGuard: Monitoring: 9 threads, 0 requests, 0 time-bombs; 2 guards. ResetFlags = 0x7
+11-28 15:27:10.328  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[1].type is 65627,data[1].sensor is 91:[325.000000,,200.000000,,35.000000,0.000000,811325507748192]
+11-28 15:27:10.331  1130  3885 D SurfaceFlinger: captureDisplay from pid 1130 uid -1 display 4627039422300187648
+11-28 15:27:10.358  1021  1021 D IRIS_LOG_SERV: video stop playing
+11-28 15:27:10.394  1130  3885 D SurfaceFlinger: captureDisplay from pid 1130 uid -1 display 4627039422300187648
+11-28 15:27:10.417 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.418 31120 31149 E GPUAUX  : [AUX]GuiExtAuxCheckAuxPath:674: Null anb
+11-28 15:27:10.457  1130  3885 D SurfaceFlinger: captureDisplay from pid 1130 uid -1 display 4627039422300187648
+11-28 15:27:10.548  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[0].type is 65627,data[0].sensor is 91:[323.000000,,180.000000,,35.000000,0.000000,811325727746735]
+11-28 15:27:10.748  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[1].type is 65627,data[1].sensor is 91:[323.000000,,200.000000,,35.000000,0.000000,811325927761701]
+11-28 15:27:10.948  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[0].type is 65627,data[0].sensor is 91:[323.000000,,180.000000,,35.000000,0.000000,811326127739562]
+11-28 15:27:11.111  1037  1131 E UxUtility: notifyAppState error = NULL
+11-28 15:27:11.112  1037  1131 I TouchUtility: notifyAppState error = NULL
+11-28 15:27:11.148  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[1].type is 65627,data[1].sensor is 91:[323.000000,,200.000000,,35.000000,0.000000,811326327754995]
+11-28 15:27:11.154  1130  1130 I BufferQueueProducer: [StatusBar#87](this:0xb4000071861d28f8,id:-1,api:0,p:-1,c:1130) queueBuffer: fps=0.25 dur=4026.24 max=4026.24 min=4026.24
+11-28 15:27:11.201  1130  3885 D SurfaceFlinger: captureDisplay from pid 1130 uid -1 display 4627039422300187648
+11-28 15:27:11.204  1130  1130 I BufferQueueProducer: [com.temeowde.dschat/com.temeowde.dschat.MainActivity#58999](this:0xb4000071865c08f8,id:-1,api:0,p:-1,c:1130) queueBuffer: fps=31.42 dur=1082.07 max=774.29 min=6.54
+11-28 15:27:11.266  1130  3885 D SurfaceFlinger: captureDisplay from pid 1130 uid -1 display 4627039422300187648
+11-28 15:27:11.269  3004  3321 D CommonScenarios-175-10467: transportLayerQosChange TransportLayerData{link_index=38, uid=10467, uplink_srtt=134, uplink_packets=7, uplink_retrans_packets=0, uplink_retrans_rate=0, downlink_srtt=0, downlink_packets=9, downlink_retrans_packets=0, downlink_retrans_rate=0, downlink_rate=0, uplink_udp_packets=0, downlink_udp_packets=0, uplink_tcp_rate=446, uplink_udp_rate=0, downlink_tcp_rate=911, downlink_udp_rate=0}
+11-28 15:27:11.270  3004  3321 D CommonScenarios-175-10467: ActiveState process message 2
+11-28 15:27:11.270  3004  3321 D CommonScenarios-175-10467: ActiveState EVENT_NETWORK_KPI_CHANGE
+11-28 15:27:11.270  3004  3321 D CommonScenarios-175-10467: scenarios 5 mdnsScore=0
+11-28 15:27:11.270  3004  3321 D CommonScenarios-175-10467: totalScore:99
+11-28 15:27:11.270  3004  3321 D CommonScenarios-175-10467: ActiveState EVENT_NETWORK_KPI_CHANGE score 99 scenariosscenarios 5
+11-28 15:27:11.270  3004  3321 D CommonScenarios-175-10467: notifyScoreChange 99
+11-28 15:27:11.270  3004  3321 D CommonScenarios-175-10467: needNotify lastScore=99 score=99
+11-28 15:27:11.270  3004  3321 D CommonScenarios-175-10467: score diff < 5
+11-28 15:27:11.270  3004  3321 D CommonScenarios-175-10467: not need notify score change, return
+11-28 15:27:11.324 31120 31120 I Quality : Skipped: true 13 cost 115.48805 refreshRate 8323151 bit true processName com.temeowde.dschat
+11-28 15:27:11.325  9183 22552 D ShellSubscriberWorkerThread: the first 8 bytes empty, and RestData length > 8 
+11-28 15:27:11.348  1028  1150 I sensors-hal-OriginChannel: wise light debug, data[0].type is 65627,data[0].sensor is 91:[326.000000,,160.000000,,35.000000,0.000000,811326527766375]
+11-28 15:27:11.354  1545  1545 D AALLightSensor: oldLux=9 [SA:10 LA:10] newLux=9 (oriLux: 11)

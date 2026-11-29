@@ -1,0 +1,57 @@
+{
+  "snapshot": {
+    "providerDisplay": "deepseek",
+    "providerLS": "deepseek",
+    "custom": "{}",
+    "localBackup": "true",
+    "lastAttempt": "1795927364129"
+  },
+  "beforeIds": {
+    "sessions": 25,
+    "summaries": 744
+  },
+  "gate": {
+    "display": "custom",
+    "cfg": "{\"name\":\"PERF-MOCK50\",\"baseUrl\":\"http:\\/\\/127.0.0.1:11534\\/v1\",\"model\":\"mock-perf\",\"hasKey\":true,\"local\":true,\"keyLength\":12}"
+  },
+  "home": {
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  },
+  "send": {
+    "elapsedMs": 1753,
+    "sawMock": true,
+    "sawMockEnd": true,
+    "hasError": false,
+    "chatText": "VR-PERF 4.6.50 冒烟消息\n\nVR50-A本地 mock 流式回复，用于 4.6.50 冒烟。",
+    "attemptNow": "1795927469227",
+    "attemptBefore": "1795927469227"
+  },
+  "afterIds": {
+    "sessions": 26,
+    "summaries": 745,
+    "newSessionIds": [
+      "63a638f4-fa33-4408-9996-6e94c197a587"
+    ]
+  },
+  "cleanupTest": {
+    "info": [
+      {
+        "id": "63a638f4-fa33-4408-9996-6e94c197a587",
+        "title": "VR-PERF 4.6.50 冒烟消息",
+        "messages": 2,
+        "hasMock": true
+      }
+    ],
+    "counts": {
+      "sessions": 25,
+      "summaries": 744,
+      "files": 26
+    }
+  },
+  "restore": {
+    "provider": "deepseek",
+    "custom": "cleared",
+    "localBackup": "true"
+  }
+}

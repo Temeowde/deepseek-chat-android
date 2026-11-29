@@ -1,0 +1,62 @@
+/* 流畅模式：老 WebView / 华为荣耀机型由 perfMode.ts 挂到 <html> 上 */
+html.ds-perf-lite *:not(.boot-spinner) {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}
+html.ds-perf-lite * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/*
+ * 流畅模式也要保留侧边栏开合动画：这是核心交互，砍掉会「很奇怪」。
+ * 只让抽屉/遮罩/卡片这几层恢复原来的 transition，其余动画仍然压到瞬时。
+ */
+html.ds-perf-lite .ds-keep-drawer {
+  transition: visibility 0s linear 200ms !important;
+}
+html.ds-perf-lite .ds-keep-drawer > * {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html.ds-perf-lite .ds-keep-drawer::after {
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html.ds-perf-lite .ds-keep-mask {
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 300ms !important;
+}
+/*
+ * 流畅模式：聊天页不做缩放/平移。
+ * 老设备上整页 transform 会让 WebView 重新栅格化一个很高的滚动层，
+ * 打开侧栏时表现为「闪一下/刷新一下」；侧栏本身仍然滑动。
+ */
+html.ds-perf-lite .ds-keep-card {
+  transition: none !important;
+  transform: none !important;
+}
+html.ds-perf-lite .ds-keep-frame::after {
+  transform: none !important;
+  opacity: 0 !important;
+  transition: none !important;
+}
+/* 侧栏改为盖在聊天页上方：抽屉滑入 + 半透明压暗，不再推动整页 */
+html.ds-perf-lite .ds-keep-mask {
+  z-index: 899 !important;
+}
+html.ds-perf-lite .ds-keep-drawer {
+  z-index: 900 !important;
+  background: rgba(0, 0, 0, 0.2) !important;
+  background-image: none !important;
+  pointer-events: none;
+}
+html.ds-perf-lite .ds-keep-drawer > * {
+  pointer-events: auto;
+  /* 抽屉层现在盖在聊天页上方，侧栏必须有实底，否则会透出下面的对话 */
+  background-color: var(--dsw-alias-bg-layer-3, var(--chat-paper, #fff)) !important;
+}
+html.ds-perf-lite .ds-keep-drawer > * {
+  box-shadow: 8px 0 24px rgba(0, 0, 0, 0.12);
+}

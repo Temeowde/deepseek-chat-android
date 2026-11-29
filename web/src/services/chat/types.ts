@@ -146,6 +146,21 @@ export type Session = {
   messages: Message[]
   /** undefined 表示线性消息列表；null 表示空会话。 */
   rootMessageId?: string | null
+  /**
+   * 唯一显示真相：用户当前「停在哪条消息」。祖先链（root→leaf）就是可见路径。
+   *
+   * - string：leaf 消息 id
+   * - null：空会话
+   * - undefined：旧数据，尚未迁移（走恢复优先级，见 branchLeaf.ts）
+   *
+   * 刻意不复用 rootMessageId/selectedChildId：那两个是「树的结构」，
+   * 会被同步/修复/最长分支兜底反复改写，不能表达「用户此刻看到哪」。
+   */
+  activeLeafId?: string | null
+  /** leaf 的来源，决定能否写库；不参与显示计算。 */
+  activeLeafSource?: 'user' | 'migrated' | 'imported' | 'follow-official'
+  /** 最近停过的 leaf（新→旧），用于「回到原分支」和 leaf 失效恢复。 */
+  activeLeafHistory?: string[]
 }
 
 /** 会话列表元数据；消息只在打开会话时加载。 */

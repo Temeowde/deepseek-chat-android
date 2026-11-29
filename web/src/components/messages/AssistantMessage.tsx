@@ -1,11 +1,17 @@
 ﻿import { Tool } from './mobileActions.js'
 import { useTranslate } from '../../i18n/index.js'
 import clsx from 'clsx'
-import { memo, useState } from 'react'
+import { memo, useEffect, useState, useSyncExternalStore } from 'react'
 import { IconWarningOutline16 } from '../base/icons.js'
 import { MaskIcon } from '../base/MaskIcon.js'
 import { describeReply, getContextLimit } from '../../services/chat/describe.js'
-import { CompressProgressError, compressSessionContext } from '../../services/chat/contextCompression.js'
+import {
+  cancelCompressionJob,
+  compressionJobsVersion,
+  getCompressionJob,
+  startCompressionJob,
+  subscribeCompressionJobs,
+} from '../../services/chat/compressionJobs.js'
 import { canContinueReply } from '../../services/chat/reply.js'
 import { estimateUsageCost } from '../../services/chat/usageCost.js'
 import { continueReply, regenerateReply, retryWithTruncatedQuestion } from '../../services/chat/store.js'
@@ -53,8 +59,26 @@ export const AssistantMessage = memo(function AssistantMessage({
   const view = useReplyView(message, streaming)
   const panelEntry = useSearchPanel((state) => state.entry)
   const notice = streaming ? null : describeReply(message)
-  /** 压缩按钮的进行中状态（仅"上下文爆满"这条错误提示会用到） */
-  const [compressing, setCompressing] = useState(false)
+  /*
+   * 压缩任务放在 compressionJobs 里，不跟组件生命周期绑定：
+   * 切到别的会话再回来，进度和按钮状态都还在，任务也会继续跑。
+   */
+  useSyncExternalStore(subscribeCompressionJobs, compressionJobsVersion)
+  const compressionJob = getCompressionJob(sessionId)
+  const jobForMessage = compressionJob?.messageId === message.id ? compressionJob : undefined
+  const compressing = jobForMessage?.status === 'running'
+  const [compressElapsed, setCompressElapsed] = useState(0)
+  useEffect(() => {
+    if (!compressing) {
+      setCompressElapsed(0)
+      return
+    }
+    const startedAt = jobForMessage?.startedAt ?? Date.now()
+    const tick = () => setCompressElapsed(Math.floor((Date.now() - startedAt) / 1000))
+    tick()
+    const timer = setInterval(tick, 1000)
+    return () => clearInterval(timer)
+  }, [compressing, jobForMessage?.startedAt])
   /** 截断重发按钮的进行中状态（仅"当前这条太大"这条错误提示会用到） */
   const [trimming, setTrimming] = useState(false)
   /** 本轮消耗额度面板 */
@@ -87,39 +111,23 @@ export const AssistantMessage = memo(function AssistantMessage({
   }
 
   /**
-   * 把早期轮次压成摘要存到本地，然后重新生成这条失败的回答。
+   * 启动/取消压缩。实际任务在 compressionJobs 里跑，切换会话不会丢。
    * 平时聊天不会走到这里。
    */
-  const compressContext = async () => {
-    if (compressing || busy) {
+  const compressContext = () => {
+    if (busy) {
       return
     }
-    setCompressing(true)
-    try {
-      const result = await compressSessionContext(
-        sessionId,
-        getContextLimit(message.error?.message),
-        message.error?.questionTokens ?? 0
-      )
-      showToast(
-        zhText
-          ? `已把前 ${result.coveredRounds} 轮对话压缩成记忆，正在继续回答…`
-          : `Compressed ${result.coveredRounds} earlier turns; retrying…`
-      )
-      regenerateReply(sessionId, message.id)
-    } catch (error) {
-      // 只是「还没压完」，进度已保存：不要显示成失败
-      if (error instanceof CompressProgressError) {
-        showToast(error.message)
-        return
-      }
-      showToast(
-        (zhText ? '压缩失败：' : 'Compression failed: ') +
-          (error instanceof Error ? error.message : String(error))
-      )
-    } finally {
-      setCompressing(false)
+    if (compressing) {
+      cancelCompressionJob(sessionId)
+      return
     }
+    startCompressionJob({
+      sessionId,
+      messageId: message.id,
+      limitTokens: getContextLimit(message.error?.message),
+      questionTokens: message.error?.questionTokens ?? 0,
+    })
   }
   // 安全拒绝：已下发的思考与正文按协议丢弃，只显示模板答复。
   const refused = message.stopReason === 'refusal'
@@ -202,16 +210,18 @@ export const AssistantMessage = memo(function AssistantMessage({
                 <button
                   type="button"
                   className={styles.noticeAction}
-                  disabled={compressing || busy}
+                  disabled={busy}
                   onClick={() => void compressContext()}
                 >
                   {compressing
-                    ? zhText
-                      ? '正在压缩…'
-                      : 'Compressing…'
-                    : zhText
-                      ? '压缩上下文并继续'
-                      : 'Compress context & continue'}
+                    ? `${zhText ? '取消压缩' : 'Cancel'} ${compressElapsed}s${jobForMessage?.progress ? ` · 已压 ${jobForMessage.progress.coveredRounds} 轮，第 ${jobForMessage.progress.chunk} 段` : '…'}`
+                    : jobForMessage?.status === 'error'
+                      ? zhText
+                        ? '重新压缩'
+                        : 'Retry compression'
+                      : zhText
+                        ? '压缩上下文并继续'
+                        : 'Compress context & continue'}
                 </button>
               </>
             ) : null}

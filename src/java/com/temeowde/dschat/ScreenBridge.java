@@ -3,6 +3,7 @@ package com.temeowde.dschat;
 import android.app.Activity;
 import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
+import android.content.pm.PackageInfo;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 
@@ -52,13 +53,33 @@ public final class ScreenBridge {
         return activity.getResources().getConfiguration().orientation;
     }
 
+    /** 当前系统 WebView 的 provider 包名 + 版本，用于设置页「环境信息」和问题反馈。 */
+    @JavascriptInterface
+    public String webViewInfo() {
+        try {
+            PackageInfo info = WebView.getCurrentWebViewPackage();
+            if (info == null) {
+                return "";
+            }
+            return info.packageName + " " + info.versionName;
+        } catch (Throwable ignored) {
+            return "";
+        }
+    }
+
+    /** 旧 WebView 版本过低时，从兜底页直接跳应用商店/应用详情去更新。 */
+    @JavascriptInterface
+    public void openWebViewUpdater() {
+        activity.runOnUiThread(() -> ChatRecovery.openWebViewUpdater(activity));
+    }
+
     /**
      * WebView 页面重载后让原生重新推一次 --ds-safe-top/--ds-safe-bottom。
      * 原生只在 Activity 启动时推过一次，页面重载会把 documentElement 上的内联变量丢掉。
      */
     @JavascriptInterface
     public void refreshInsets() {
-        activity.runOnUiThread(() -> ChatWindowInsets.refreshInsets(activity));
+        activity.runOnUiThread(() -> ChatInsetsCompat.refreshInsets(activity));
     }
 
     /**
@@ -67,20 +88,6 @@ public final class ScreenBridge {
      */
     @JavascriptInterface
     public String safeInsetsCss() {
-        try {
-            android.view.WindowInsets insets = activity.getWindow().getDecorView().getRootWindowInsets();
-            if (insets == null) {
-                return "";
-            }
-            float density = activity.getResources().getDisplayMetrics().density;
-            if (density <= 0f) {
-                density = 1f;
-            }
-            int topPx = insets.getInsets(android.view.WindowInsets.Type.statusBars()).top;
-            int bottomPx = insets.getInsets(android.view.WindowInsets.Type.navigationBars()).bottom;
-            return Math.round(topPx / density) + "," + Math.round(bottomPx / density);
-        } catch (Exception ignored) {
-            return "";
-        }
+        return ChatInsetsCompat.safeInsetsCss(activity);
     }
 }

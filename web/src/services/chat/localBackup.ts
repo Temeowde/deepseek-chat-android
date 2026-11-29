@@ -26,6 +26,13 @@ const FINGERPRINT_KEY = 'chat-demo:local-backup-fingerprint'
 const INC_PREFIX = 'deepseek_inc-'
 /** 最新一份完整备份的文件名（增量链的基线） */
 const BASE_KEY = 'chat-demo:local-backup-base'
+/** 最近一次完整备份的内容统计（会话数/消息数），用于检测「变少」 */
+const LAST_STATS_KEY = 'chat-demo:local-backup-stats'
+/** 检测到内容变少时，把变少前的完整基线保护起来，保留策略不删 */
+const PROTECTED_KEY = 'chat-demo:local-backup-protected'
+/** 检测到内容变少后进入「保住旧基线」模式：不再重建完整包，增量继续叠在旧基线上 */
+const SHRINK_HOLD_KEY = 'chat-demo:local-backup-shrink-hold'
+
 /** 增量链最多叠多少份，超过就重新做一次完整备份 */
 const INC_CHAIN_MAX = 10
 /** 单次增量最多包含多少会话，超过直接做完整备份 */
@@ -448,6 +455,73 @@ const blobFingerprint = async (blob: Blob): Promise<string> => {
 }
 
 /** 清理：只保留最近 MAX_BACKUPS 份**自动**备份（不动用户手工放进目录的文件）。 */
+type BackupStats = { sessions: number; messages: number; at: number }
+
+const readBackupStats = (): BackupStats | null => {
+  try {
+    const raw = readStorage(LAST_STATS_KEY)
+    if (!raw) {
+      return null
+    }
+    const parsed = JSON.parse(raw) as Partial<BackupStats>
+    if (!Number.isFinite(parsed.sessions) || !Number.isFinite(parsed.messages)) {
+      return null
+    }
+    return { sessions: Number(parsed.sessions), messages: Number(parsed.messages), at: Number(parsed.at ?? 0) }
+  } catch {
+    return null
+  }
+}
+
+const writeBackupStats = (stats: BackupStats) => {
+  try {
+    writeStorage(LAST_STATS_KEY, JSON.stringify(stats))
+  } catch {
+    // ignore
+  }
+}
+
+const shrinkHold = (): boolean => {
+  try {
+    return readStorage(SHRINK_HOLD_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+const writeShrinkHold = (hold: boolean) => {
+  try {
+    writeStorage(SHRINK_HOLD_KEY, hold ? '1' : '0')
+  } catch {
+    // ignore
+  }
+}
+
+const readProtectedBaselines = (): string[] => {
+  try {
+    const raw = readStorage(PROTECTED_KEY)
+    const parsed = raw ? (JSON.parse(raw) as unknown) : null
+    return Array.isArray(parsed) ? parsed.filter((name): name is string => typeof name === 'string' && name.length > 0) : []
+  } catch {
+    return []
+  }
+}
+
+const protectBaseline = (name: string) => {
+  if (!name) {
+    return
+  }
+  try {
+    const list = readProtectedBaselines()
+    if (!list.includes(name)) {
+      list.push(name)
+    }
+    writeStorage(PROTECTED_KEY, JSON.stringify(list.slice(-8)))
+  } catch {
+    // ignore
+  }
+}
+
 const pruneBackups = (entries: BackupEntry[]) => {
   const api = bridge()
   if (!api) {
@@ -459,6 +533,16 @@ const pruneBackups = (entries: BackupEntry[]) => {
 
   const newestFulls = [...fulls].sort((a, b) => b.modified - a.modified).slice(0, MAX_BACKUPS)
   const keep = new Set(newestFulls.map((entry) => entry.name))
+  /*
+   * 「只增不减」保护：检测到本地会话/消息变少时，把变少前的完整基线加入保护名单。
+   * 新完整包照常写，但旧包不能被保留策略轮换删掉，否则恢复时只能看到变少后的数据。
+   */
+  const protectedNames = readProtectedBaselines()
+  for (const entry of fulls) {
+    if (protectedNames.includes(entry.name)) {
+      keep.add(entry.name)
+    }
+  }
   const baseline = newestFulls[0]
   /*
    * 增量链只对最新基线有意义：比基线还旧的增量恢复时找不到基线，
@@ -467,7 +551,7 @@ const pruneBackups = (entries: BackupEntry[]) => {
   const keepIncs = incs
     .filter((entry) => !baseline || entry.modified >= baseline.modified)
     .sort((a, b) => b.modified - a.modified)
-    .slice(0, INC_CHAIN_MAX)
+    .slice(0, shrinkHold() ? INC_CHAIN_MAX * 3 : INC_CHAIN_MAX)
   for (const entry of keepIncs) {
     keep.add(entry.name)
   }
@@ -539,8 +623,9 @@ const runBackup = async (trigger: BackupTrigger): Promise<string | null> => {
     const changedCount =
       lastAt > 0 ? allSummaries.filter((summary) => Number(summary.updatedAt) > lastAt - 120_000).length : allSummaries.length
     const incCount = listLocalBackups().filter((entry) => entry.name.startsWith(INC_PREFIX)).length
+    const hold = shrinkHold()
     const wantIncremental =
-      baselineExists && lastAt > 0 && changedCount > 0 && changedCount <= INC_MAX_SESSIONS && incCount < INC_CHAIN_MAX
+      baselineExists && lastAt > 0 && changedCount > 0 && changedCount <= INC_MAX_SESSIONS && (hold || incCount < INC_CHAIN_MAX)
     if (lastAt > 0 && changedCount === 0 && baselineExists) {
       writeStorage(LAST_BACKUP_KEY, String(Date.now()))
       writeStorage(LAST_ATTEMPT_KEY, String(startedAt))
@@ -573,10 +658,59 @@ const runBackup = async (trigger: BackupTrigger): Promise<string | null> => {
       fileName = INC_PREFIX + (safeDeviceTag(api) ? safeDeviceTag(api) + '-' : '') + stamp(new Date()) + '.zip'
       incremental = true
     } else {
-      const full = await exportHistory({ onProgress: reportProgress })
+      /*
+       * 内容变少保护：
+       * 如果本地会话数比上次完整备份时少（对话被删/丢失/数据损坏），
+       * 不要重建完整包 —— 新完整包会变成「变少后的快照」，旧完整基线再被轮换删除，
+       * 备份里也就跟着少了。这里改为继续走增量，增量只会加内容，不会覆盖旧基线；
+       * 同时旧基线会加入保护名单，保留策略不删。
+       */
+      let shrink = false
+      if (baselineExists && lastAt > 0) {
+        try {
+          const { loadSessionStats } = await import('./db.js')
+          const rows = await loadSessionStats()
+          const previous = readBackupStats()
+          if (previous && rows.length < previous.sessions) {
+            shrink = true
+          }
+        } catch {
+          // 拿不到统计时按正常流程走
+        }
+      }
+      if (shrink) {
+        writeShrinkHold(true)
+        protectBaseline(fullBaseline)
+        console.warn('[localBackup] content shrank, keep old baseline and continue incrementals:', fullBaseline)
+        const { blob: incBlob, sessions: incSessions } = (await exportIncremental(lastAt, reportProgress)) ?? {}
+        if (!incBlob || incSessions === undefined) {
+          writeStorage(LAST_BACKUP_KEY, String(Date.now()))
+          recordOutcome({ at: startedAt, trigger, ok: true, deduped: true, fileName: fullBaseline, size: 0, durationMs: Date.now() - startedAt })
+          return fullBaseline
+        }
+        blob = incBlob
+        fileName = INC_PREFIX + (safeDeviceTag(api) ? safeDeviceTag(api) + '-' : '') + stamp(new Date()) + '.zip'
+        incremental = true
+      } else {
+        writeShrinkHold(false)
+        const full = await exportHistory({ onProgress: reportProgress })
       blob = full.blob
       fileName = BACKUP_PREFIX + (safeDeviceTag(api) ? safeDeviceTag(api) + '-' : '') + stamp(new Date()) + '.zip'
-      writeStorage(BASE_KEY, fileName)
+      // 先判断内容是否比上一次完整备份少；少了就保护旧基线，避免恢复时只剩变少后的数据
+      try {
+        const previous = readBackupStats()
+        const next = { sessions: full.total, messages: full.messages, at: startedAt }
+        if (previous && (next.sessions < previous.sessions || next.messages < previous.messages)) {
+          protectBaseline(fullBaseline)
+          console.warn('[localBackup] content shrank, keeping previous baseline:', fullBaseline, previous, '->', next)
+        }
+        writeBackupStats(next)
+      } catch {
+        // 统计失败不影响备份本身
+      }
+        writeStorage(BASE_KEY, fileName)
+        writeShrinkHold(false)
+      }
     }
     const size = blob ? blob.size : 0
     if (!blob || size < MIN_BACKUP_BYTES) {
@@ -793,7 +927,7 @@ const failRestore = (reason: RestoreFailure, message: string): never => {
  * - 任何失败都会写 window.__lastRestoreError（含原因枚举），供设置页/support 展示。
  * 真正的流式方案要改原生的分块读写接口（见交接报告 68 的 B.7），当前 JS 侧只能做到上面这些。
  */
-export const restoreLocalBackup = async (name: string): Promise<void> => {
+export const restoreLocalBackup = async (name: string): Promise<{ added: number; updated: number; warnings: unknown[] }> => {
   const w = debugWindow()
   w.__lastRestoreError = undefined
   w.__restoreWarning = undefined
@@ -846,14 +980,21 @@ export const restoreLocalBackup = async (name: string): Promise<void> => {
   } else {
     chain.push(entry)
   }
+  let added = 0
+  let updated = 0
+  const warnings: unknown[] = []
   for (const part of chain) {
-    await restoreOnePackage(part)
+    const result = await restoreOnePackage(part)
+    added += result.added
+    updated += result.updated
+    warnings.push(...result.warnings)
   }
   w.__restoreProgress = { stage: 'saving' }
+  return { added, updated, warnings }
 }
 
 /** 恢复单个 ZIP 包（链式恢复时按顺序调用）。 */
-const restoreOnePackage = async (entry: BackupEntry): Promise<void> => {
+const restoreOnePackage = async (entry: BackupEntry): Promise<{ added: number; updated: number; warnings: unknown[] }> => {
   const w = debugWindow()
   w.__restoreProgress = { stage: 'reading', percent: 0 }
   const api = bridge()
@@ -881,9 +1022,10 @@ const restoreOnePackage = async (entry: BackupEntry): Promise<void> => {
   const file = new File([zipBlob], entry.name, { type: 'application/zip' })
   w.__restoreProgress = { stage: 'reading', percent: 0 }
   try {
-    await importHistory(file, 'merge', (progress) => {
+    const result = await importHistory(file, 'merge', (progress) => {
       w.__restoreProgress = progress
     })
+    return { added: result.added, updated: result.updated, warnings: result.warnings }
   } catch (error) {
     w.__lastRestoreError = clip(`[import-failed] ${describeError(error)}`)
     console.warn('[localBackup] restore import failed:', error)
@@ -915,6 +1057,9 @@ export const backupDebugState = () => {
       maxBackups: MAX_BACKUPS,
       duplicateWindowMs: DUPLICATE_WINDOW,
     },
+    backupStats: readBackupStats(),
+    shrinkHold: shrinkHold(),
+    protectedBaselines: readProtectedBaselines(),
     lastBackupAt: lastBackupAt(),
     lastAttemptAt: lastBackupAttemptAt(),
     lastStatus: lastBackupStatus(),

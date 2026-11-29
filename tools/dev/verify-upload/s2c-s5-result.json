@@ -1,0 +1,525 @@
+{
+  "version": "4.6.4",
+  "cases": [
+    {
+      "case": "400 解析失败（图片不支持/损坏）",
+      "syntheticStatus": 400,
+      "intercepted": 1,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "解析失败",
+        "retryLabel": "删除",
+        "staticLabel": "解析失败",
+        "overlayText": "解析失败",
+        "hasSpinner": false
+      },
+      "allImages": [
+        {
+          "name": "vr-tiny.png",
+          "title": "解析失败",
+          "retryLabel": "删除",
+          "staticLabel": "解析失败",
+          "overlayText": "解析失败",
+          "hasSpinner": false
+        }
+      ],
+      "noCard": false,
+      "elapsedMs": 241,
+      "toasts": [],
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    },
+    {
+      "case": "400 文件数配额",
+      "syntheticStatus": 400,
+      "intercepted": 1,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "上传失败",
+        "retryLabel": "删除",
+        "staticLabel": "上传失败",
+        "overlayText": "",
+        "hasSpinner": false
+      },
+      "allImages": [
+        {
+          "name": "vr-tiny.png",
+          "title": "上传失败",
+          "retryLabel": "删除",
+          "staticLabel": "上传失败",
+          "overlayText": "",
+          "hasSpinner": false
+        }
+      ],
+      "noCard": false,
+      "elapsedMs": 249,
+      "toasts": [
+        "已上传文件数达到上限（1000 个），可 删除文件"
+      ],
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    },
+    {
+      "case": "400 存储配额",
+      "syntheticStatus": 400,
+      "intercepted": 1,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "上传失败",
+        "retryLabel": "删除",
+        "staticLabel": "上传失败",
+        "overlayText": "",
+        "hasSpinner": false
+      },
+      "allImages": [
+        {
+          "name": "vr-tiny.png",
+          "title": "上传失败",
+          "retryLabel": "删除",
+          "staticLabel": "上传失败",
+          "overlayText": "",
+          "hasSpinner": false
+        }
+      ],
+      "noCard": false,
+      "elapsedMs": 250,
+      "toasts": [
+        "已上传文件占用空间达到上限（5.0GB），可 删除文件"
+      ],
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    },
+    {
+      "case": "400 通用参数错误",
+      "syntheticStatus": 400,
+      "intercepted": 1,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "上传失败",
+        "retryLabel": "删除",
+        "staticLabel": "上传失败",
+        "overlayText": "",
+        "hasSpinner": false
+      },
+      "allImages": [
+        {
+          "name": "vr-tiny.png",
+          "title": "上传失败",
+          "retryLabel": "删除",
+          "staticLabel": "上传失败",
+          "overlayText": "",
+          "hasSpinner": false
+        }
+      ],
+      "noCard": false,
+      "elapsedMs": 241,
+      "toasts": [
+        "已上传文件占用空间达到上限（5.0GB），可 删除文件"
+      ],
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    },
+    {
+      "case": "401 鉴权失败（真实形态的合成版）",
+      "syntheticStatus": 401,
+      "intercepted": 1,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "上传失败",
+        "retryLabel": "删除",
+        "staticLabel": "上传失败",
+        "overlayText": "",
+        "hasSpinner": false
+      },
+      "allImages": [
+        {
+          "name": "vr-tiny.png",
+          "title": "上传失败",
+          "retryLabel": "删除",
+          "staticLabel": "上传失败",
+          "overlayText": "",
+          "hasSpinner": false
+        }
+      ],
+      "noCard": false,
+      "elapsedMs": 227,
+      "toasts": [
+        "已上传文件占用空间达到上限（5.0GB），可 删除文件"
+      ],
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    },
+    {
+      "case": "402 余额不足",
+      "syntheticStatus": 402,
+      "intercepted": 1,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "上传失败",
+        "retryLabel": "删除",
+        "staticLabel": "上传失败",
+        "overlayText": "",
+        "hasSpinner": false
+      },
+      "allImages": [
+        {
+          "name": "vr-tiny.png",
+          "title": "上传失败",
+          "retryLabel": "删除",
+          "staticLabel": "上传失败",
+          "overlayText": "",
+          "hasSpinner": false
+        }
+      ],
+      "noCard": false,
+      "elapsedMs": 245,
+      "toasts": [
+        "已上传文件占用空间达到上限（5.0GB），可 删除文件"
+      ],
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    },
+    {
+      "case": "413 请求体过大",
+      "syntheticStatus": 413,
+      "intercepted": 1,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "上传失败",
+        "retryLabel": "删除",
+        "staticLabel": "上传失败",
+        "overlayText": "",
+        "hasSpinner": false
+      },
+      "allImages": [
+        {
+          "name": "vr-tiny.png",
+          "title": "上传失败",
+          "retryLabel": "删除",
+          "staticLabel": "上传失败",
+          "overlayText": "",
+          "hasSpinner": false
+        }
+      ],
+      "noCard": false,
+      "elapsedMs": 235,
+      "toasts": [
+        "已上传文件占用空间达到上限（5.0GB），可 删除文件"
+      ],
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    },
+    {
+      "case": "429 限流",
+      "syntheticStatus": 429,
+      "intercepted": 1,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "上传失败",
+        "retryLabel": "上传失败，点击重试",
+        "staticLabel": null,
+        "overlayText": "",
+        "hasSpinner": false
+      },
+      "allImages": [
+        {
+          "name": "vr-tiny.png",
+          "title": "上传失败",
+          "retryLabel": "上传失败，点击重试",
+          "staticLabel": null,
+          "overlayText": "",
+          "hasSpinner": false
+        }
+      ],
+      "noCard": false,
+      "elapsedMs": 239,
+      "toasts": [],
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    },
+    {
+      "case": "503 服务端繁忙",
+      "syntheticStatus": 503,
+      "intercepted": 1,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "服务器繁忙",
+        "retryLabel": "服务器繁忙，点击重试",
+        "staticLabel": null,
+        "overlayText": "服务器繁忙",
+        "hasSpinner": false
+      },
+      "allImages": [
+        {
+          "name": "vr-tiny.png",
+          "title": "服务器繁忙",
+          "retryLabel": "服务器繁忙，点击重试",
+          "staticLabel": null,
+          "overlayText": "服务器繁忙",
+          "hasSpinner": false
+        }
+      ],
+      "noCard": false,
+      "elapsedMs": 232,
+      "toasts": [],
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    }
+  ],
+  "boundary": [
+    {
+      "case": "0 字节 .png",
+      "expectation": "客户端应接受（大小校验通过），随后上传；这里合成 401 观察卡片",
+      "inject": {
+        "used": "DOM.setFileInputFiles",
+        "nodeId": 375,
+        "nodeIds": 3,
+        "filesInInput": 0
+      },
+      "intercepted": 1,
+      "card": {
+        "name": "vr-zero.png",
+        "title": "上传失败",
+        "retryLabel": "删除",
+        "staticLabel": "上传失败",
+        "overlayText": "",
+        "hasSpinner": false
+      },
+      "allImages": [
+        {
+          "name": "vr-zero.png",
+          "title": "上传失败",
+          "retryLabel": "删除",
+          "staticLabel": "上传失败",
+          "overlayText": "",
+          "hasSpinner": false
+        }
+      ],
+      "allCards": [],
+      "toasts": [],
+      "elapsedMs": 234
+    },
+    {
+      "case": "65MB .png（超单文件 64MB 上限）",
+      "expectation": "客户端应直接拒绝并 toast 大小超限",
+      "inject": {
+        "used": "DOM.setFileInputFiles",
+        "nodeId": 412,
+        "nodeIds": 3,
+        "filesInInput": 0
+      },
+      "intercepted": 0,
+      "card": null,
+      "allImages": [],
+      "allCards": [],
+      "toasts": [
+        "单个文件大小超过限制（64MB），请调整后重试"
+      ],
+      "elapsedMs": 14
+    },
+    {
+      "case": "无扩展名文件 vr-noext",
+      "expectation": "客户端应直接拒绝并 toast 格式不支持",
+      "inject": {
+        "used": "DOM.setFileInputFiles",
+        "nodeId": 450,
+        "nodeIds": 3,
+        "filesInInput": 0
+      },
+      "intercepted": 0,
+      "card": null,
+      "allImages": [],
+      "allCards": [],
+      "toasts": [
+        "上传的文件包含暂未支持的文件格式，请转换文件格式后重试。支持 PDF、DOC、XLSX、PPT、图片、文本、代码等。"
+      ],
+      "elapsedMs": 22
+    },
+    {
+      "case": "超长中文+emoji 文件名 .png",
+      "expectation": "客户端接受，文件名原样显示",
+      "inject": {
+        "used": "DOM.setFileInputFiles",
+        "nodeId": 488,
+        "nodeIds": 3,
+        "filesInInput": 0
+      },
+      "intercepted": 1,
+      "card": {
+        "name": "vr-超长中文文件名-附件上传失败复现测试-一二三四五六七八九十😀😀😀😀.png",
+        "title": "上传失败",
+        "retryLabel": "删除",
+        "staticLabel": "上传失败",
+        "overlayText": "",
+        "hasSpinner": false
+      },
+      "allImages": [
+        {
+          "name": "vr-超长中文文件名-附件上传失败复现测试-一二三四五六七八九十😀😀😀😀.png",
+          "title": "上传失败",
+          "retryLabel": "删除",
+          "staticLabel": "上传失败",
+          "overlayText": "",
+          "hasSpinner": false
+        }
+      ],
+      "allCards": [],
+      "toasts": [
+        "上传的文件包含暂未支持的文件格式，请转换文件格式后重试。支持 PDF、DOC、XLSX、PPT、图片、文本、代码等。"
+      ],
+      "elapsedMs": 223
+    },
+    {
+      "case": "30MB 随机内容 .png（非法图片）",
+      "expectation": "客户端接受（≤64MB），解码失败后仍上传",
+      "inject": {
+        "used": "DOM.setFileInputFiles",
+        "nodeId": 526,
+        "nodeIds": 3,
+        "filesInInput": 0
+      },
+      "intercepted": 1,
+      "card": {
+        "name": "vr-30mb.png",
+        "title": "上传失败",
+        "retryLabel": "删除",
+        "staticLabel": "上传失败",
+        "overlayText": "",
+        "hasSpinner": false
+      },
+      "allImages": [
+        {
+          "name": "vr-30mb.png",
+          "title": "上传失败",
+          "retryLabel": "删除",
+          "staticLabel": "上传失败",
+          "overlayText": "",
+          "hasSpinner": false
+        }
+      ],
+      "allCards": [],
+      "toasts": [
+        "上传的文件包含暂未支持的文件格式，请转换文件格式后重试。支持 PDF、DOC、XLSX、PPT、图片、文本、代码等。"
+      ],
+      "elapsedMs": 493
+    }
+  ],
+  "afterSetKeyLen": 22,
+  "interceptedTotal": 12,
+  "interceptedSample": [
+    {
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "method": "POST",
+      "status": 400,
+      "t": 1795850888348,
+      "delayMs": 120
+    },
+    {
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "method": "POST",
+      "status": 400,
+      "t": 1795850889378,
+      "delayMs": 120
+    },
+    {
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "method": "POST",
+      "status": 400,
+      "t": 1795850890391,
+      "delayMs": 120
+    },
+    {
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "method": "POST",
+      "status": 400,
+      "t": 1795850891430,
+      "delayMs": 120
+    },
+    {
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "method": "POST",
+      "status": 401,
+      "t": 1795850892460,
+      "delayMs": 120
+    },
+    {
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "method": "POST",
+      "status": 402,
+      "t": 1795850893438,
+      "delayMs": 120
+    },
+    {
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "method": "POST",
+      "status": 413,
+      "t": 1795850894469,
+      "delayMs": 120
+    },
+    {
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "method": "POST",
+      "status": 429,
+      "t": 1795850895451,
+      "delayMs": 120
+    },
+    {
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "method": "POST",
+      "status": 503,
+      "t": 1795850896440,
+      "delayMs": 120
+    },
+    {
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "method": "POST",
+      "status": 401,
+      "t": 1795850898023,
+      "delayMs": 120
+    },
+    {
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "method": "POST",
+      "status": 401,
+      "t": 1795850900671,
+      "delayMs": 120
+    },
+    {
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "method": "POST",
+      "status": 401,
+      "t": 1795850901860,
+      "delayMs": 120
+    }
+  ],
+  "finalBodyText": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索",
+  "realKeyRestored": true,
+  "afterRestoreKeyLen": 35
+}

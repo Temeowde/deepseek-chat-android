@@ -1,0 +1,43 @@
+{
+  "before": {
+    "version": "4.6.7",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  },
+  "afterReload": {
+    "version": "4.6.7",
+    "provider": "custom",
+    "keyLen": 35,
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  },
+  "inject": {
+    "used": "DOM.setFileInputFiles",
+    "nodeId": 34,
+    "nodeIds": 3,
+    "filesInInput": 0
+  },
+  "composer": {
+    "images": [],
+    "cards": [
+      {
+        "name": "vr-print.pdf",
+        "sub": "PDF 111 KB",
+        "title": "vr-print.pdf"
+      }
+    ]
+  },
+  "replyText": "新对话\n欢迎回来，想从哪里开始？\nvr-print.pdf\nPDF 111 KB\nVR 浏览器生成PDF本地解析测试\nvr-print.pdf 没能读取出文字（可能是扫描件、加密文件或体积过大），请换一份文件，或切换到 DeepSeek 通道让它来解析\n发消息或按住说话\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考",
+  "replyWaitMs": 0,
+  "mock": [],
+  "mockTotal": 0,
+  "restored": {
+    "version": "4.6.7",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  }
+}

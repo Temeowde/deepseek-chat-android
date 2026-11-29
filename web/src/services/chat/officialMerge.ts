@@ -1,4 +1,4 @@
-import type { Message } from './types.js'
+import type { Message, Session } from './types.js'
 
 /** 取一条消息的纯文本（用户取 content，助手取 text 块拼接） */
 export const messagePlainText = (message: Message): string => {
@@ -29,16 +29,21 @@ export const messageContentKey = (message: Message): string => {
 export const mergeOfficialWithLocal = (
   official: readonly Message[],
   local: readonly Message[]
-): { messages: Message[]; deduped: number } => {
+): { messages: Message[]; deduped: number; replaced: Map<string, string> } => {
   const knownIds = new Set(official.map((message) => message.id))
+  /** 内容指纹 → 官方消息 id：本地副本被去重后，子消息要挂回官方那条上，不能变成孤儿分支 */
+  const officialByKey = new Map<string, string>()
+  const keptByKey = new Map<string, string>()
   const seen = new Set<string>()
   for (const message of official) {
     const key = messageContentKey(message)
     if (key) {
       seen.add(key)
+      officialByKey.set(key, message.id)
     }
   }
   const merged = [...official]
+  const replaced = new Map<string, string>()
   let deduped = 0
   const candidates = local
     .filter((message) => !knownIds.has(message.id))
@@ -47,10 +52,16 @@ export const mergeOfficialWithLocal = (
     const key = messageContentKey(message)
     if (key && seen.has(key)) {
       deduped += 1
+      const target = officialByKey.get(key) ?? keptByKey.get(key)
+      // 同一内容只保留一份：被删掉的本地副本，其子消息要重挂到保留下来的那条上。
+      if (target && target !== message.id) {
+        replaced.set(message.id, target)
+      }
       continue
     }
     if (key) {
       seen.add(key)
+      keptByKey.set(key, message.id)
     }
     // 按时间插到官方序列中的对应位置
     let index = merged.length
@@ -63,7 +74,53 @@ export const mergeOfficialWithLocal = (
     }
     merged.splice(index, 0, message)
   }
-  return { messages: merged, deduped }
+  const remap = (id: string | null | undefined): string | null | undefined =>
+    id ? (replaced.get(id) ?? id) : id
+  const rewired = merged.map((message) => {
+    const parentId = remap(message.parentId)
+    const selectedChildId = remap(message.selectedChildId)
+    return parentId === message.parentId && selectedChildId === message.selectedChildId
+      ? message
+      : ({ ...message, parentId, selectedChildId } as Message)
+  })
+  return { messages: rewired, deduped, replaced }
+}
+
+/**
+ * 把会话里的 parentId / selectedChildId / rootMessageId 按替换表重映射。
+ * 官方同步去重后，本地分支选中的那条可能已被官方同内容消息替换，选择要跟着映射过去。
+ */
+export const remapSessionRefs = (
+  session: Session,
+  replaced: ReadonlyMap<string, string>
+): Session => {
+  if (replaced.size === 0) {
+    return session
+  }
+  const remap = (id: string | null | undefined): string | null | undefined =>
+    id ? (replaced.get(id) ?? id) : id
+  return {
+    ...session,
+    rootMessageId: remap(session.rootMessageId) as Session['rootMessageId'],
+    // leaf 一旦悬空，用户当前看到的分支就没了 —— 必须跟着同一条映射走
+    ...(session.activeLeafId !== undefined
+      ? { activeLeafId: remap(session.activeLeafId) as Session['activeLeafId'] }
+      : {}),
+    ...(session.activeLeafHistory
+      ? {
+          activeLeafHistory: session.activeLeafHistory
+            .map((id) => remap(id))
+            .filter((id): id is string => typeof id === 'string'),
+        }
+      : {}),
+    messages: session.messages.map((message) => {
+      const parentId = remap(message.parentId)
+      const selectedChildId = remap(message.selectedChildId)
+      return parentId === message.parentId && selectedChildId === message.selectedChildId
+        ? message
+        : ({ ...message, parentId, selectedChildId } as Message)
+    }),
+  }
 }
 
 /** 会话里是否存在内容完全重复的消息（同内容或同 id），用于决定是否在同步时顺手去重 */

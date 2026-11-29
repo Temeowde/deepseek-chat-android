@@ -1,0 +1,244 @@
+{
+  "cases": [
+    {
+      "id": "P0-图片",
+      "inject": {
+        "used": "DOM.setFileInputFiles",
+        "nodeId": 34,
+        "nodeIds": 3,
+        "filesInInput": 0
+      },
+      "cardBeforeSend": {
+        "images": [
+          {
+            "name": "vr-tiny.png",
+            "title": "vr-tiny.png",
+            "retryLabel": "删除",
+            "staticLabel": null,
+            "overlayText": "",
+            "hasSpinner": false
+          }
+        ],
+        "cards": []
+      },
+      "reply": {
+        "text": "P0 图片读取测试\n欢迎回来，想从哪里开始？\nP0 图片读取测试\n\nMOCK-REPLY 1\n\n发消息或按住说话\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考",
+        "elapsed": 298
+      },
+      "mockTotal": 1,
+      "mockRequest": {
+        "hasImagePart": true,
+        "imagePartCount": 1,
+        "imageBase64Len": 290,
+        "bodyLen": 505,
+        "preview": "{\"model\":\"mock-model\",\"messages\":[{\"role\":\"system\",\"content\":\"You are a helpful assistant.\"},{\"role\":\"user\",\"content\":[{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAAjklEQVR42u3QMQ0AAAgDsMlBIrKRgANOriZV0EwXhygQJEiQIEGCBAlCkCBBggQJEiQIQYIECRIkSJAgBAkSJEiQIEGCBCFIkCBBggQJEoQgQYIECRIkSBCCBAkSJEiQIEGCECRIkCBBggQJQpAgQYIECRIkCEGCBAkSJEiQIEEIEiRIkCBBggQhSJCgPwsxNUNJV5xHTAAAAABJRU5ErkJggg==\"}},{\"type\":\"text\",\"text\":\"P0 图片读取测试\"}]}],\"stream\":"
+      },
+      "pass": true
+    },
+    {
+      "id": "TXT-文本附件",
+      "inject": {
+        "used": "DOM.setFileInputFiles",
+        "nodeId": 83,
+        "nodeIds": 3,
+        "filesInInput": 0
+      },
+      "cardBeforeSend": {
+        "images": [],
+        "cards": [
+          {
+            "name": "a.txt",
+            "sub": "TXT 58 B",
+            "title": "a.txt"
+          }
+        ]
+      },
+      "reply": {
+        "text": "TXT 附件测试 【文件：a.txt】 HELL…\n欢迎回来，想从哪里开始？\na.txt\nTXT 58 B\nTXT 附件测试\n\nMOCK-REPLY 1\n\n发消息或按住说话\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考",
+        "elapsed": 339
+      },
+      "mockRequest": {
+        "hasDocumentText": false,
+        "bodyLen": 195,
+        "hasHello": true,
+        "preview": "{\"model\":\"mock-model\",\"messages\":[{\"role\":\"system\",\"content\":\"You are a helpful assistant.\"},{\"role\":\"user\",\"content\":\"TXT 附件测试\\n\\n【文件：a.txt】\\n\\nHELLO-TXT-123\\n第二行：文本附件冒烟测试。\\r\\n\"}],\"stream\":true}"
+      },
+      "pass": true
+    },
+    {
+      "id": "0字节",
+      "inject": {
+        "name": "zero.png",
+        "size": 0
+      },
+      "toasts": [
+        "这个文件是空的（0 字节），换一个文件"
+      ],
+      "composer": {
+        "images": [],
+        "cards": []
+      },
+      "pass": true
+    },
+    {
+      "id": "SVG",
+      "inject": {
+        "name": "bad.svg",
+        "size": 46
+      },
+      "toasts": [
+        "这种图片格式不支持（如 SVG/ICO/AVIF），请另存为 JPG/PNG 再上传"
+      ],
+      "composer": {
+        "images": [],
+        "cards": []
+      },
+      "pass": true
+    },
+    {
+      "id": "BMP",
+      "inject": {
+        "name": "bad.bmp",
+        "size": 57
+      },
+      "toasts": [
+        "这种图片格式不支持（如 SVG/ICO/AVIF），请另存为 JPG/PNG 再上传"
+      ],
+      "composer": {
+        "images": [],
+        "cards": []
+      },
+      "pass": true
+    },
+    {
+      "id": "假Key-401",
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "API Key 无效或已过期，请到设置里更换后重试",
+        "retryLabel": "API Key 无效或已过期，请到设置里更换后重试，点击重试",
+        "staticLabel": null,
+        "overlayText": "API Key 无效或已过期，请到设置里更换后重试",
+        "hasSpinner": false
+      },
+      "filesRequests": 1,
+      "statuses": [
+        401
+      ],
+      "toasts": [],
+      "pass": true
+    },
+    {
+      "id": "无Key重试",
+      "deleteKeySteps": {
+        "gear": true,
+        "data": true,
+        "apiRow": true,
+        "inKeyPage": true,
+        "deleteClicked": true,
+        "confirmed": true,
+        "keyLenAfter": 0,
+        "home": "欢迎回来，想从哪里开始？\nAPI Key 无效或已过期，请到设置里更换后重试\n深度思考\n智能搜索\n自定义 API\nAPI"
+      },
+      "cardStillThere": [
+        {
+          "name": "vr-tiny.png",
+          "title": "API Key 无效或已过期，请到设置里更换后重试",
+          "retryLabel": "API Key 无效或已过期，请到设置里更换后重试，点击重试",
+          "staticLabel": null,
+          "overlayText": "API Key 无效或已过期，请到设置里更换后重试",
+          "hasSpinner": false
+        }
+      ],
+      "retryClicked": "API Key 无效或已过期，请到设置里更换后重试，点击重试",
+      "toasts": [
+        "附件/识图需要 DeepSeek API Key，请到设置 → 数据管理填写。"
+      ],
+      "filesBefore": 1,
+      "filesAfter": 1,
+      "pass": true
+    },
+    {
+      "id": "上传中点发送",
+      "sendClick": "clicked",
+      "toasts": [
+        "还有附件没上传完成或上传失败，等它传完或删掉再发送"
+      ],
+      "composer": {
+        "images": [
+          {
+            "name": "vr-tiny.png",
+            "title": "vr-tiny.png",
+            "retryLabel": "删除",
+            "staticLabel": null,
+            "overlayText": "",
+            "hasSpinner": true
+          }
+        ],
+        "cards": []
+      },
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      },
+      "pass": true
+    },
+    {
+      "id": "413文案",
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "文件太大，换小一点的文件或先压缩再上传",
+        "retryLabel": "删除",
+        "staticLabel": "文件太大，换小一点的文件或先压缩再上传",
+        "overlayText": "文件太大，换小一点的文件或先压缩再上传",
+        "hasSpinner": false
+      },
+      "fetchLog": [
+        {
+          "url": "/anthropic/v1/files",
+          "t": 1795852883861,
+          "mode": "status"
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "before": {
+    "version": "4.6.11",
+    "mainScript": "file:///android_asset/chat/static/js/main.38a86738.js",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "custom": "{}",
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索\n数据管理\n自定义 API\n导入历史对话\n上传\n导出历史对话\n已导出\n已保存到 /storage/emulated/0/DS-Chat/deepseek_data-2026-11"
+  },
+  "version": "4.6.11",
+  "realKeyLen": 35,
+  "afterCustom": {
+    "version": "4.6.11",
+    "mainScript": "file:///android_asset/chat/static/js/main.38a86738.js",
+    "provider": "custom",
+    "keyLen": 35,
+    "custom": "{\"name\":\"vr-mock-11340\",\"baseUrl\":\"http:\\/\\/127.0.0.1:11340\\/v1\",\"model\":\"mock-model\",\"hasKey\":false,\"local\":true,\"keyLength\":0}",
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  },
+  "realKeyRestored": true,
+  "afterRestore": {
+    "version": "4.6.11",
+    "mainScript": "file:///android_asset/chat/static/js/main.38a86738.js",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "custom": "{}",
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  },
+  "cleanup": {
+    "deleted": [
+      "058391bc-f38d-4cba-8dab-9645ef4a8f4d",
+      "bf03b004-0a44-43cc-981f-f5f7b9009bb8"
+    ],
+    "count": 743
+  },
+  "finalBody": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+}

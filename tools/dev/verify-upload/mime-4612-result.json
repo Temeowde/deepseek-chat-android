@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "id": "svg+octet-stream",
+      "inject": {
+        "name": "mime-svg.svg",
+        "size": 46,
+        "type": "application/octet-stream"
+      },
+      "toasts": [
+        "这种图片格式不支持（如 SVG/ICO/AVIF），请另存为 JPG/PNG 再上传"
+      ],
+      "composer": {
+        "images": [],
+        "cards": []
+      },
+      "filesRequests": 0
+    },
+    {
+      "id": "bmp+octet-stream",
+      "inject": {
+        "name": "mime-bmp.bmp",
+        "size": 54,
+        "type": "application/octet-stream"
+      },
+      "toasts": [
+        "这种图片格式不支持（如 SVG/ICO/AVIF），请另存为 JPG/PNG 再上传"
+      ],
+      "composer": {
+        "images": [],
+        "cards": []
+      },
+      "filesRequests": 0
+    },
+    {
+      "id": "bmp+text/plain",
+      "inject": {
+        "name": "mime-bmp2.bmp",
+        "size": 54,
+        "type": "text/plain"
+      },
+      "toasts": [
+        "这种图片格式不支持（如 SVG/ICO/AVIF），请另存为 JPG/PNG 再上传"
+      ],
+      "composer": {
+        "images": [],
+        "cards": []
+      },
+      "filesRequests": 0
+    },
+    {
+      "id": "tiff+octet-stream",
+      "inject": {
+        "name": "mime-tiff.tiff",
+        "size": 52,
+        "type": "application/octet-stream"
+      },
+      "toasts": [
+        "这种图片格式不支持（如 SVG/ICO/AVIF），请另存为 JPG/PNG 再上传"
+      ],
+      "composer": {
+        "images": [],
+        "cards": []
+      },
+      "filesRequests": 0
+    }
+  ],
+  "version": "4.6.11",
+  "mainScript": "file:///android_asset/chat/static/js/main.38a86738.js",
+  "body": "置顶\n材料科学教材目录分析\n大二锻炼与饮食\n大一学生复盘与成长建议\n7 天内\n新对话\n电磁学目录概览\n初次打招呼\n初次问候\n打那队补充说明\n九九乘法表背诵\nDeepSeek API小白教程\n123网盘会员非必需\n初次打招呼\n你好，给我说出乘法口诀表\n九九乘法口诀表\n新对话\n只回复：MIXED_TEXT\n只回复：MIXED_TEXT\n新对话\n你好\n只回复：THINK_GLM\n只回复：TTS_TEST"
+}

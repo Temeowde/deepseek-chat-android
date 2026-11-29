@@ -110,10 +110,38 @@ window.bindChatDrawerDrag = function ({isOpen, change, blocked}) {
     if (!drag?.tracking) return false;
     settle(false); return true;
   };
-  const ignored = '[data-mascot],input,textarea,select,pre,table,[contenteditable=true],[role=slider],'
-    + 'dialog[open],[role=dialog],[role=menu],.ds-table-card,.ds-voice-pad,.ds-attach-panel';
+  /*
+   * 表格/代码块/文本区域本身会横向滚动手势，所以普通横滑先让给它们。
+   * 但从屏幕左边缘起手时，用户意图明确就是打开侧栏（官方 App 也是边缘滑动优先），
+   * 这时即使手指按在表格或 pre 上，也必须允许抽屉手势，否则用户会以为界面卡住。
+   */
+  const EDGE_OPEN_PX = 24;
+  const hardIgnored = '[data-mascot],input,textarea,select,[contenteditable=true],[role=slider],'
+    + 'dialog[open],[role=dialog],[role=menu],.ds-voice-pad,.ds-attach-panel';
+  /*
+   * 表格/代码块/文本块不是「禁止抽屉」，而是「先横向滚动、到边缘再交给抽屉」。
+   * 找到手指所在的最近一个可横向滚动的容器：只有它还没滚到最左（scrollLeft > 0）时，
+   * 才把这次右滑让给表格；已经到左边缘时，继续右滑就打开侧栏。
+   * 这样才和官方一致：表格不会完全吃掉侧栏手势，也不会一滑就误开。
+   */
+  const horizontalScroller = (target) => {
+    let node = target && target.nodeType === 1 ? target : null;
+    while (node && node !== document.body && node !== document.documentElement) {
+      const style = getComputedStyle(node);
+      if (/(auto|scroll)/.test(style.overflowX) && node.scrollWidth > node.clientWidth + 1) {
+        return node;
+      }
+      node = node.parentElement;
+    }
+    return null;
+  };
   const start = e => {
-    if (e.touches.length !== 1 || blocked() || document.querySelector('.ds-attach-panel') || e.target.closest?.(ignored)) {
+    const touch = e.touches[0];
+    const edgeStart = !isOpen() && !!touch && touch.clientX <= EDGE_OPEN_PX;
+    const blockedByTarget = e.target.closest?.(hardIgnored);
+    const scroller = horizontalScroller(e.target);
+    const tableNotAtEdge = !edgeStart && !!scroller && scroller.scrollLeft > 1;
+    if (e.touches.length !== 1 || blocked() || document.querySelector('.ds-attach-panel') || blockedByTarget) {
       cancel(); return;
     }
     if (release) clear();
@@ -121,14 +149,30 @@ window.bindChatDrawerDrag = function ({isOpen, change, blocked}) {
     if (!width) return;
     // 新版：侧栏不滑动，进度完全由手指位移决定。initial 是当前进度（0 或 1）
     const opened = isOpen();
+    /*
+     * 表格还没滚到左边缘：先让表格自己横向滚（不 preventDefault）；
+     * 手指继续拖到 scrollLeft=0 后，同一手势内接着进入抽屉，不用重新起手。
+     */
     drag = {id:t.identifier, x:t.clientX, y:t.clientY, when:e.timeStamp, width,
-      initial: opened ? width : 0, open:opened, tracking:false};
+      initial: opened ? width : 0, open:opened, tracking:false,
+      scroller: tableNotAtEdge ? scroller : null};
   };
   const move = e => {
     const d = drag, t = e.touches[0];
     if (!d) return;
     if (e.touches.length !== 1 || t.identifier !== d.id || blocked() || isOpen() !== d.open) { cancel(); return; }
     const dx = t.clientX - d.x, dy = t.clientY - d.y;
+    if (!d.tracking && d.scroller) {
+      if (d.scroller.scrollLeft > 1) {
+        // 表格还在滚：不拦截原生横向滚动，同时把起点跟到当前位置。
+        d.x = t.clientX
+        d.y = t.clientY
+        d.when = e.timeStamp
+        return
+      }
+      d.scroller = null
+      d.x = t.clientX - Math.max(0, Math.min(10, dx))
+    }
     if (!d.tracking) {
       if (Math.abs(dy) >= 10 && Math.abs(dy) >= Math.abs(dx)) { drag = null; return; }
       if (Math.abs(dx) < 10 || Math.abs(dx) < 1.25*Math.abs(dy)) return;

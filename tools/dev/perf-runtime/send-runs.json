@@ -1,0 +1,324 @@
+{
+  "at": "2026-11-29T04:28:00.855Z",
+  "snapshot": {
+    "providerDisplay": "deepseek",
+    "providerLS": "deepseek",
+    "localBackup": "true",
+    "customConfig": "{}",
+    "hasToken": false
+  },
+  "setup": {
+    "saveConfig": "{\"ok\":true}",
+    "savedCfg": "{\"name\":\"PERF-MOCK\",\"baseUrl\":\"http:\\/\\/127.0.0.1:11534\\/v1\",\"model\":\"mock-perf\",\"hasKey\":true,\"local\":true,\"keyLength\":12}",
+    "providerSave": true,
+    "providerRead": "custom"
+  },
+  "providerNow": {
+    "display": "custom",
+    "ls": "custom",
+    "cfg": "{\"name\":\"PERF-MOCK\",\"baseUrl\":\"http:\\/\\/127.0.0.1:11534\\/v1\",\"model\":\"mock-perf\",\"hasKey\":true,\"local\":true,\"keyLength\":12}",
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  },
+  "sessionId": "off_853bad2c-2e4e-489a-a939-b13de7d1a1e5",
+  "runs": [
+    {
+      "phase": "localBackup-on",
+      "i": 1,
+      "marker": "MOCK-1-",
+      "tClick": 2507,
+      "tBridge": null,
+      "tFirstChunk": null,
+      "tFirstText": 3187.5,
+      "tDone": null,
+      "clickToBridge": null,
+      "bridgeToFirstChunk": null,
+      "firstChunkToText": null,
+      "clickToFirstText": 681,
+      "clickToDone": null,
+      "events": 0,
+      "longtasks": [
+        {
+          "start": 2507,
+          "dur": 260
+        }
+      ],
+      "heapKB": 9766,
+      "button": "发送|cls=sendButton-ed6f47",
+      "bodyLen": 131,
+      "server": {
+        "n": 1,
+        "marker": "MOCK-1-",
+        "tRecv": 1795926466791,
+        "tFirstByte": 1795926467103,
+        "tEnd": 1795926467663,
+        "bytes": 412,
+        "path": "/v1/chat/completions",
+        "bodyLen": 152
+      }
+    },
+    {
+      "phase": "localBackup-on",
+      "i": 2,
+      "marker": "MOCK-2-",
+      "tClick": 4647.800000071526,
+      "tBridge": null,
+      "tFirstChunk": null,
+      "tFirstText": 5268.900000095367,
+      "tDone": null,
+      "clickToBridge": null,
+      "bridgeToFirstChunk": null,
+      "firstChunkToText": null,
+      "clickToFirstText": 621,
+      "clickToDone": null,
+      "events": 0,
+      "longtasks": [
+        {
+          "start": 4648,
+          "dur": 239
+        },
+        {
+          "start": 5584,
+          "dur": 80
+        }
+      ],
+      "heapKB": 9766,
+      "button": "发送|cls=sendButton-ed6f47",
+      "bodyLen": 202,
+      "server": {
+        "n": 2,
+        "marker": "MOCK-2-",
+        "tRecv": 1795926468889,
+        "tFirstByte": 1795926469189,
+        "tEnd": 1795926469746,
+        "bytes": 412,
+        "path": "/v1/chat/completions",
+        "bodyLen": 279
+      }
+    },
+    {
+      "phase": "localBackup-on",
+      "i": 3,
+      "marker": "MOCK-3-",
+      "tClick": 6434.900000095367,
+      "tBridge": null,
+      "tFirstChunk": null,
+      "tFirstText": 7087.5,
+      "tDone": null,
+      "clickToBridge": null,
+      "bridgeToFirstChunk": null,
+      "firstChunkToText": null,
+      "clickToFirstText": 653,
+      "clickToDone": null,
+      "events": 0,
+      "longtasks": [
+        {
+          "start": 6435,
+          "dur": 243
+        }
+      ],
+      "heapKB": 9766,
+      "button": "发送|cls=sendButton-ed6f47",
+      "bodyLen": 267,
+      "server": {
+        "n": 3,
+        "marker": "MOCK-3-",
+        "tRecv": 1795926470692,
+        "tFirstByte": 1795926471007,
+        "tEnd": 1795926471567,
+        "bytes": 412,
+        "path": "/v1/chat/completions",
+        "bodyLen": 406
+      }
+    },
+    {
+      "phase": "localBackup-off",
+      "i": 1,
+      "marker": "MOCK-4-",
+      "tClick": 1612.9000000953674,
+      "tBridge": null,
+      "tFirstChunk": null,
+      "tFirstText": 2245.600000023842,
+      "tDone": null,
+      "clickToBridge": null,
+      "bridgeToFirstChunk": null,
+      "firstChunkToText": null,
+      "clickToFirstText": 633,
+      "clickToDone": null,
+      "events": 0,
+      "longtasks": [
+        {
+          "start": 1613,
+          "dur": 229
+        }
+      ],
+      "heapKB": 9766,
+      "button": "发送|cls=sendButton-ed6f47",
+      "bodyLen": 133,
+      "server": {
+        "n": 4,
+        "marker": "MOCK-4-",
+        "tRecv": 1795926473990,
+        "tFirstByte": 1795926474302,
+        "tEnd": 1795926474862,
+        "bytes": 412,
+        "path": "/v1/chat/completions",
+        "bodyLen": 153
+      }
+    },
+    {
+      "phase": "localBackup-off",
+      "i": 2,
+      "marker": "MOCK-5-",
+      "tClick": 3678.2000000476837,
+      "tBridge": null,
+      "tFirstChunk": null,
+      "tFirstText": 4333.800000071526,
+      "tDone": null,
+      "clickToBridge": null,
+      "bridgeToFirstChunk": null,
+      "firstChunkToText": null,
+      "clickToFirstText": 656,
+      "clickToDone": null,
+      "events": 0,
+      "longtasks": [
+        {
+          "start": 3678,
+          "dur": 247
+        }
+      ],
+      "heapKB": 9766,
+      "button": "发送|cls=sendButton-ed6f47",
+      "bodyLen": 202,
+      "server": {
+        "n": 5,
+        "marker": "MOCK-5-",
+        "tRecv": 1795926476077,
+        "tFirstByte": 1795926476383,
+        "tEnd": 1795926476944,
+        "bytes": 412,
+        "path": "/v1/chat/completions",
+        "bodyLen": 281
+      }
+    },
+    {
+      "phase": "localBackup-off",
+      "i": 3,
+      "marker": "MOCK-6-",
+      "tClick": 5475.400000095367,
+      "tBridge": null,
+      "tFirstChunk": null,
+      "tFirstText": 6126.200000047684,
+      "tDone": null,
+      "clickToBridge": null,
+      "bridgeToFirstChunk": null,
+      "firstChunkToText": null,
+      "clickToFirstText": 651,
+      "clickToDone": null,
+      "events": 0,
+      "longtasks": [
+        {
+          "start": 5475,
+          "dur": 253
+        }
+      ],
+      "heapKB": 9766,
+      "button": "发送|cls=sendButton-ed6f47",
+      "bodyLen": 271,
+      "server": {
+        "n": 6,
+        "marker": "MOCK-6-",
+        "tRecv": 1795926477868,
+        "tFirstByte": 1795926478182,
+        "tEnd": 1795926478741,
+        "bytes": 412,
+        "path": "/v1/chat/completions",
+        "bodyLen": 409
+      }
+    }
+  ],
+  "phases": {
+    "localBackup-on": {
+      "clickToFirstText": [
+        681,
+        621,
+        653
+      ],
+      "clickToFirstTextMedian": 653
+    },
+    "localBackup-off": {
+      "clickToFirstText": [
+        633,
+        656,
+        651
+      ],
+      "clickToFirstTextMedian": 651
+    }
+  },
+  "mockMeta": [
+    {
+      "n": 1,
+      "marker": "MOCK-1-",
+      "tRecv": 1795926466791,
+      "tFirstByte": 1795926467103,
+      "tEnd": 1795926467663,
+      "bytes": 412,
+      "path": "/v1/chat/completions",
+      "bodyLen": 152
+    },
+    {
+      "n": 2,
+      "marker": "MOCK-2-",
+      "tRecv": 1795926468889,
+      "tFirstByte": 1795926469189,
+      "tEnd": 1795926469746,
+      "bytes": 412,
+      "path": "/v1/chat/completions",
+      "bodyLen": 279
+    },
+    {
+      "n": 3,
+      "marker": "MOCK-3-",
+      "tRecv": 1795926470692,
+      "tFirstByte": 1795926471007,
+      "tEnd": 1795926471567,
+      "bytes": 412,
+      "path": "/v1/chat/completions",
+      "bodyLen": 406
+    },
+    {
+      "n": 4,
+      "marker": "MOCK-4-",
+      "tRecv": 1795926473990,
+      "tFirstByte": 1795926474302,
+      "tEnd": 1795926474862,
+      "bytes": 412,
+      "path": "/v1/chat/completions",
+      "bodyLen": 153
+    },
+    {
+      "n": 5,
+      "marker": "MOCK-5-",
+      "tRecv": 1795926476077,
+      "tFirstByte": 1795926476383,
+      "tEnd": 1795926476944,
+      "bytes": 412,
+      "path": "/v1/chat/completions",
+      "bodyLen": 281
+    },
+    {
+      "n": 6,
+      "marker": "MOCK-6-",
+      "tRecv": 1795926477868,
+      "tFirstByte": 1795926478182,
+      "tEnd": 1795926478741,
+      "bytes": 412,
+      "path": "/v1/chat/completions",
+      "bodyLen": 409
+    }
+  ],
+  "cleanup": {
+    "provider": "deepseek",
+    "custom": "cleared",
+    "localBackup": "true"
+  }
+}

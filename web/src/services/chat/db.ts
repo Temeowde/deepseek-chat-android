@@ -59,8 +59,8 @@ const abortTransaction = (tx: { abort(): void }) => {
 }
 
 // 每个操作拿到连接后立即创建事务；IndexedDB 按创建顺序执行范围重叠的事务，读取总能看到之前发起的写入。
-const getDB = () =>
-  (dbPromise ??= openDB<ChatDB>('chat-demo', DB_VERSION, {
+const openDatabase = () =>
+  openDB<ChatDB>('chat-demo', DB_VERSION, {
     upgrade(db, _oldVersion, _newVersion, tx) {
       // 初始化当前格式需要的存储与索引，不迁移旧消息。
       for (const name of ['sessions', 'files', 'sessionsStaging', 'filesStaging'] as const) {
@@ -75,11 +75,37 @@ const getDB = () =>
         summaries.createIndex('fileIds', 'fileIds', { multiEntry: true })
       }
     },
-  }).catch((error: unknown) => {
-    // 打开失败后允许界面重试，避免一直复用已拒绝的 Promise。
-    dbPromise = null
-    throw error
-  }))
+    blocked() {
+      // 旧页面/另一个 WebView 还占着数据库：open 会一直等下去，必须有超时兜底
+      console.warn('[db] IndexedDB open blocked by another page')
+    },
+    blocking() {
+      console.warn('[db] IndexedDB close requested by an upgrade in another page')
+    },
+  })
+
+/**
+ * 打开本地数据库。
+ *
+ * IndexedDB 的 open 在「被另一个页面占用 / 存储损坏 / 版本升级被卡住」时可能永远不
+ * resolve，旧版就一直停在加载界面。这里加 15 秒超时：失败后允许界面重试，不再无限白屏。
+ */
+const getDB = () =>
+  (dbPromise ??= (() => {
+    let timer = 0
+    const timeout = new Promise<never>((_, reject) => {
+      timer = window.setTimeout(() => {
+        dbPromise = null
+        reject(new Error('本地数据库打开超时（可能被旧页面占用或存储异常）'))
+      }, 15_000)
+    })
+    return Promise.race([openDatabase(), timeout])
+      .finally(() => window.clearTimeout(timer))
+      .catch((error: unknown) => {
+        dbPromise = null
+        throw error
+      })
+  })())
 
 export const loadSessionSummaries = async (): Promise<SessionSummary[]> =>
   (await (await getDB()).getAll('sessionSummaries')).map(toSessionSummary)
@@ -139,19 +165,68 @@ export const saveSummary = async (summary: SessionSummary): Promise<void> => {
   await tx.done
 }
 
-export const saveSession = async (session: Session, files: StoredFile[] = []): Promise<void> => {
+/** 写库来源：后台/同步/维护类写入受「消息只能多不能少」保护，用户显式操作不受限。 */
+export type SaveOrigin = 'user' | 'send' | 'import' | 'sync' | 'background' | 'migrate' | 'repair' | 'rollback'
+
+export type SaveSessionOptions = {
+  origin?: SaveOrigin
+  /**
+   * 消息数保护：默认对非用户来源开启。
+   * 触发时整个事务回滚、抛 SessionShrinkError，磁盘上的旧数据保持完好。
+   */
+  guardNoShrink?: boolean
+}
+
+/** 写入会让会话消息变少（数据安全红线），调用方应保留旧版本。 */
+export class SessionShrinkError extends Error {
+  readonly code = 'SESSION_SHRINK'
+  constructor(readonly sessionId: string, readonly before: number, readonly after: number) {
+    super(`refused to shrink session ${sessionId}: ${before} -> ${after}`)
+    this.name = 'SessionShrinkError'
+  }
+}
+
+const GUARD_ORIGINS: ReadonlySet<SaveOrigin> = new Set<SaveOrigin>([
+  'sync',
+  'background',
+  'migrate',
+  'repair',
+])
+
+export const saveSession = async (
+  session: Session,
+  files: StoredFile[] = [],
+  options: SaveSessionOptions = {}
+): Promise<void> => {
   const summary = storedSummary(session)
+  const origin = options.origin ?? 'user'
+  const guard = options.guardNoShrink ?? GUARD_ORIGINS.has(origin)
   const tx = (await getDB()).transaction(['sessions', 'sessionSummaries', 'files'], 'readwrite')
   await Promise.all([
     (async () => {
       try {
+        if (guard) {
+          /*
+           * 最后一道防线：任何同步/后台/迁移写入都不允许让会话少消息。
+           * 读旧值 → 比对 → 不满足就 abort，磁盘上仍是旧数据。
+           */
+          const previous = await tx.objectStore('sessions').get(session.id)
+          if (previous && previous.messages.length > session.messages.length) {
+            abortTransaction(tx)
+            throw new SessionShrinkError(session.id, previous.messages.length, session.messages.length)
+          }
+        }
         for (const file of files) {
           await tx.objectStore('files').put(file)
         }
         await tx.objectStore('sessions').put(session)
         await tx.objectStore('sessionSummaries').put(summary)
       } catch (error) {
-        abortTransaction(tx)
+        try {
+          abortTransaction(tx)
+        } catch {
+          // 事务已中止
+        }
         throw error
       }
     })(),

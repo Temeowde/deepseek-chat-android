@@ -2,6 +2,7 @@ import { formatDate } from '../../utils/format.js'
 import * as db from './db.js'
 import { applyHistory, useChatStore, type HistoryImportMode } from './store.js'
 import type { FileAttachment, Session } from './types.js'
+import type { ImportWarning } from './history/importArchive.js'
 
 export { BackupError } from './history/errors.js'
 
@@ -53,13 +54,19 @@ type ImageBackfillReport = {
 const trimSessionImages = (
   sessions: Session[],
   keepPerSession = IMAGE_KEEP_PER_SESSION,
+  /** 只保留这个时间点之后的消息里的图片（增量备份用；更早的图片已在完整基线里） */
+  sinceMs?: number,
 ): { sessions: Session[]; omitted: number; kept: number } => {
   let omitted = 0
   let kept = 0
+  const cutoff = sinceMs === undefined ? undefined : Math.max(0, sinceMs - 120_000)
   const next = sessions.map((session) => {
     const images: { id: string; at: number }[] = []
     for (const message of session.messages) {
       if (message.role !== 'user') {
+        continue
+      }
+      if (cutoff !== undefined && Number(message.createdAt) <= cutoff) {
         continue
       }
       for (const file of message.files ?? []) {
@@ -68,7 +75,7 @@ const trimSessionImages = (
         }
       }
     }
-    if (images.length <= keepPerSession) {
+    if (images.length <= keepPerSession && cutoff === undefined) {
       kept += images.length
       return session
     }
@@ -226,6 +233,8 @@ export const exportHistory = (
   /** 按「每条会话最近 20 张」规则主动省略的旧图片数 */
   omittedImages: number
   skippedSessions: number
+  /** 实际写进归档的消息总数（用于备份「只增不减」判断） */
+  messages: number
 }> =>
   enqueueBackup(async () => {
     const onProgress = options.onProgress
@@ -252,6 +261,7 @@ export const exportHistory = (
     let emptyResponses = 0
     let skippedImages = 0
     let skippedSessions = 0
+    let messages = 0
     /** 只有标题、没有正文的「空壳会话」：也写进归档，导入后对话不消失，打开时再从官方补正文 */
     let shells = 0
     const withTimeout = <T,>(run: () => Promise<T>, ms = FETCH_TIMEOUT): Promise<T> =>
@@ -421,6 +431,7 @@ export const exportHistory = (
         // exportArchive 内部跳过/容错统计：图片缺失、非法时间、损坏会话
         skippedImages = report?.skippedImages ?? 0
         skippedSessions += report?.skippedSessions ?? 0
+        messages = report?.messages ?? messages
       },
       options.diagnostics
     )
@@ -446,6 +457,7 @@ export const exportHistory = (
       noRemoteUrlImages: images.noRemoteUrl,
       omittedImages,
       skippedSessions,
+      messages,
     }
   })
 
@@ -547,17 +559,20 @@ export const importHistory = (
 ) => enqueueBackup(async () => {
   const { checkArchiveFormat, importArchive } = await import('./history/importArchive.js')
   await checkArchiveFormat(file)
-  return applyHistory(async () => {
+  let warnings: ImportWarning[] = []
+  const applied = await applyHistory(async () => {
     let lastPercent = -1
-    await importArchive(file, mode === 'merge', (done, total) => {
+    const result = await importArchive(file, mode === 'merge', (done, total) => {
       const percent = Math.min(100, Math.floor(done / total * 100))
       if (percent !== lastPercent) {
         onProgress({ stage: 'reading', percent })
         lastPercent = percent
       }
     })
+    warnings = result.warnings
     onProgress({ stage: 'saving' })
   }, mode)
+  return { ...applied, warnings }
 })
 
 /** 确认删除后调用：以空历史原子替换全部本地会话与附件，保留 API Key 和其他设置。 */

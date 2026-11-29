@@ -34,9 +34,11 @@ import type { AssistantMessage, UserMessage } from './types.js'
 
 const SUMMARIZE_MODEL: ChatModel = 'deepseek-flash'
 /** 每段摘要请求最多覆盖的估算 token（官方通道单次输入 32768，留足余量） */
-const CHUNK_TOKEN_BUDGET = 14000
+const CHUNK_TOKEN_BUDGET = 18000
+/** 并行摘要数：DeepSeek flash 并发 3 一般不会触发限流，能把几分钟压到几十秒 */
+const SUMMARY_CONCURRENCY = 3
 /** 一次点击最多调用多少次摘要（超过就把进度存下来，让用户再点一次继续） */
-const MAX_CHUNKS_PER_CLICK = 24
+/* 一次点击压到能继续对话为止，不再人为限制段数；用户可以随时取消。 */
 /** 手动压缩：最近保留的原文轮次（压缩后仍原样发送） */
 const KEEP_RECENT_ROUNDS = 8
 /** 实在装不下时，最多把保留的原文轮次一路压到 2 轮 */
@@ -50,7 +52,7 @@ const SEGMENT_MAX_CHARS = 1200
 /** 单条消息进入摘要文本时的截断长度（字符） */
 const MESSAGE_CLIP_CHARS = 4500
 /** 段数上限：超过后合并最早两段（重新从原文生成） */
-const MAX_SEGMENTS = 12
+const MAX_SEGMENTS = 48
 
 const COMPRESS_SYSTEM =
   'You are a context-compression assistant. Summarize the provided conversation faithfully and compactly. Keep all identifiers, codes, passwords, IDs, numbers, dates, names, decisions, agreements, pending tasks, user preferences and open questions verbatim. Never invent information.'
@@ -100,14 +102,15 @@ const roundsTokens = (rounds: [UserMessage, AssistantMessage][]): number =>
 
 /** 按 token 预算把待压缩轮次分组；单轮超预算时单独成一组 */
 const chunkRounds = (
-  rounds: [UserMessage, AssistantMessage][]
+  rounds: [UserMessage, AssistantMessage][],
+  budget = CHUNK_TOKEN_BUDGET
 ): [UserMessage, AssistantMessage][][] => {
   const chunks: [UserMessage, AssistantMessage][][] = []
   let current: [UserMessage, AssistantMessage][] = []
   let currentTokens = 0
   for (const round of rounds) {
     const tokens = estimateTokens(roundText(round)) + 8
-    if (current.length > 0 && currentTokens + tokens > CHUNK_TOKEN_BUDGET) {
+    if (current.length > 0 && currentTokens + tokens > budget) {
       chunks.push(current)
       current = []
       currentTokens = 0
@@ -122,12 +125,17 @@ const chunkRounds = (
 }
 
 /** 调用当前通道做一次「非流式」收集（内部用流式接口收集正文） */
-const summarizeOnce = async (prompt: string): Promise<string> => {
+const summarizeOnce = async (prompt: string, externalSignal?: AbortSignal): Promise<string> => {
   const settings = useSettings.getState()
   const provider = settings.provider
   const messages: MessageParam[] = [{ role: 'user', content: prompt }]
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 120_000)
+  const onExternalAbort = () => controller.abort()
+  if (externalSignal) {
+    if (externalSignal.aborted) controller.abort()
+    else externalSignal.addEventListener('abort', onExternalAbort)
+  }
   const signal = controller.signal
   try {
     let events: AsyncGenerator<MessageStreamEvent>
@@ -191,15 +199,16 @@ const summarizeOnce = async (prompt: string): Promise<string> => {
     throw error instanceof Error ? error : new Error(String(error))
   } finally {
     clearTimeout(timer)
+    externalSignal?.removeEventListener('abort', onExternalAbort)
   }
 }
 
 /** 摘要调用遇到限流/临时 5xx 时自动重试，减少长压缩中途断掉 */
-const summarizeWithRetry = async (prompt: string): Promise<string> => {
+const summarizeWithRetry = async (prompt: string, signal?: AbortSignal): Promise<string> => {
   let lastError: unknown
   for (let attempt = 0; attempt < 3; attempt += 1) {
     try {
-      return await summarizeOnce(prompt)
+      return await summarizeOnce(prompt, signal)
     } catch (error) {
       lastError = error
       const status = (error as { status?: number }).status
@@ -343,10 +352,18 @@ export class CompressProgressError extends Error {
  * @param limitTokens 服务端返回的上下文上限（从错误文案里解析；未知时用保守值）
  * @param questionTokens 本轮提问自身的估算 token（压缩目标要从总预算里扣掉它）
  */
+export type CompressProgress = {
+  phase: 'summarizing' | 'saving'
+  chunk: number
+  coveredRounds: number
+}
+
 export const compressSessionContext = async (
   sessionId: string,
   limitTokens?: number | null,
-  questionTokens = 0
+  questionTokens = 0,
+  onProgress?: (progress: CompressProgress) => void,
+  signal?: AbortSignal
 ): Promise<CompressResult> => {
   const state = useChatStore.getState()
   const session = state.sessionCache[sessionId]
@@ -382,39 +399,48 @@ export const compressSessionContext = async (
     }
   }
 
-  /** 压掉 covered..rounds.length-keep 之间的轮次；返回是否因为代价上限停下 */
+  /**
+   * 压掉 covered..rounds.length-keep 之间的轮次。
+   * 每批并行 SUMMARY_CONCURRENCY 段摘要，但仍按原文顺序写入 segments，保证记忆顺序正确。
+   */
   const compressAvailable = async (keep: number): Promise<boolean> => {
     const keepFrom = rounds.length - keep
     const available = rounds.slice(covered, keepFrom)
-    for (const chunk of chunkRounds(available)) {
-      if (chunkCount >= MAX_CHUNKS_PER_CLICK) {
-        return true
-      }
+    const chunks = chunkRounds(available)
+    let index = 0
+    while (index < chunks.length) {
       // 第一次必须压；之后压到目标以下就停
       if (chunkCount > 0 && remaining() <= target) {
         return false
       }
-      const transcript = chunk.map(roundText).filter(Boolean).join('\n\n')
-      if (!transcript) {
-        covered += chunk.length
-        continue
+      if (signal?.aborted) {
+        if (covered > start) persist()
+        throw new Error('已取消压缩')
       }
-      let summary: string
-      try {
-        summary = await summarizeWithRetry(buildInstruction(transcript))
-      } catch (error) {
-        if (covered > start) {
-          persist()
-          const reason = error instanceof Error ? error.message : String(error)
-          throw new Error(`${reason}（已保存前 ${covered} 轮进度，可再点一次继续）`)
+      const batch = chunks.slice(index, index + SUMMARY_CONCURRENCY)
+      onProgress?.({
+        phase: 'summarizing',
+        chunk: chunkCount + 1,
+        coveredRounds: covered,
+      })
+      const results = await Promise.all(
+        batch.map(async (chunk) => {
+          const transcript = chunk.map(roundText).filter(Boolean).join('\n\n')
+          if (!transcript) return { chunk, summary: null }
+          const summary = await summarizeWithRetry(buildInstruction(transcript), signal)
+          return { chunk, summary }
+        })
+      )
+      for (const { chunk, summary } of results) {
+        if (summary) {
+          segments = [...segments, { summary, from: covered, to: covered + chunk.length }]
         }
-        throw error
+        covered += chunk.length
+        chunkCount += 1
       }
-      segments = [...segments, { summary, from: covered, to: covered + chunk.length }]
-      covered += chunk.length
-      chunkCount += 1
-      // 每压完一段就落盘：长对话中途失败也不会白花前面几段的钱
+      // 每批压完落盘；中途断开也不白花前面几段
       persist()
+      index += batch.length
     }
     return false
   }

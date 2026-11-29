@@ -1,0 +1,304 @@
+{
+  "at": "2026-11-29T04:35:38.686Z",
+  "version": "4.6.50",
+  "chatUp": {
+    "name": "chat-up",
+    "gestureMs": 5833,
+    "calls": 5,
+    "gestureResults": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ],
+    "stats": {
+      "frames": 640,
+      "avgMs": 9.32,
+      "p50": 8.5,
+      "p95": 15.4,
+      "maxMs": 98.1,
+      "over33": 9,
+      "over50": 2,
+      "over100": 0,
+      "fps": 107.3,
+      "histogram": {
+        "<=16.7": 614,
+        "16.7-33.4": 17,
+        "33.4-50": 7,
+        "50-100": 2,
+        ">100": 0
+      },
+      "lts": [
+        {
+          "start": 7030,
+          "dur": 88
+        }
+      ],
+      "ltsCount": 1,
+      "ltsTotal": 88,
+      "ltsTop": [
+        88
+      ]
+    },
+    "gfx": {
+      "frames": "526",
+      "janky": "54",
+      "jankyPct": "10.27",
+      "p50": "13ms",
+      "p90": "19ms",
+      "p95": "21ms",
+      "p99": "27ms",
+      "slowUi": "45",
+      "slowDraw": "54",
+      "deadlineMissed": "54"
+    },
+    "heapBefore": 7.54,
+    "heapAfter": 11.05,
+    "nodesBefore": 2483,
+    "nodesAfter": 3584,
+    "stBefore": {
+      "scrollTop": 8057,
+      "scrollH": 8680
+    },
+    "stAfter": {
+      "scrollTop": 9066,
+      "scrollH": 20479
+    }
+  },
+  "chatDown": {
+    "name": "chat-down",
+    "gestureMs": 5791,
+    "calls": 5,
+    "gestureResults": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ],
+    "stats": {
+      "frames": 643,
+      "avgMs": 9.16,
+      "p50": 8.4,
+      "p95": 15.9,
+      "maxMs": 51.5,
+      "over33": 6,
+      "over50": 1,
+      "over100": 0,
+      "fps": 109.2,
+      "histogram": {
+        "<=16.7": 617,
+        "16.7-33.4": 20,
+        "33.4-50": 5,
+        "50-100": 1,
+        ">100": 0
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": []
+    },
+    "gfx": {
+      "frames": "445",
+      "janky": "106",
+      "jankyPct": "23.82",
+      "p50": "16ms",
+      "p90": "22ms",
+      "p95": "24ms",
+      "p99": "32ms",
+      "slowUi": "100",
+      "slowDraw": "106",
+      "deadlineMissed": "106"
+    },
+    "heapBefore": 7.45,
+    "heapAfter": 10.06,
+    "nodesBefore": 3584,
+    "nodesAfter": 3581,
+    "stBefore": {
+      "scrollTop": 9066,
+      "scrollH": 20479
+    },
+    "stAfter": {
+      "scrollTop": 19856,
+      "scrollH": 20479
+    }
+  },
+  "chatInfo": {
+    "openMs": 0,
+    "wallMs": 1262,
+    "scrollH": 8680,
+    "clientH": 623,
+    "scrollTop": 8057,
+    "nodes": 2483,
+    "rect": [
+      0,
+      80,
+      360,
+      623
+    ]
+  },
+  "drawerInfo": {
+    "rows": 744,
+    "rect": [
+      0,
+      112,
+      268,
+      612
+    ],
+    "scrollH": 19474,
+    "clientH": 612,
+    "nodes": 1730,
+    "sample": [
+      {
+        "id": "off_8da29379-e",
+        "h": 44,
+        "top": 140,
+        "contentVisibility": "auto",
+        "containIntrinsicSize": "auto 44px",
+        "contain": "none",
+        "text": "大二锻炼与饮食"
+      },
+      {
+        "id": "off_db77af99-5",
+        "h": 44,
+        "top": 184,
+        "contentVisibility": "auto",
+        "containIntrinsicSize": "auto 44px",
+        "contain": "none",
+        "text": "材料科学教材目录分析"
+      },
+      {
+        "id": "off_bfa9174f-c",
+        "h": 44,
+        "top": 228,
+        "contentVisibility": "auto",
+        "containIntrinsicSize": "auto 44px",
+        "contain": "none",
+        "text": "机械设计基础第一章速成"
+      },
+      {
+        "id": "off_d89e1bd7-d",
+        "h": 62,
+        "top": 19666,
+        "contentVisibility": "auto",
+        "containIntrinsicSize": "auto 44px",
+        "contain": "none",
+        "text": ""
+      },
+      {
+        "id": "off_416d14af-d",
+        "h": 62,
+        "top": 19728,
+        "contentVisibility": "auto",
+        "containIntrinsicSize": "auto 44px",
+        "contain": "none",
+        "text": ""
+      },
+      {
+        "id": "off_f214b045-4",
+        "h": 62,
+        "top": 19790,
+        "contentVisibility": "auto",
+        "containIntrinsicSize": "auto 44px",
+        "contain": "none",
+        "text": ""
+      }
+    ]
+  },
+  "drawerScroll": {
+    "name": "drawer",
+    "gestureMs": 4665,
+    "calls": 4,
+    "gestureResults": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ],
+    "stats": {
+      "frames": 451,
+      "avgMs": 10.58,
+      "p50": 8.8,
+      "p95": 22.3,
+      "maxMs": 51.7,
+      "over33": 4,
+      "over50": 1,
+      "over100": 0,
+      "fps": 94.5,
+      "histogram": {
+        "<=16.7": 390,
+        "16.7-33.4": 57,
+        "33.4-50": 3,
+        "50-100": 1,
+        ">100": 0
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": []
+    },
+    "gfx": {
+      "frames": "428",
+      "janky": "53",
+      "jankyPct": "12.38",
+      "p50": "14ms",
+      "p90": "20ms",
+      "p95": "22ms",
+      "p99": "26ms",
+      "slowUi": "50",
+      "slowDraw": "53",
+      "deadlineMissed": "53"
+    },
+    "heapBefore": 11.56,
+    "heapAfter": 13.46,
+    "nodesBefore": 1730,
+    "nodesAfter": 1730,
+    "stBefore": {
+      "scrollTop": 0,
+      "scrollH": 19474
+    },
+    "stAfter": {
+      "scrollTop": 8800,
+      "scrollH": 17970
+    }
+  },
+  "drawerBottomCheck": {
+    "scrollTop": 17956,
+    "maxScroll": 17956,
+    "lastRow": {
+      "id": "off_f214b045-473a-4f6f-9c3a-92e3da7a9112",
+      "title": "“知识星球”中，已经加入超过7天的星球怎么退款",
+      "top": 680,
+      "h": 44
+    },
+    "visibleCount": 36,
+    "zeroHeight": 0,
+    "emptyText": 23,
+    "missPoints": [
+      130,
+      290,
+      730,
+      770
+    ],
+    "firstVisibleIdx": 513
+  },
+  "clickLast": {
+    "error": "timeout",
+    "id": "off_f214b045-473a-4f6f-9c3a-92e3da7a9112",
+    "title": "“知识星球”中，已经加入超过7天的星球怎么退款",
+    "active": {
+      "id": "off_f214b045-473a-4f6f-9c3a-92e3da7a9112",
+      "title": "“知识星球”中，已经加入超过7天的星球怎么退款"
+    }
+  },
+  "clickPrev": {
+    "error": "timeout",
+    "id": "off_416d14af-d1c1-45bb-8180-16b14340d1fb",
+    "title": "家里人计划外出工作挣钱，孩子已在学校住校，家中仅剩一位行动不便（",
+    "active": {
+      "id": "off_416d14af-d1c1-45bb-8180-16b14340d1fb",
+      "title": "家里人计划外出工作挣钱，孩子已在学校住校，家中仅剩一位行动不便（"
+    }
+  }
+}

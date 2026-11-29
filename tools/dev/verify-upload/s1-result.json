@@ -1,0 +1,79 @@
+{
+  "scenario": "S1 DeepSeek 无 Key 加图片",
+  "version": null,
+  "toasts": [],
+  "net": [
+    {
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "method": "POST",
+      "bodySize": null,
+      "startedAt": 1795850628063,
+      "status": null,
+      "error": null,
+      "durationMs": null
+    }
+  ],
+  "composer": {
+    "images": [
+      {
+        "name": "vr-tiny.png",
+        "title": "vr-tiny.png",
+        "retryLabel": "删除",
+        "staticLabel": null,
+        "overlayText": "",
+        "hasSpinner": true
+      }
+    ],
+    "cards": []
+  },
+  "send": {
+    "label": "发送",
+    "ariaDisabled": "true",
+    "cls": "sendButton-ed6f47 disabled-ed6f47"
+  },
+  "before": {
+    "appVersion": "4.6.4",
+    "mainScript": "file:///android_asset/chat/static/js/main.6dd69fe1.js",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "search": null,
+    "href": "file:///android_asset/chat/index.html"
+  },
+  "afterPatch": {
+    "appVersion": "4.6.4",
+    "mainScript": "file:///android_asset/chat/static/js/main.6dd69fe1.js",
+    "provider": "deepseek",
+    "keyLen": 0,
+    "search": null,
+    "href": "file:///android_asset/chat/index.html"
+  },
+  "patchErr": null,
+  "injection": {
+    "used": "DOM.setFileInputFiles",
+    "nodeId": 34,
+    "nodeIds": 3,
+    "filesInInput": 0
+  },
+  "toastsAfter3s": [],
+  "netAfterWait": [
+    {
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "method": "POST",
+      "bodySize": null,
+      "startedAt": 1795850628063,
+      "status": null,
+      "error": null,
+      "durationMs": null
+    }
+  ],
+  "bodyText": "欢迎回来，想从哪里开始？\n深度思考\n智能搜索",
+  "screenshot": "screenshots/s1-nokey.png",
+  "restored": {
+    "appVersion": "4.6.4",
+    "mainScript": "file:///android_asset/chat/static/js/main.6dd69fe1.js",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "search": null,
+    "href": "file:///android_asset/chat/index.html"
+  }
+}

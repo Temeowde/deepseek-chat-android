@@ -1,0 +1,112 @@
+{
+  "bottom": {
+    "scrollTop": 20800,
+    "max": 26766,
+    "rows": 744,
+    "visible": 16,
+    "blank": 0,
+    "small": 0,
+    "missPoints": [
+      740,
+      760
+    ],
+    "lastRow": {
+      "id": "off_f214b045-473a-4f6f-9c3a-92e3da7a9112",
+      "title": "",
+      "rect": [
+        8,
+        6894,
+        252,
+        62
+      ]
+    },
+    "visibleBottomTitles": [
+      "大学生竞赛分类及选择建议",
+      "不定积分求解方法总结",
+      "电化学题目及答案解析",
+      "MnO₂与Cl⁻反应机理分析"
+    ],
+    "visibleTopTitles": [
+      "四六级写作替换词与句型总结",
+      "劳动教育评价内容解析",
+      "机械制图中αβγ夹角解析"
+    ]
+  },
+  "tapChecks": [
+    {
+      "back": 0,
+      "target": {
+        "idx": 743,
+        "total": 744,
+        "id": "off_f214b045-473a-4f6f-9c3a-92e3da7a9112",
+        "title": "“知识星球”中，已经加入超过7天的星球怎么退款"
+      },
+      "after": {
+        "drawerCls": "drawer-ac14ac ds-keep-drawer",
+        "header": "",
+        "hasChat": false,
+        "chatText": null,
+        "loadFailed": true,
+        "bodyHead": "欢迎回来，想从哪里开始？\n对话加载失败，请重试\n重试\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考"
+      },
+      "active": {
+        "id": "off_f214b045-473a-4f6f-9c3a-92e3da7a9112",
+        "title": "“知识星球”中，已经加入超过7天的星球怎么退款"
+      }
+    },
+    {
+      "back": 1,
+      "target": {
+        "idx": 742,
+        "total": 744,
+        "id": "off_416d14af-d1c1-45bb-8180-16b14340d1fb",
+        "title": "家里人计划外出工作挣钱，孩子已在学校住校，家中仅剩一位行动不便（"
+      },
+      "after": {
+        "drawerCls": "drawer-ac14ac ds-keep-drawer",
+        "header": "",
+        "hasChat": false,
+        "chatText": null,
+        "loadFailed": true,
+        "bodyHead": "欢迎回来，想从哪里开始？\n对话加载失败，请重试\n重试\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考"
+      },
+      "active": {
+        "id": "off_416d14af-d1c1-45bb-8180-16b14340d1fb",
+        "title": "家里人计划外出工作挣钱，孩子已在学校住校，家中仅剩一位行动不便（"
+      }
+    },
+    {
+      "back": 3,
+      "target": {
+        "idx": 740,
+        "total": 744,
+        "id": "off_4566953c-6fde-4168-b9d2-8dfa765e1afc",
+        "title": "杨洋语文老师写作的书籍有那些？"
+      },
+      "after": {
+        "drawerCls": "drawer-ac14ac ds-keep-drawer",
+        "header": "",
+        "hasChat": false,
+        "chatText": null,
+        "loadFailed": true,
+        "bodyHead": "欢迎回来，想从哪里开始？\n对话加载失败，请重试\n重试\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考"
+      },
+      "active": {
+        "id": "off_4566953c-6fde-4168-b9d2-8dfa765e1afc",
+        "title": "杨洋语文老师写作的书籍有那些？"
+      }
+    }
+  ],
+  "localOpen": {
+    "drawerCls": "drawer-ac14ac ds-keep-drawer",
+    "header": "大二锻炼与饮食",
+    "hasChat": true,
+    "chatText": "查看更早的消息\n今晚吃啥药？\n\n今晚就吃一粒“复方氨酚烷胺胶囊”，别的先别吃。\n\n理由很简单：\n\n你现在最难受的是流清鼻涕，这个药正好对症，能让你晚上睡得舒服点。\n\n千万别再吃咳特灵，它和感冒药都含扑尔敏（抗过敏成分），叠着吃明天早上你会困",
+    "msgCount": 16
+  },
+  "targetRect": {
+    "x": 134,
+    "y": 162,
+    "title": "大二锻炼与饮食"
+  }
+}

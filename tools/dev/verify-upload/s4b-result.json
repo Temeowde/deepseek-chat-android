@@ -1,0 +1,83 @@
+{
+  "before": {
+    "version": "4.6.7",
+    "provider": "deepseek",
+    "custom": "{}",
+    "keyLen": 35,
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索\n数据管理\n自定义 API\n导入历史对话\n上传\n导出历史对话\n下载\n可选择部分对话导出\n备份\n删除所有对话\n选择对话\n最近更新\n全选\n机械设计基础第一章速成\n2 轮\n10/27\n已选 744 / 745 个对话\n导出"
+  },
+  "afterReload": {
+    "version": "4.6.7",
+    "provider": "custom",
+    "custom": "{\"name\":\"vr-mock\",\"baseUrl\":\"http:\\/\\/127.0.0.1:11434\\/v1\",\"model\":\"mock-model\",\"hasKey\":false,\"local\":true,\"keyLength\":0}",
+    "keyLen": 35,
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  },
+  "pdfInjection": {
+    "used": "DOM.setFileInputFiles",
+    "nodeId": 34,
+    "nodeIds": 3,
+    "filesInInput": 0
+  },
+  "pdfComposer": {
+    "composer": {
+      "images": [],
+      "cards": [
+        {
+          "name": "vr-real.pdf",
+          "sub": "PDF 203 KB",
+          "title": "vr-real.pdf"
+        }
+      ]
+    },
+    "elapsed": 22
+  },
+  "pdfToasts": [],
+  "pdfReply": {
+    "text": "新对话\n欢迎回来，想从哪里开始？\nvr-real.pdf\nPDF 203 KB\nVR真实PDF本地解析测试\nvr-real.pdf 没能读取出文字（可能是扫描件、加密文件或体积过大），请换一份文件，或切换到 DeepSeek 通道让它来解析\n发消息或按住说话\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考",
+    "elapsed": 409
+  },
+  "pdfMock": [],
+  "pdfMockTotal": 0,
+  "docxInjection": {
+    "used": "DOM.setFileInputFiles",
+    "nodeId": 83,
+    "nodeIds": 3,
+    "filesInInput": 0
+  },
+  "docxComposer": {
+    "composer": {
+      "images": [],
+      "cards": [
+        {
+          "name": "vr-note.docx",
+          "sub": "DOCX 36 KB",
+          "title": "vr-note.docx"
+        }
+      ]
+    },
+    "elapsed": 24
+  },
+  "docxReply": {
+    "text": "VR DOCX 本地解析测试 【文件：vr-no…\n欢迎回来，想从哪里开始？\nvr-note.docx\nDOCX 36 KB\nVR DOCX 本地解析测试\n\nMOCK-REPLY 1\n\n发消息或按住说话\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考",
+    "elapsed": 679
+  },
+  "docxMock": [
+    {
+      "bodyLen": 242,
+      "hasDocumentText": true,
+      "preview": "{\"model\":\"mock-model\",\"messages\":[{\"role\":\"system\",\"content\":\"You are a helpful assistant.\"},{\"role\":\"user\",\"content\":\"VR DOCX 本地解析测试\\n\\n【文件：vr-note.docx】（Word 本地解析；图片与图表未包含）\\n\\nVR DOCX 本地解析测试内容\\n\\n这是第二段，用于确认 mammoth 解析出的文本。\"}],\"stream\":true}"
+    }
+  ],
+  "finalBody": "VR DOCX 本地解析测试 【文件：vr-no…\n欢迎回来，想从哪里开始？\nvr-note.docx\nDOCX 36 KB\nVR DOCX 本地解析测试\n\nMOCK-REPLY 1\n\n发消息或按住说话\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考",
+  "restored": {
+    "version": "4.6.7",
+    "provider": "deepseek",
+    "custom": "{}",
+    "keyLen": 35,
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  }
+}

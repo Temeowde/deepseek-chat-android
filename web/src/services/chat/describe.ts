@@ -22,6 +22,14 @@ const INPUT_TOO_LONG =
   /(?:user input too long|input (?:is )?too long)[^0-9]*(\d+)\s*tokens?[^0-9]*exceeds?\s*(?:the\s*)?max(?:imum)?(?:\s*(?:of|length))?\s*(\d+)\s*tokens?/i
 const CONTEXT_TOO_LONG =
   /maximum context length(?: is| of|:)?\s*(\d+)(?:\.\d+)?\s*tokens/i
+/*
+ * 官方接口新版超限文案（2026-11 起）：
+ *   {"code":11115,"msg":"prompt is too long: 1055001 tokens > 1048576 maximum"}
+ * 报错 JSON 里 > 可能被转义成 \u003e。旧正则只认 "user input too long ... exceeds max"，
+ * 导致这条原始 JSON 直接甩到界面上，也没有「压缩历史」按钮。
+ */
+const PROMPT_TOO_LONG =
+  /prompt is too long[^0-9]*(\d+)\s*tokens?[^0-9]*(?:\\u003e|>|&gt;)\s*(\d+)\s*maximum/i
 
 /** 是否"单次输入/请求"超限（区别于总上下文超限）。 */
 export const isInputTooLong = (message: string): boolean => INPUT_TOO_LONG.test(message)
@@ -68,6 +76,13 @@ export const getContextLimit = (message?: string | null): number | null => {
       return max
     }
   }
+  const prompt = PROMPT_TOO_LONG.exec(message)
+  if (prompt) {
+    const max = Number(prompt[2])
+    if (Number.isFinite(max) && max > 8000) {
+      return max
+    }
+  }
   return null
 }
 
@@ -83,6 +98,12 @@ const localizeServerMessage = (raw: string): string | null => {
   if (context) {
     return translate('replyContextTooLong', {
       max: Number(context[1]).toLocaleString('en-US'),
+    })
+  }
+  const prompt = PROMPT_TOO_LONG.exec(raw)
+  if (prompt) {
+    return translate('replyContextTooLong', {
+      max: Number(prompt[2]).toLocaleString('en-US'),
     })
   }
   return null

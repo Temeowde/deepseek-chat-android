@@ -512,11 +512,13 @@ window.createChatMobileSettings=function(React,portal,api) {
       h('div',{className:'ds-pref-block'},h('section',{className:'ds-pref-group'},
         switchRow('fold',tr('思考内容自动折叠','Auto-collapse thinking'),fold,pref.setCollapse),
         switchRow('safety',tr('内容安全','Content safety'),safetyOn,api.set.safety),
+        switchRow('branchHints',tr('分支提示条','Branch hints'),!api.useStore.getState().hideBranchHints,function(value){ api.set.hideBranchHints(!value); }),
         linkRow('location',tr('位置信息','Location'),locationName,'location'))),
       /* 说明：默认收起，点「说明」展开；左缘与上面的卡片对齐 */
       h('details',{className:'ds-pref-notes'},h('summary',null,tr('说明','Details')),
         h('p',null,tr('思考内容自动折叠：思考结束后自动收起思考过程。','Auto-collapse thinking: hide the reasoning once the answer starts.')),
         h('p',null,tr('内容安全：每次请求都会携带 safety_check（high），由 DeepSeek 服务端审核输入与输出。命中风险时可能返回 400 或直接拒答，审核消耗的 token 按输出计费。','Content safety: every request carries safety_check (high); DeepSeek reviews input and output. Risky content can be refused with a 400 or a refusal reply, and review tokens are billed as output.')),
+        h('p',null,tr('分支提示条：对话不在最新分支、或另有消息挂在其它分支时，顶部的提示条。关掉后仍然可以在「设置 → 数据管理」里找回，不影响数据。','Branch hints: the bar shown when the conversation is not on the newest branch. Turning it off hides only the bar; recovery is still available under Settings → Data management.')),
         h('p',null,tr('位置信息：仅用于天气等本地化提示。','Location: only used for local hints such as weather.'))));
 
 /* ── 位置信息（二级页面） ─────────────────── */
@@ -602,9 +604,13 @@ window.createChatMobileSettings=function(React,portal,api) {
       /* 开源/第三方许可声明：内置 MiSans 字体的版权与许可要求写在这里 */
       h('p',{className:'ds-pref-license'},tr('本应用内置 MiSans 字体，版权归小米科技有限责任公司所有，依据《MiSans 字体知识产权许可协议》免费商用并嵌入使用。','This app bundles the MiSans font, © Xiaomi Inc., used under the MiSans Font Intellectual Property License.')),
       anchor(project+'/blob/master/LICENSE',tr('客户端开源许可','Client license'))));
-    const helpPage=h(React.Fragment,null,section('',
-      anchor(project+'#readme',tr('使用说明','User guide')),
-      anchor(project+'/issues',tr('项目反馈','Report an issue'))));
+    const helpPage=h(React.Fragment,null,
+      section('',
+        anchor(project+'#readme',tr('使用说明','User guide')),
+        anchor(project+'/issues',tr('项目反馈','Report an issue'))),
+      p.environmentPanel?h('div',{className:'ds-pref-block'},
+        h('h2',{className:'ds-pref-caption'},tr('环境信息（反馈用）','Environment info')),
+        h('section',{className:'ds-pref-group'},p.environmentPanel)):null);
 
     /* 数据管理的二/三级页也走同一套 page 栈：和「设置→数据管理」完全同一条代码路径 */
     const openDataPage = (next) => navigatePage(next, 'forward');

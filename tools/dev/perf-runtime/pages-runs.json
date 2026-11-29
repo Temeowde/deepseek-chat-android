@@ -1,0 +1,898 @@
+[
+  {
+    "iter": 1,
+    "at": "2026-11-29T04:22:32.568Z",
+    "base": {
+      "heapKB": 9766,
+      "nodes": 1730,
+      "lts": []
+    },
+    "drawer": {
+      "name": "drawer",
+      "wallMs": 476,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 4.59,
+        "totalMB": 11.75,
+        "embedderMB": 5.01
+      },
+      "t0": 1181,
+      "ms": 27,
+      "settle": {
+        "frames": 19,
+        "avgMs": 18.53,
+        "maxMs": 126,
+        "over50": 1,
+        "spanMs": 352
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1730
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 1730
+      },
+      "drawerRows": 744,
+      "gfx": {
+        "frames": "13",
+        "janky": "5",
+        "jankyPct": "38.46",
+        "p99": "133ms",
+        "p95": "133ms",
+        "maxFrame": "4950",
+        "slowUi": "3",
+        "slowDraw": "5"
+      }
+    },
+    "settings": {
+      "name": "settings",
+      "wallMs": 573,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 5.09,
+        "totalMB": 11.75,
+        "embedderMB": 6.67
+      },
+      "t0": 2030,
+      "ms": 53,
+      "settle": {
+        "frames": 35,
+        "avgMs": 11.48,
+        "maxMs": 60.2,
+        "over50": 1,
+        "spanMs": 402
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1730
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 1800
+      },
+      "prefRows": 10,
+      "gfx": {
+        "frames": "19",
+        "janky": "4",
+        "jankyPct": "21.05",
+        "p99": "113ms",
+        "p95": "113ms",
+        "maxFrame": "4950",
+        "slowUi": "4",
+        "slowDraw": "4"
+      }
+    },
+    "dataPage": {
+      "name": "dataPage",
+      "wallMs": 523,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 5.55,
+        "totalMB": 11.75,
+        "embedderMB": 7.57
+      },
+      "t0": 2915,
+      "ms": 32,
+      "settle": {
+        "frames": 38,
+        "avgMs": 10.59,
+        "maxMs": 61.2,
+        "over50": 1,
+        "spanMs": 402
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1800
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 1779
+      },
+      "dataRows": 21,
+      "gfx": {
+        "frames": "29",
+        "janky": "4",
+        "jankyPct": "13.79",
+        "p99": "69ms",
+        "p95": "65ms",
+        "maxFrame": "4950",
+        "slowUi": "4",
+        "slowDraw": "4"
+      }
+    },
+    "dataApi": {
+      "name": "dataApi",
+      "wallMs": 634,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 6.05,
+        "totalMB": 11.75,
+        "embedderMB": 8.3
+      },
+      "t0": 3786,
+      "ms": 33,
+      "settle": {
+        "frames": 53,
+        "avgMs": 9.55,
+        "maxMs": 32.3,
+        "over50": 0,
+        "spanMs": 506
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1779
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 1784
+      },
+      "providerPanelText": "API 供应商\nDeepSeek\nDeepSeek官方 · 推荐\nWorkBuddy免费额度\n自定义\n修改 API Key\n••••••••••••••••••••••••••••••••\n删除\n填了这个 Key，聊天、识图、语音输入、联网",
+      "gfx": {
+        "frames": "32",
+        "janky": "5",
+        "jankyPct": "15.62",
+        "p99": "38ms",
+        "p95": "30ms",
+        "maxFrame": "4950",
+        "slowUi": "5",
+        "slowDraw": "5"
+      }
+    },
+    "dataBackup": {
+      "name": "dataBackup",
+      "wallMs": 776,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 7.02,
+        "totalMB": 12.5,
+        "embedderMB": 10.09
+      },
+      "t0": 5336,
+      "ms": 76,
+      "settle": {
+        "frames": 67,
+        "avgMs": 9,
+        "maxMs": 32.8,
+        "over50": 0,
+        "spanMs": 603
+      },
+      "lts": [
+        {
+          "start": 5334,
+          "dur": 72,
+          "name": "self"
+        }
+      ],
+      "ltsCount": 1,
+      "ltsTotal": 72,
+      "ltsTop": [
+        72
+      ],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1779
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 1819
+      },
+      "backupText": "自动备份\n开启后大约每 2 分钟检查一次：有改动的对话会增量备份（只保存变化部分，通常几百 KB），累计一段时间后再刷新一份完整备份。卸载或重装后可以从本机找回。\n立即备份\n1 分钟前\n扫描本机备份\n扫描\n在本地存储里查找以前的自动备份。卸载或重装 App 之后可以先扫描一下，找到的备份可以直接导入恢复。\n昨天 21:22 · 增量备份\n1 KB\n昨天 21:20 · 增量备份\n1 KB\n昨天 2",
+      "gfx": {
+        "frames": "34",
+        "janky": "5",
+        "jankyPct": "14.71",
+        "p99": "32ms",
+        "p95": "29ms",
+        "maxFrame": "4950",
+        "slowUi": "5",
+        "slowDraw": "5"
+      }
+    },
+    "exportPicker": {
+      "name": "exportPicker",
+      "wallMs": 745,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 5.42,
+        "totalMB": 8,
+        "embedderMB": 7.23
+      },
+      "t0": 7021,
+      "ms": 47,
+      "settle": {
+        "frames": 44,
+        "avgMs": 13.72,
+        "maxMs": 78.1,
+        "over50": 2,
+        "spanMs": 604
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1779
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 2064
+      },
+      "picker": {
+        "rows": 32,
+        "bodyScrollH": 37306,
+        "bodyClientH": 655,
+        "text": "选择对话\n最近更新\n取消全选\n置顶\n大二锻炼与饮食\n11/28\n置顶\n材料科学教材目录分析\n11/28\n置顶\n机械设计基础第一章速成\n11/27\n置顶\n大一学生复盘与成长建议\n6/12\n模型参数拒绝报"
+      },
+      "gfx": {
+        "frames": "31",
+        "janky": "7",
+        "jankyPct": "22.58",
+        "p99": "150ms",
+        "p95": "97ms",
+        "maxFrame": "4950",
+        "slowUi": "7",
+        "slowDraw": "7"
+      }
+    },
+    "pickerAfterStats": {
+      "heapKB": 9766,
+      "nodes": 2064,
+      "rows": 32,
+      "bodyScrollH": 37306,
+      "longtaskCountSinceOpen": 0
+    },
+    "pickerScroll": {
+      "frames": {
+        "frames": 130,
+        "avgMs": 30.85,
+        "maxMs": 175.5,
+        "over50": 25,
+        "scrollTop": 19500,
+        "scrollH": 37306
+      },
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "heapKB": 9766,
+      "nodes": 2045
+    }
+  },
+  {
+    "iter": 2,
+    "at": "2026-11-29T04:22:47.452Z",
+    "base": {
+      "heapKB": 9766,
+      "nodes": 1730,
+      "lts": []
+    },
+    "drawer": {
+      "name": "drawer",
+      "wallMs": 484,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 4.61,
+        "totalMB": 13.25,
+        "embedderMB": 5.89
+      },
+      "t0": 1135,
+      "ms": 27,
+      "settle": {
+        "frames": 22,
+        "avgMs": 16.03,
+        "maxMs": 124.5,
+        "over50": 1,
+        "spanMs": 353
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1730
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 1730
+      },
+      "drawerRows": 744,
+      "gfx": {
+        "frames": "13",
+        "janky": "4",
+        "jankyPct": "30.77",
+        "p99": "133ms",
+        "p95": "133ms",
+        "maxFrame": "4950",
+        "slowUi": "3",
+        "slowDraw": "4"
+      }
+    },
+    "settings": {
+      "name": "settings",
+      "wallMs": 577,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 5.1,
+        "totalMB": 13.25,
+        "embedderMB": 7.52
+      },
+      "t0": 1946,
+      "ms": 83,
+      "settle": {
+        "frames": 37,
+        "avgMs": 10.85,
+        "maxMs": 57.2,
+        "over50": 2,
+        "spanMs": 401
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1730
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 1800
+      },
+      "prefRows": 10,
+      "gfx": {
+        "frames": "19",
+        "janky": "4",
+        "jankyPct": "21.05",
+        "p99": "109ms",
+        "p95": "109ms",
+        "maxFrame": "4950",
+        "slowUi": "4",
+        "slowDraw": "4"
+      }
+    },
+    "dataPage": {
+      "name": "dataPage",
+      "wallMs": 523,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 5.56,
+        "totalMB": 13.25,
+        "embedderMB": 8.34
+      },
+      "t0": 2869,
+      "ms": 32,
+      "settle": {
+        "frames": 41,
+        "avgMs": 9.84,
+        "maxMs": 63.2,
+        "over50": 1,
+        "spanMs": 404
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1800
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 1779
+      },
+      "dataRows": 21,
+      "gfx": {
+        "frames": "32",
+        "janky": "3",
+        "jankyPct": "9.38",
+        "p99": "65ms",
+        "p95": "65ms",
+        "maxFrame": "4950",
+        "slowUi": "3",
+        "slowDraw": "3"
+      }
+    },
+    "dataApi": {
+      "name": "dataApi",
+      "wallMs": 622,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 6.07,
+        "totalMB": 13.25,
+        "embedderMB": 9.27
+      },
+      "t0": 3741,
+      "ms": 32,
+      "settle": {
+        "frames": 56,
+        "avgMs": 9.04,
+        "maxMs": 30.7,
+        "over50": 0,
+        "spanMs": 506
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1779
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 1784
+      },
+      "providerPanelText": "API 供应商\nDeepSeek\nDeepSeek官方 · 推荐\nWorkBuddy免费额度\n自定义\n修改 API Key\n••••••••••••••••••••••••••••••••\n删除\n填了这个 Key，聊天、识图、语音输入、联网",
+      "gfx": {
+        "frames": "34",
+        "janky": "5",
+        "jankyPct": "14.71",
+        "p99": "31ms",
+        "p95": "28ms",
+        "maxFrame": "4950",
+        "slowUi": "5",
+        "slowDraw": "5"
+      }
+    },
+    "dataBackup": {
+      "name": "dataBackup",
+      "wallMs": 767,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 7.02,
+        "totalMB": 13.75,
+        "embedderMB": 11.07
+      },
+      "t0": 5244,
+      "ms": 82,
+      "settle": {
+        "frames": 65,
+        "avgMs": 9.25,
+        "maxMs": 34.2,
+        "over50": 0,
+        "spanMs": 601
+      },
+      "lts": [
+        {
+          "start": 5241,
+          "dur": 80,
+          "name": "self"
+        }
+      ],
+      "ltsCount": 1,
+      "ltsTotal": 80,
+      "ltsTop": [
+        80
+      ],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1779
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 1819
+      },
+      "backupText": "自动备份\n开启后大约每 2 分钟检查一次：有改动的对话会增量备份（只保存变化部分，通常几百 KB），累计一段时间后再刷新一份完整备份。卸载或重装后可以从本机找回。\n立即备份\n1 分钟前\n扫描本机备份\n扫描\n在本地存储里查找以前的自动备份。卸载或重装 App 之后可以先扫描一下，找到的备份可以直接导入恢复。\n昨天 21:22 · 增量备份\n1 KB\n昨天 21:20 · 增量备份\n1 KB\n昨天 2",
+      "gfx": {
+        "frames": "33",
+        "janky": "5",
+        "jankyPct": "15.15",
+        "p99": "31ms",
+        "p95": "29ms",
+        "maxFrame": "4950",
+        "slowUi": "5",
+        "slowDraw": "5"
+      }
+    },
+    "exportPicker": {
+      "name": "exportPicker",
+      "wallMs": 733,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 6.33,
+        "totalMB": 12.25,
+        "embedderMB": 6.93
+      },
+      "t0": 6906,
+      "ms": 42,
+      "settle": {
+        "frames": 46,
+        "avgMs": 13.1,
+        "maxMs": 73.5,
+        "over50": 2,
+        "spanMs": 603
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1779
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 2064
+      },
+      "picker": {
+        "rows": 32,
+        "bodyScrollH": 37306,
+        "bodyClientH": 655,
+        "text": "选择对话\n最近更新\n取消全选\n置顶\n大二锻炼与饮食\n11/28\n置顶\n材料科学教材目录分析\n11/28\n置顶\n机械设计基础第一章速成\n11/27\n置顶\n大一学生复盘与成长建议\n6/12\n模型参数拒绝报"
+      },
+      "gfx": {
+        "frames": "32",
+        "janky": "7",
+        "jankyPct": "21.88",
+        "p99": "150ms",
+        "p95": "89ms",
+        "maxFrame": "4950",
+        "slowUi": "7",
+        "slowDraw": "7"
+      }
+    },
+    "pickerAfterStats": {
+      "heapKB": 9766,
+      "nodes": 2064,
+      "rows": 32,
+      "bodyScrollH": 37306,
+      "longtaskCountSinceOpen": 0
+    },
+    "pickerScroll": {
+      "frames": {
+        "frames": 132,
+        "avgMs": 30.35,
+        "maxMs": 169.1,
+        "over50": 24,
+        "scrollTop": 19800,
+        "scrollH": 37306
+      },
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "heapKB": 9766,
+      "nodes": 2045
+    }
+  },
+  {
+    "iter": 3,
+    "at": "2026-11-29T04:23:02.454Z",
+    "base": {
+      "heapKB": 9766,
+      "nodes": 1730,
+      "lts": []
+    },
+    "drawer": {
+      "name": "drawer",
+      "wallMs": 475,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 4.89,
+        "totalMB": 15.25,
+        "embedderMB": 6.53
+      },
+      "t0": 1245,
+      "ms": 26,
+      "settle": {
+        "frames": 19,
+        "avgMs": 18.55,
+        "maxMs": 137.1,
+        "over50": 1,
+        "spanMs": 353
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1730
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 1730
+      },
+      "drawerRows": 744,
+      "gfx": {
+        "frames": "11",
+        "janky": "4",
+        "jankyPct": "36.36",
+        "p99": "150ms",
+        "p95": "150ms",
+        "maxFrame": "4950",
+        "slowUi": "4",
+        "slowDraw": "4"
+      }
+    },
+    "settings": {
+      "name": "settings",
+      "wallMs": 555,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 5.39,
+        "totalMB": 15.25,
+        "embedderMB": 8.21
+      },
+      "t0": 2084,
+      "ms": 59,
+      "settle": {
+        "frames": 37,
+        "avgMs": 10.91,
+        "maxMs": 54.1,
+        "over50": 1,
+        "spanMs": 404
+      },
+      "lts": [
+        {
+          "start": 2083,
+          "dur": 51,
+          "name": "self"
+        }
+      ],
+      "ltsCount": 1,
+      "ltsTotal": 51,
+      "ltsTop": [
+        51
+      ],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1730
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 1800
+      },
+      "prefRows": 10,
+      "gfx": {
+        "frames": "20",
+        "janky": "6",
+        "jankyPct": "30.00",
+        "p99": "73ms",
+        "p95": "73ms",
+        "maxFrame": "4950",
+        "slowUi": "6",
+        "slowDraw": "6"
+      }
+    },
+    "dataPage": {
+      "name": "dataPage",
+      "wallMs": 536,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 5.84,
+        "totalMB": 15.25,
+        "embedderMB": 9.27
+      },
+      "t0": 2991,
+      "ms": 32,
+      "settle": {
+        "frames": 37,
+        "avgMs": 10.96,
+        "maxMs": 56.5,
+        "over50": 1,
+        "spanMs": 406
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1800
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 1779
+      },
+      "dataRows": 21,
+      "gfx": {
+        "frames": "28",
+        "janky": "6",
+        "jankyPct": "21.43",
+        "p99": "65ms",
+        "p95": "61ms",
+        "maxFrame": "4950",
+        "slowUi": "6",
+        "slowDraw": "6"
+      }
+    },
+    "dataApi": {
+      "name": "dataApi",
+      "wallMs": 630,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 6.34,
+        "totalMB": 15.25,
+        "embedderMB": 10.15
+      },
+      "t0": 3884,
+      "ms": 26,
+      "settle": {
+        "frames": 54,
+        "avgMs": 9.27,
+        "maxMs": 32.4,
+        "over50": 0,
+        "spanMs": 501
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1779
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 1784
+      },
+      "providerPanelText": "API 供应商\nDeepSeek\nDeepSeek官方 · 推荐\nWorkBuddy免费额度\n自定义\n修改 API Key\n••••••••••••••••••••••••••••••••\n删除\n填了这个 Key，聊天、识图、语音输入、联网",
+      "gfx": {
+        "frames": "34",
+        "janky": "6",
+        "jankyPct": "17.65",
+        "p99": "25ms",
+        "p95": "25ms",
+        "maxFrame": "4950",
+        "slowUi": "6",
+        "slowDraw": "6"
+      }
+    },
+    "dataBackup": {
+      "name": "dataBackup",
+      "wallMs": 769,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 7.29,
+        "totalMB": 15.25,
+        "embedderMB": 11.72
+      },
+      "t0": 5379,
+      "ms": 69,
+      "settle": {
+        "frames": 67,
+        "avgMs": 9.03,
+        "maxMs": 31.5,
+        "over50": 0,
+        "spanMs": 605
+      },
+      "lts": [
+        {
+          "start": 5377,
+          "dur": 66,
+          "name": "self"
+        }
+      ],
+      "ltsCount": 1,
+      "ltsTotal": 66,
+      "ltsTop": [
+        66
+      ],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1779
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 1819
+      },
+      "backupText": "自动备份\n开启后大约每 2 分钟检查一次：有改动的对话会增量备份（只保存变化部分，通常几百 KB），累计一段时间后再刷新一份完整备份。卸载或重装后可以从本机找回。\n立即备份\n刚刚\n扫描本机备份\n扫描\n在本地存储里查找以前的自动备份。卸载或重装 App 之后可以先扫描一下，找到的备份可以直接导入恢复。\n昨天 21:22 · 增量备份\n1 KB\n昨天 21:20 · 增量备份\n1 KB\n昨天 21:1",
+      "gfx": {
+        "frames": "33",
+        "janky": "5",
+        "jankyPct": "15.15",
+        "p99": "36ms",
+        "p95": "32ms",
+        "maxFrame": "4950",
+        "slowUi": "5",
+        "slowDraw": "5"
+      }
+    },
+    "exportPicker": {
+      "name": "exportPicker",
+      "wallMs": 739,
+      "gfxResetOk": true,
+      "heap": {
+        "usedMB": 9.58,
+        "totalMB": 16.25,
+        "embedderMB": 14.61
+      },
+      "t0": 7048,
+      "ms": 43,
+      "settle": {
+        "frames": 47,
+        "avgMs": 12.81,
+        "maxMs": 80.8,
+        "over50": 2,
+        "spanMs": 602
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "before": {
+        "heapKB": 9766,
+        "nodes": 1779
+      },
+      "after": {
+        "heapKB": 9766,
+        "nodes": 2064
+      },
+      "picker": {
+        "rows": 32,
+        "bodyScrollH": 37306,
+        "bodyClientH": 655,
+        "text": "选择对话\n最近更新\n取消全选\n置顶\n大二锻炼与饮食\n11/28\n置顶\n材料科学教材目录分析\n11/28\n置顶\n机械设计基础第一章速成\n11/27\n置顶\n大一学生复盘与成长建议\n6/12\n模型参数拒绝报"
+      },
+      "gfx": {
+        "frames": "32",
+        "janky": "5",
+        "jankyPct": "15.62",
+        "p99": "150ms",
+        "p95": "97ms",
+        "maxFrame": "4950",
+        "slowUi": "4",
+        "slowDraw": "5"
+      }
+    },
+    "pickerAfterStats": {
+      "heapKB": 9766,
+      "nodes": 2064,
+      "rows": 32,
+      "bodyScrollH": 37306,
+      "longtaskCountSinceOpen": 0
+    },
+    "pickerScroll": {
+      "frames": {
+        "frames": 139,
+        "avgMs": 29.6,
+        "maxMs": 142.6,
+        "over50": 27,
+        "scrollTop": 20850,
+        "scrollH": 37306
+      },
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": [],
+      "heapKB": 9766,
+      "nodes": 2045
+    }
+  }
+]

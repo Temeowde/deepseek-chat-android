@@ -1,5 +1,5 @@
 import type { ServerToolUseBlock } from '../../api/types.js'
-import { getVisibleMessages, normalizeSession } from '../branches.js'
+import { getVisibleMessages, isUsableLeaf, normalizeSession } from '../branches.js'
 import { describeReply } from '../describe.js'
 import type { AssistantMessage, Message, ReplyBlock, Session, UserMessage } from '../types.js'
 import { fail } from './errors.js'
@@ -283,18 +283,38 @@ const numberMessages = (messages: Message[]) => {
   const byId = new Map(messages.map((message) => [message.id, message]))
   const ids = new Map<string, number>()
   const ordered: Message[] = []
-  const visit = (message: Message, depth: number) => {
-    if (ids.has(message.id)) {
-      return
+  /*
+   * 不能递归：两万条的消息链递归会直接爆栈，导出时页面会卡死/崩。
+   * 用「父节点先出队」的迭代 BFS：父节点 id 一定小于子节点，归档校验仍然成立。
+   */
+  const children = new Map<string, Message[]>()
+  const roots: Message[] = []
+  for (const message of messages) {
+    if (!message.parentId) {
+      roots.push(message)
+      continue
     }
-    if (message.parentId) {
-      const parent = byId.get(message.parentId)
-      // 父节点缺失或成环时数据已损坏。
-      visit(parent && depth < messages.length ? parent : fail('backupInvalidBranches'), depth + 1)
+    if (!byId.has(message.parentId)) {
+      fail('backupInvalidBranches')
+    }
+    const list = children.get(message.parentId)
+    if (list) list.push(message)
+    else children.set(message.parentId, [message])
+  }
+  const queue = [...roots]
+  for (let head = 0; head < queue.length; head += 1) {
+    const message = queue[head]
+    if (ids.has(message.id)) {
+      fail('backupInvalidBranches')
     }
     ids.set(message.id, ordered.push(message))
+    const kids = children.get(message.id)
+    if (kids) queue.push(...kids)
   }
-  messages.forEach((message) => visit(message, 0))
+  if (ordered.length !== messages.length) {
+    // 剩下的都是环上的节点：父子关系已损坏。
+    fail('backupInvalidBranches')
+  }
   return { ordered, ids }
 }
 
@@ -334,7 +354,14 @@ export const toSessionFile = (
           : assistantFragments(message, stats),
     }
   })
-  const current = getVisibleMessages(session).at(-1)
+  /*
+   * 导出时写「用户当前停在哪条消息」：有 activeLeafId 就用它，
+   * 否则退回旧可见链尾。导入侧据此恢复 activeLeafId，导出→导入往返后分支不变。
+   */
+  const current =
+    (isUsableLeaf(session, session.activeLeafId)
+      ? session.messages.find((message) => message.id === session.activeLeafId)
+      : undefined) ?? getVisibleMessages(session).at(-1)
   return {
     id: session.id,
     title: session.title || null,
@@ -355,3 +382,58 @@ export const toIndexEntry = (file: SessionFile): SessionIndexEntry => ({
   inserted_at: file.inserted_at,
   updated_at: file.updated_at,
 })
+
+/**
+ * 会话树损坏时的降级修复：把消息按创建时间拉成一条线性链，保留全部消息内容。
+ *
+ * 导入/导出对分支树有严格校验（要求 parent 链能走到根、不能有环）。
+ * 用户本地数据一旦出现坏 parent/环，整条会话就会被判「损坏」而无法导出；
+ * 这里只在导出时做降级，不改本地库：所有消息按时间串起来，id 冲突时重命名，
+ * 保证内容能导出/反馈，而不是直接说「本地数据可能已损坏」。
+ */
+export const linearizeSession = (session: Session): Session => {
+  const seen = new Set<string>()
+  const messages: Session['messages'] = []
+  let previousId: string | undefined
+  const sorted = [...(session.messages ?? [])]
+    .filter((message) => message && typeof message === 'object')
+    .sort((a, b) => (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0))
+  sorted.forEach((message, index) => {
+    const raw = message as unknown as Record<string, unknown>
+    let id = String(raw.id ?? '')
+    if (!id || seen.has(id)) {
+      id = 'repaired-' + index + '-' + (id || 'message')
+    }
+    while (seen.has(id)) {
+      id += '-x'
+    }
+    seen.add(id)
+    const base: Record<string, unknown> = {
+      ...raw,
+      id,
+      parentId: previousId,
+      selectedChildId: undefined,
+    }
+    if (base.role === 'user') {
+      messages.push({
+        ...base,
+        role: 'user',
+        content: typeof base.content === 'string' ? base.content : '',
+        files: Array.isArray(base.files) ? base.files : [],
+      } as unknown as Session['messages'][number])
+    } else {
+      messages.push({
+        ...base,
+        role: 'assistant',
+        blocks: Array.isArray(base.blocks) ? base.blocks : [],
+        status: typeof base.status === 'string' ? base.status : 'done',
+      } as unknown as Session['messages'][number])
+    }
+    previousId = id
+  })
+  return {
+    ...session,
+    messages,
+    rootMessageId: messages[0]?.id,
+  }
+}

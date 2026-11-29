@@ -30,6 +30,7 @@ import {
   setLocation,
   setProvider,
   setSafetyCheck,
+  setHideBranchHints,
   setThemePreference,
   setTtsVoice,
   setWorkBuddyModel,
@@ -58,6 +59,7 @@ import {
   backupDir,
   backupLocal,
   lastBackupAt,
+  lastBackupStatus,
   listLocalBackups,
   saveZipToBackupDir,
   localBackupReady,
@@ -66,6 +68,7 @@ import {
   restoreLocalBackup,
 } from '../../services/chat/localBackup.js'
 import { setLocalBackup } from '../../services/settings.js'
+import { getPerformanceState, setPerformanceLite } from '../../app/perfMode.js'
 import styles from './Settings.module.css'
 
 /**
@@ -95,6 +98,7 @@ const MobileSettings = window.createChatMobileSettings(React, createPortal, {
     provider: setProvider,
     workbuddyModel: setWorkBuddyModel,
     safety: setSafetyCheck,
+    hideBranchHints: setHideBranchHints,
   },
 })
 
@@ -165,6 +169,7 @@ const SettingsContent = () => {
           <MobileDataBackupPanel />
         }
         locationPanel={<LocationSetting />}
+        environmentPanel={<EnvironmentInfoPanel />}
       />
       {historyImport.file && <ImportConfirm historyImport={historyImport} />}
       {historyDelete.opened && <DeleteAllConfirm historyDelete={historyDelete} />}
@@ -206,6 +211,7 @@ const SettingsContent = () => {
               <TtsVoiceSetting />
               <SafetySetting />
               <LocationSetting />
+              <EnvironmentSetting />
             </>
           ) : (
             <>
@@ -309,6 +315,148 @@ const useHistoryDelete = () => {
     },
     confirm,
   }
+}
+
+/**
+ * 环境信息（反馈用）：WebView 版本、UA、CPU/内存、屏幕、当前流畅模式，
+ * 还可以现场测 2 秒帧率。桌面版放在「通用」的弹窗里，手机版直接嵌在「帮助与反馈」页。
+ */
+const EnvironmentInfoPanel = () => {
+  const t = useTranslate()
+  const [info, setInfo] = useState('')
+  const [result, setResult] = useState('')
+  const [measuring, setMeasuring] = useState(false)
+  const [lite, setLite] = useState(() => getPerformanceState().lite)
+  const [oldWebView, setOldWebView] = useState(false)
+
+  const collect = () => {
+    const ua = (() => { try { return navigator.userAgent || '' } catch { return '' } })()
+    const chrome = (/Chrome\/(\d+)/.exec(ua) || [])[1] || '?'
+    const version = document.querySelector('meta[name="application-version"]')?.getAttribute('content') || '?'
+    const native = (() => { try { return window.ScreenAndroid?.webViewInfo?.() || '' } catch { return '' } })()
+    const perf = getPerformanceState()
+    const lines = [
+      'App: ' + version,
+      'WebView(provider): ' + (native || '?'),
+      'Chrome/UA: ' + chrome,
+      'CPU cores: ' + (navigator.hardwareConcurrency ?? '?'),
+      'Device memory: ' + ((navigator as unknown as { deviceMemory?: number }).deviceMemory ?? '?'),
+      'Screen: ' + screen.width + 'x' + screen.height + ' @' + (window.devicePixelRatio || 1),
+      'Fluid mode: ' + (perf.lite ? 'on' : 'off') + ' (' + perf.reason + ')',
+      'UA: ' + ua,
+    ]
+    setInfo(lines.join('\n'))
+    setResult('')
+    const major = Number(chrome)
+    setOldWebView(Number.isFinite(major) && major > 0 && major < 114)
+  }
+
+  React.useEffect(() => {
+    setLite(getPerformanceState().lite)
+    collect()
+  }, [])
+
+  const measure = async () => {
+    setMeasuring(true)
+    setResult(t('settingsEnvironmentMeasuring'))
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+    const started = performance.now()
+    let frames = 0
+    await new Promise<void>((resolve) => {
+      const step = () => {
+        frames += 1
+        if (performance.now() - started < 2000) requestAnimationFrame(step)
+        else resolve()
+      }
+      requestAnimationFrame(step)
+    })
+    const elapsed = performance.now() - started
+    const avg = elapsed / Math.max(1, frames)
+    setResult(t('settingsEnvironmentResult', { ms: Math.round(avg * 10) / 10, fps: Math.round(1000 / avg) }))
+    setMeasuring(false)
+  }
+
+  const copy = async () => {
+    const text = info + (result ? '\n' + result : '')
+    try {
+      await navigator.clipboard.writeText(text)
+      showToast(t('settingsEnvironmentCopied'))
+      return
+    } catch {
+      // 老 WebView 没有 clipboard 权限时走原生
+    }
+    try {
+      if (window.BackupAndroid?.copyText?.(text)) {
+        showToast(t('settingsEnvironmentCopied'))
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  const toggleLite = () => {
+    const next = !lite
+    setPerformanceLite(next)
+    setLite(next)
+    collect()
+  }
+
+  return (
+    <div className={styles.envPanel}>
+      <pre className={styles.envInfo}>{info}
+{result ? '\n' + result : ''}</pre>
+      <div className={styles.envActions}>
+        <Button variant="outlined" size="m" disabled={measuring} onClick={() => void measure()}>
+          {measuring ? t('settingsEnvironmentMeasuring') : t('settingsEnvironmentMeasure')}
+        </Button>
+        <Button variant="outlined" size="m" onClick={() => void copy()}>
+          {t('settingsEnvironmentCopy')}
+        </Button>
+        {oldWebView ? (
+          <Button
+            variant="primary"
+            size="m"
+            onClick={() => {
+              try {
+                window.ScreenAndroid?.openWebViewUpdater?.()
+              } catch {
+                // 没有原生桥时留在当前页
+              }
+            }}
+          >
+            {t('settingsEnvironmentUpdateWebView')}
+          </Button>
+        ) : null}
+        <Button variant={lite ? 'primary' : 'outlined'} size="m" onClick={toggleLite}>
+          {lite ? t('settingsEnvironmentLiteOn') : t('settingsEnvironmentLiteOff')}
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+const EnvironmentSetting = () => {
+  const t = useTranslate()
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <SettingCell
+        label={t('settingsEnvironment')}
+        description={t('settingsEnvironmentDescription')}
+        status={null}
+        action={
+          <Button variant="outlined" size="m" className={styles.cellButton} onClick={() => setOpen(true)}>
+            {t('settingsEnvironmentOpen')}
+          </Button>
+        }
+      />
+      {open ? (
+        <Modal title={t('settingsEnvironmentTitle')} onClose={() => setOpen(false)}>
+          <EnvironmentInfoPanel />
+        </Modal>
+      ) : null}
+    </>
+  )
 }
 
 const LocationSetting = () => {
@@ -1013,10 +1161,11 @@ const LocalBackupSetting = ({ row }: { row?: boolean } = {}) => {
         setBackups(listLocalBackups())
         showToast(`${t('localBackupDone')}: ${name}`)
       } else {
-        showToast(t('localBackupFailed'))
+        const status = lastBackupStatus()
+        showToast(status?.message ? `${t('localBackupFailed')}：${status.message}` : t('localBackupFailed'))
       }
-    } catch {
-      showToast(t('localBackupFailed'))
+    } catch (error) {
+      showToast(`${t('localBackupFailed')}：${error instanceof Error ? error.message : String(error)}`)
     } finally {
       setBusy(false)
       resetProgressHooks()
@@ -1030,10 +1179,23 @@ const LocalBackupSetting = ({ row }: { row?: boolean } = {}) => {
     resetProgressHooks()
     setBusy(true)
     try {
-      await restoreLocalBackup(name)
-      showToast(t('localBackupRestored'))
-    } catch {
-      showToast(t('localBackupFailed'))
+      const result = await restoreLocalBackup(name)
+      const warnings = (result.warnings ?? []) as Array<{ kind?: string }>
+      const skipped = warnings.filter((w) => w.kind === 'sessionSkipped').length
+      const mismatch = warnings.filter((w) => w.kind === 'sessionMessageCountMismatch').length
+      let message =
+        result.added + result.updated > 0
+          ? t('localBackupRestoredDetail', { added: result.added, updated: result.updated })
+          : t('localBackupRestoredEmpty')
+      if (skipped > 0) {
+        message += t('localBackupRestoreSkipped', { count: skipped })
+      }
+      if (mismatch > 0) {
+        message += t('localBackupRestoreMismatch', { count: mismatch })
+      }
+      showToast(message)
+    } catch (error) {
+      showToast(`${t('localBackupFailed')}：${error instanceof Error ? error.message : String(error)}`)
     } finally {
       setBusy(false)
       resetProgressHooks()

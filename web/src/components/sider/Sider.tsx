@@ -171,13 +171,13 @@ export const MobileSider = () => {
   return (
     <>
       <div
-        className={clsx(styles.drawerMask, open && styles.drawerMaskOpen)}
+        className={clsx(styles.drawerMask, open && styles.drawerMaskOpen, 'ds-keep-mask')}
         aria-hidden="true"
         onClick={closeMobileSider}
       />
       <div
         ref={bindDrawer}
-        className={clsx(styles.drawer, open && styles.drawerOpen)}
+        className={clsx(styles.drawer, open && styles.drawerOpen, 'ds-keep-drawer')}
         aria-hidden={!open}
         data-searching={searching}
       >

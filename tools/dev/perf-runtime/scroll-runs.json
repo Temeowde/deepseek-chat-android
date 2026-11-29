@@ -1,0 +1,259 @@
+{
+  "target": "off_8da29379-e9d9-418f-82d9-2ac20f2025ac",
+  "at": "2026-11-29T04:24:53.779Z",
+  "chatUp": {
+    "name": "chat-up(v1)",
+    "gestureMs": 5798,
+    "calls": 5,
+    "gestureResults": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ],
+    "stats": {
+      "frames": 621,
+      "avgMs": 9.53,
+      "p50": 8.5,
+      "p95": 16.4,
+      "maxMs": 130.7,
+      "over33": 15,
+      "over50": 2,
+      "over100": 1,
+      "fps": 105,
+      "histogram": {
+        "<=16.7": 592,
+        "16.7-33.4": 14,
+        "33.4-50": 13,
+        "50-100": 1,
+        ">100": 1
+      },
+      "lts": [
+        {
+          "start": 6909,
+          "dur": 122
+        }
+      ],
+      "ltsCount": 1,
+      "ltsTotal": 122,
+      "ltsTop": [
+        122
+      ]
+    },
+    "gfx": {
+      "frames": "499",
+      "janky": "76",
+      "jankyPct": "15.23",
+      "p50": "15ms",
+      "p90": "22ms",
+      "p95": "24ms",
+      "p99": "30ms",
+      "slowUi": "74",
+      "slowDraw": "76",
+      "deadlineMissed": "76",
+      "highInputLatency": "830",
+      "missedVsync": "1"
+    },
+    "heapBefore": {
+      "usedMB": 7.83,
+      "totalMB": 19.25
+    },
+    "heapAfter": {
+      "usedMB": 9.22,
+      "totalMB": 19.25
+    },
+    "nodesBefore": 2483,
+    "nodesAfter": 3584,
+    "stBefore": {
+      "scrollTop": 8057,
+      "scrollH": 8680
+    },
+    "stAfter": {
+      "scrollTop": 9139,
+      "scrollH": 20479
+    }
+  },
+  "chatDown": {
+    "name": "chat-down(v2)",
+    "gestureMs": 5779,
+    "calls": 5,
+    "gestureResults": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ],
+    "stats": {
+      "frames": 640,
+      "avgMs": 9.21,
+      "p50": 8.6,
+      "p95": 15.5,
+      "maxMs": 48.3,
+      "over33": 11,
+      "over50": 0,
+      "over100": 0,
+      "fps": 108.6,
+      "histogram": {
+        "<=16.7": 613,
+        "16.7-33.4": 16,
+        "33.4-50": 11,
+        "50-100": 0,
+        ">100": 0
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": []
+    },
+    "gfx": {
+      "frames": "468",
+      "janky": "93",
+      "jankyPct": "19.87",
+      "p50": "16ms",
+      "p90": "23ms",
+      "p95": "25ms",
+      "p99": "29ms",
+      "slowUi": "88",
+      "slowDraw": "93",
+      "deadlineMissed": "93",
+      "highInputLatency": "733",
+      "missedVsync": "1"
+    },
+    "heapBefore": {
+      "usedMB": 9.41,
+      "totalMB": 19.25
+    },
+    "heapAfter": {
+      "usedMB": 11.98,
+      "totalMB": 19.25
+    },
+    "nodesBefore": 3584,
+    "nodesAfter": 3581,
+    "stBefore": {
+      "scrollTop": 9139,
+      "scrollH": 20479
+    },
+    "stAfter": {
+      "scrollTop": 19856,
+      "scrollH": 20479
+    }
+  },
+  "chatInfo": {
+    "open": {
+      "openMs": 145,
+      "wallMs": 1342
+    },
+    "info": {
+      "url": "file:///android_asset/chat/index.html",
+      "title": "DeepSeek",
+      "bodyTextHead": "大二锻炼与饮食\n欢迎回来，想从哪里开始？\n查看更早的消息\n今晚吃啥药？\n\n今晚就吃一粒“复方氨酚烷胺胶囊”，别的先别吃。\n\n理由很简单：\n\n你现在最难受的是流清鼻涕，这个药正好对症，能让你晚上睡得舒服点。\n\n千万别再吃咳特灵，它和感冒药都含扑尔敏（抗过敏成分），叠着吃明天早上你会困得起不来。\n\n甘桔冰梅片是润喉的，你喉",
+      "scrollers": [
+        {
+          "cls": "list-ac14ac",
+          "tag": "DIV",
+          "scrollH": 16216,
+          "clientH": 612,
+          "scrollTop": 0
+        },
+        {
+          "cls": "scroll-_7ccaf",
+          "tag": "DIV",
+          "scrollH": 8680,
+          "clientH": 623,
+          "scrollTop": 8057
+        }
+      ],
+      "nodeCount": 2483,
+      "msgLike": 16,
+      "hasSplash": false
+    },
+    "scrollTarget": {
+      "selector": "[data-chat-scroll]",
+      "x": 180,
+      "y": 392,
+      "scrollH": 8680,
+      "clientH": 623,
+      "scrollTop": 8057,
+      "cls": "scroll-_7ccaf"
+    }
+  },
+  "drawerScroll": {
+    "name": "drawer",
+    "gestureMs": 4679,
+    "calls": 4,
+    "gestureResults": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ],
+    "stats": {
+      "frames": 543,
+      "avgMs": 8.84,
+      "p50": 8.6,
+      "p95": 14.5,
+      "maxMs": 24.8,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "fps": 113.1,
+      "histogram": {
+        "<=16.7": 534,
+        "16.7-33.4": 9,
+        "33.4-50": 0,
+        "50-100": 0,
+        ">100": 0
+      },
+      "lts": [],
+      "ltsCount": 0,
+      "ltsTotal": 0,
+      "ltsTop": []
+    },
+    "gfx": {
+      "frames": "383",
+      "janky": "79",
+      "jankyPct": "20.63",
+      "p50": "16ms",
+      "p90": "23ms",
+      "p95": "25ms",
+      "p99": "31ms",
+      "slowUi": "77",
+      "slowDraw": "79",
+      "deadlineMissed": "79",
+      "highInputLatency": "590",
+      "missedVsync": "3"
+    },
+    "heapBefore": {
+      "usedMB": 13.09,
+      "totalMB": 23
+    },
+    "heapAfter": {
+      "usedMB": 15.3,
+      "totalMB": 24.75
+    },
+    "nodesBefore": 1730,
+    "nodesAfter": 1730,
+    "stBefore": {
+      "scrollTop": 0,
+      "scrollH": 16216
+    },
+    "stAfter": {
+      "scrollTop": 8798,
+      "scrollH": 17376
+    }
+  },
+  "drawerInfo": {
+    "rows": 744,
+    "rect": [
+      0,
+      112,
+      268,
+      612
+    ],
+    "scrollH": 16216,
+    "clientH": 612,
+    "nodes": 1730
+  }
+}

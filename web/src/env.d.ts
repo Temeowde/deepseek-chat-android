@@ -42,6 +42,10 @@ interface BackupAndroidBridge {
 
 /** 屏幕方向桥：表格全屏时切横屏。 */
 interface ScreenAndroidBridge {
+  /** 当前系统 WebView 的 provider 包名 + 版本（设置页环境信息用） */
+  webViewInfo?: () => string
+  /** 打开系统 WebView 的更新入口（商店/应用详情） */
+  openWebViewUpdater?: () => void
   landscape: () => void
   portrait: () => void
   orientation: () => number
@@ -57,6 +61,12 @@ interface AvatarAndroidBridge {
 }
 
 interface Window {
+  /** 启动兜底页（index.html 内联脚本）：界面挂载成功后调用，隐藏启动遮罩 */
+  __dsBootReady?: () => void
+  /** 启动兜底页：启动失败时展示错误信息和「重新加载」 */
+  __dsBootFail?: (error: unknown, detail?: string) => void
+  /** 启动兜底页：复制诊断信息用 */
+  __dsBoot?: { diagnostics: () => string }
   AvatarAndroid?: AvatarAndroidBridge
   ScreenAndroid?: ScreenAndroidBridge
   BackupAndroid?: BackupAndroidBridge

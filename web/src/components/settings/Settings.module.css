@@ -2208,3 +2208,44 @@ body[data-ds-dark-theme] .apiChoiceHint {
   line-height: 1;
   color: var(--ds-set-text, #0f0f0f);
 }
+
+.envInfo {
+  margin: 0;
+  max-height: 52vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font: 11px/1.6 ui-monospace, Consolas, monospace;
+  color: var(--ds-text-secondary);
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.envPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 16px 14px;
+}
+
+.envActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 备份引导：只有点这里才算主动屏蔽，其它关闭方式下次启动还会提示 */
+.ds-backup-never {
+  display: block;
+  margin: 14px auto 0;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}

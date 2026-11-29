@@ -9,7 +9,7 @@ import type { LocalePreference, ThemePreference, useSettings } from './services/
 import type { TtsVoice } from './services/api/speech.js'
 import type { showToast } from './components/base/toastState.js'
 
-type Preferences = { locale: LocalePreference; theme: ThemePreference; voice: TtsVoice; provider: 'deepseek' | 'workbuddy'; workbuddyModel: string; safety: boolean }
+type Preferences = { locale: LocalePreference; theme: ThemePreference; voice: TtsVoice; provider: 'deepseek' | 'workbuddy'; workbuddyModel: string; safety: boolean; hideBranchHints: boolean }
 /** 字体选择机制的选项；kind 用于 UI 分组，stack 是可直接用于 preview 的 CSS font-family。 */
 export type FontOption = {
   id: string
@@ -101,7 +101,7 @@ declare global {
   /** 打开设置时直接进入的数据管理三级页（没填 Key 被带上来的场景） */
   initialDataView?: 'dataApi' | 'dataBackup'
   /** 数据管理的三级页内容（注册为设置壳的正式视图） */
-  dataApiPanel?: UI; dataBackupPanel?: UI
+  dataApiPanel?: UI; dataBackupPanel?: UI; environmentPanel?: UI
     }>
   }
 }

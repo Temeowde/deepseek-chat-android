@@ -68,7 +68,28 @@ const Input = ({ sessionId, unavailable = false, edit }: InputProps) => {
   const setText = edit?.onChange ?? ((value: string) => setDraftText(sessionId, value))
   const editId = edit?.messageId
   const closeEdit = edit?.onClose
-  const draftReady = useUploads((state) => prepareDraftMessage(draft, state.tasks) !== null)
+  /**
+   * 发送按钮是否可用。
+   * 除了「全部附件就绪」，还有一种情况也允许发送：附件已经**确定失败**。
+   * 点发送时会自动丢掉这些失败附件，只把文字发出去 —— 优先保证能对话。
+   */
+  const draftReady = useUploads((state) => {
+    if (prepareDraftMessage(draft, state.tasks)) {
+      return true
+    }
+    if (!draft.text.trim()) {
+      return false
+    }
+    return draft.attachments.every((item) => {
+      const status = state.tasks[item.id]?.status
+      return (
+        status === 'error' ||
+        status === 'done' ||
+        status === 'inline' ||
+        status === 'inline-text'
+      )
+    })
+  })
   const streaming = useChatStore(
     (state) => sessionId !== null && Object.hasOwn(state.streaming, sessionId)
   )
@@ -262,10 +283,20 @@ const Input = ({ sessionId, unavailable = false, edit }: InputProps) => {
     if (unavailable || useChatStore.getState().importingHistory || voice.status !== 'idle') {
       return
     }
-    const draft = getDraft(sessionId)
-    if (!prepareDraftMessage(draft, useUploads.getState().tasks)) {
-      // 附件还在传/传失败时，以前点发送毫无反应，用户会以为发送坏了
-      const tasks = useUploads.getState().tasks
+    let draft = getDraft(sessionId)
+    let tasks = useUploads.getState().tasks
+    // 附件已经确定失败时，优先保证「能说话」：自动去掉失败附件，只发文字（会提示一次）
+    const failed = draft.attachments.filter((item) => tasks[item.id]?.status === 'error')
+    if (failed.length > 0) {
+      for (const item of failed) {
+        removeDraftAttachment(sessionId, item.id)
+      }
+      draft = getDraft(sessionId)
+      tasks = useUploads.getState().tasks
+      showToast(t('attachmentsDroppedToast'))
+    }
+    if (!prepareDraftMessage(draft, tasks)) {
+      // 附件还在传时，以前点发送毫无反应，用户会以为发送坏了
       const pending = draft.attachments.some((item) => {
         const status = tasks[item.id]?.status
         return status !== 'done' && status !== 'inline' && status !== 'inline-text'

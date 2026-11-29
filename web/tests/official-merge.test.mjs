@@ -96,6 +96,21 @@ run('没有 o_ 官方消息的会话不动（可能只是用户真的重复问�
   assert.equal(result.messages.length, 4)
 })
 
+run('去重后本地续聊重挂到官方同内容消息，不产生孤儿分支', () => {
+  const official = [user('o_1', 'q', 100), reply('o_2', 'a', 101)]
+  const local = [
+    { ...user('1', 'q', 100), parentId: null, selectedChildId: '2' },
+    { ...reply('2', 'a', 101), parentId: '1' },
+    { ...user('3', 'next', 102), parentId: '2', selectedChildId: '4' },
+    { ...reply('4', 'ok', 103), parentId: '3' },
+  ]
+  const result = mergeOfficialWithLocal(official, local)
+  const next = result.messages.find((m) => m.id === '3')
+  assert.equal(next.parentId, 'o_2', '本地续聊的父节点要映射到官方保留的消息')
+  assert.equal(result.replaced.get('2'), 'o_2')
+  assert.deepEqual(result.messages.map((m) => m.id), ['o_1', 'o_2', '3', '4'])
+})
+
 console.log(`\n结果：${passed} PASS / ${failures.length} FAIL（共 ${passed + failures.length} 组）`)
 if (failures.length > 0) {
   process.exitCode = 1

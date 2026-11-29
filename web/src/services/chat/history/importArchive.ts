@@ -1,4 +1,5 @@
 import * as db from '../db.js'
+import { readBlobText } from '../../../utils/blob.js'
 import type { TranslationKey } from '../../../i18n/index.js'
 import type { Session } from '../types.js'
 import { BackupError, fail } from './errors.js'
@@ -122,7 +123,7 @@ const imageType = (bytes: Uint8Array): string => {
 }
 
 const readJson = async (entry: ArchiveEntry): Promise<unknown> => {
-  const text = await (await readEntry(entry)).text()
+  const text = await readBlobText(await readEntry(entry))
   try {
     return JSON.parse(text)
   } catch {

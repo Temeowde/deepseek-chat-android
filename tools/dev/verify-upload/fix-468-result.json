@@ -1,0 +1,395 @@
+{
+  "version": "4.6.8",
+  "cases": [
+    {
+      "id": "A",
+      "name": "假 Key 真 401",
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "API Key 无效或已过期，请到设置里更换后重试",
+        "retryLabel": "API Key 无效或已过期，请到设置里更换后重试，点击重试",
+        "staticLabel": null,
+        "overlayText": "API Key 无效或已过期，请到设置里更换后重试",
+        "hasSpinner": false
+      },
+      "elapsedMs": 2419,
+      "filesRequests": 2,
+      "requestTimestamps": [
+        1795851809588,
+        1795851811792
+      ],
+      "toasts": [],
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    },
+    {
+      "id": "B",
+      "name": "fetch 首次 reject → 自动重试",
+      "card": {
+        "name": "vr-tiny-2.png",
+        "title": "API Key 无效或已过期，请到设置里更换后重试",
+        "retryLabel": "API Key 无效或已过期，请到设置里更换后重试，点击重试",
+        "staticLabel": null,
+        "overlayText": "API Key 无效或已过期，请到设置里更换后重试",
+        "hasSpinner": false
+      },
+      "elapsedMs": 2254,
+      "fetchAttempts": [
+        {
+          "url": "/anthropic/v1/files",
+          "t": 1795851812906
+        },
+        {
+          "url": "/anthropic/v1/files",
+          "t": 1795851814420
+        }
+      ],
+      "filesRequests": 1,
+      "toasts": []
+    },
+    {
+      "id": "C",
+      "name": "0 字节文件（DataTransfer）",
+      "inject": {
+        "name": "vr-zero-dt.png",
+        "size": 0
+      },
+      "toasts": [
+        "这个文件是空的（0 字节），换一个文件"
+      ],
+      "composer": {
+        "images": [],
+        "cards": []
+      },
+      "filesRequests": 0
+    },
+    {
+      "id": "D",
+      "name": "SVG 图片（DataTransfer）",
+      "inject": {
+        "name": "vr-bad.svg",
+        "size": 46
+      },
+      "toasts": [
+        "这种图片格式不支持（如 SVG/ICO/AVIF），请另存为 JPG/PNG 再上传"
+      ],
+      "composer": {
+        "images": [],
+        "cards": []
+      },
+      "filesRequests": 0
+    },
+    {
+      "id": "E",
+      "name": "上传未完成点发送",
+      "sendClick": "clicked",
+      "cardBeforeKeep": {
+        "images": [
+          {
+            "name": "vr-tiny-3.png",
+            "title": "vr-tiny-3.png",
+            "retryLabel": "删除",
+            "staticLabel": null,
+            "overlayText": "",
+            "hasSpinner": true
+          }
+        ],
+        "cards": []
+      },
+      "toasts": [
+        "还有附件没上传完成或上传失败，等它传完或删掉再发送"
+      ],
+      "composerAfter": {
+        "images": [
+          {
+            "name": "vr-tiny-3.png",
+            "title": "vr-tiny-3.png",
+            "retryLabel": "删除",
+            "staticLabel": null,
+            "overlayText": "",
+            "hasSpinner": true
+          }
+        ],
+        "cards": []
+      },
+      "messagesRequests": 0,
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    },
+    {
+      "id": "F",
+      "name": "无 Key 点重试",
+      "failedCard": {
+        "name": "vr-tiny-4.png",
+        "title": "API Key 无效或已过期，请到设置里更换后重试",
+        "retryLabel": "API Key 无效或已过期，请到设置里更换后重试，点击重试",
+        "staticLabel": null,
+        "overlayText": "API Key 无效或已过期，请到设置里更换后重试",
+        "hasSpinner": false
+      },
+      "settingsNav": {
+        "clickedGear": true,
+        "openedData": true
+      },
+      "keyDelete": {
+        "clickedDelete": false,
+        "confirmed": false
+      },
+      "keyLenAfterDelete": 22,
+      "retryLabelBeforeClick": "API Key 无效或已过期，请到设置里更换后重试，点击重试",
+      "retryClicked": "API Key 无效或已过期，请到设置里更换后重试，点击重试",
+      "toasts": [],
+      "filesRequestsBeforeRetry": 2,
+      "filesRequestsAfterRetry": 3,
+      "composer": {
+        "images": [
+          {
+            "name": "vr-tiny-4.png",
+            "title": "vr-tiny-4.png",
+            "retryLabel": "删除",
+            "staticLabel": null,
+            "overlayText": "",
+            "hasSpinner": true
+          }
+        ],
+        "cards": []
+      }
+    }
+  ],
+  "matrix": [
+    {
+      "status": 402,
+      "card": {
+        "name": "vr-tiny-5.png",
+        "title": "账户余额不足（上传文档解析按页计费），充值后重试",
+        "retryLabel": "账户余额不足（上传文档解析按页计费），充值后重试，点击重试",
+        "staticLabel": null,
+        "overlayText": "账户余额不足（上传文档解析按页计费），充值后重试",
+        "hasSpinner": false
+      },
+      "intercepted": 2,
+      "filesRequests": 2,
+      "toasts": []
+    },
+    {
+      "status": 408,
+      "card": {
+        "name": "vr-tiny-5.png",
+        "title": "上传超时/太慢，换 Wi-Fi 或网络好一点时重试",
+        "retryLabel": "上传超时/太慢，换 Wi-Fi 或网络好一点时重试，点击重试",
+        "staticLabel": null,
+        "overlayText": "上传超时/太慢，换 Wi-Fi 或网络好一点时重试",
+        "hasSpinner": false
+      },
+      "intercepted": 2,
+      "filesRequests": 2,
+      "toasts": []
+    },
+    {
+      "status": 413,
+      "card": {
+        "name": "vr-tiny-5.png",
+        "title": "文件太大，换小一点的文件或先压缩再上传",
+        "retryLabel": "文件太大，换小一点的文件或先压缩再上传，点击重试",
+        "staticLabel": null,
+        "overlayText": "文件太大，换小一点的文件或先压缩再上传",
+        "hasSpinner": false
+      },
+      "intercepted": 2,
+      "filesRequests": 2,
+      "toasts": []
+    },
+    {
+      "status": 429,
+      "card": {
+        "name": "vr-tiny-5.png",
+        "title": "上传太频繁被限流，等几十秒再重试",
+        "retryLabel": "上传太频繁被限流，等几十秒再重试，点击重试",
+        "staticLabel": null,
+        "overlayText": "上传太频繁被限流，等几十秒再重试",
+        "hasSpinner": false
+      },
+      "intercepted": 2,
+      "filesRequests": 2,
+      "toasts": []
+    },
+    {
+      "status": 503,
+      "card": {
+        "name": "vr-tiny-5.png",
+        "title": "服务器繁忙",
+        "retryLabel": "服务器繁忙，点击重试",
+        "staticLabel": null,
+        "overlayText": "服务器繁忙",
+        "hasSpinner": false
+      },
+      "intercepted": 2,
+      "filesRequests": 2,
+      "toasts": []
+    },
+    {
+      "status": 400,
+      "card": {
+        "name": "vr-tiny-5.png",
+        "title": "解析失败",
+        "retryLabel": "删除",
+        "staticLabel": "解析失败",
+        "overlayText": "解析失败",
+        "hasSpinner": false
+      },
+      "intercepted": 1,
+      "filesRequests": 1,
+      "toasts": []
+    }
+  ],
+  "boundary": [
+    {
+      "id": "H1",
+      "name": "0 字节 .png（真实 file input）",
+      "inject": {
+        "used": "DOM.setFileInputFiles",
+        "nodeId": 34,
+        "nodeIds": 3,
+        "filesInInput": 0
+      },
+      "toasts": [],
+      "card": null,
+      "intercepted": 0,
+      "filesRequests": 0,
+      "waitMs": 6000
+    },
+    {
+      "id": "H2",
+      "name": "65MB .png（超 64MB）",
+      "inject": {
+        "used": "DOM.setFileInputFiles",
+        "nodeId": 71,
+        "nodeIds": 3,
+        "filesInInput": 0
+      },
+      "toasts": [],
+      "card": null,
+      "intercepted": 0,
+      "filesRequests": 0,
+      "waitMs": 6000
+    },
+    {
+      "id": "H3",
+      "name": "无扩展名 vr-noext",
+      "inject": {
+        "used": "DOM.setFileInputFiles",
+        "nodeId": 112,
+        "nodeIds": 3,
+        "filesInInput": 0
+      },
+      "toasts": [],
+      "card": null,
+      "intercepted": 0,
+      "filesRequests": 0,
+      "waitMs": 6000
+    },
+    {
+      "id": "H4",
+      "name": "超长中文+emoji 文件名 .png",
+      "inject": {
+        "used": "DOM.setFileInputFiles",
+        "nodeId": 153,
+        "nodeIds": 4,
+        "filesInInput": 0
+      },
+      "toasts": [],
+      "card": {
+        "name": "vr-超长中文文件名-附件上传失败复现测试-一二三四五六七八九十😀😀😀😀.png",
+        "title": "API Key 无效或已过期，请到设置里更换后重试",
+        "retryLabel": "API Key 无效或已过期，请到设置里更换后重试，点击重试",
+        "staticLabel": null,
+        "overlayText": "API Key 无效或已过期，请到设置里更换后重试",
+        "hasSpinner": false
+      },
+      "intercepted": 2,
+      "filesRequests": 2,
+      "waitMs": 300
+    },
+    {
+      "id": "H5",
+      "name": "30MB 随机内容 .png",
+      "inject": {
+        "used": "DOM.setFileInputFiles",
+        "nodeId": 206,
+        "nodeIds": 4,
+        "filesInInput": 0
+      },
+      "toasts": [],
+      "card": {
+        "name": "vr-30mb.png",
+        "title": "API Key 无效或已过期，请到设置里更换后重试",
+        "retryLabel": "API Key 无效或已过期，请到设置里更换后重试，点击重试",
+        "staticLabel": null,
+        "overlayText": "API Key 无效或已过期，请到设置里更换后重试",
+        "hasSpinner": false
+      },
+      "intercepted": 2,
+      "filesRequests": 2,
+      "waitMs": 600
+    }
+  ],
+  "regression": {
+    "composerBeforeSend": {
+      "images": [
+        {
+          "name": "vr-tiny-6.png",
+          "title": "vr-tiny-6.png",
+          "retryLabel": "删除",
+          "staticLabel": null,
+          "overlayText": "",
+          "hasSpinner": false
+        }
+      ],
+      "cards": []
+    },
+    "bodyTail": "VR 回归自定义内联图片\n欢迎回来，想从哪里开始？\nVR 回归自定义内联图片\n\nMOCK-REPLY 1\n\n发消息或按住说话\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考",
+    "mockTotal": 1,
+    "mockRequest": {
+      "hasImagePart": false,
+      "imageBase64Len": 0,
+      "bodyLen": 167
+    },
+    "filesRequestsToDeepSeek": 1
+  },
+  "before": {
+    "version": "4.6.8",
+    "mainScript": "file:///android_asset/chat/static/js/main.64fe6369.js",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "custom": "{}",
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索\n数据管理\n自定义 API\n导入历史对话\n上传\n导出历史对话\n下载\n可选择部分对话导出\n备份\n删除所有对话\n选择对话\n聊得最多\n清空\n2025年高考成绩公布时间汇总\n5/30\n70g与80g复印纸区别解析\n5/18\n保科由美进入黄昏旅店脸的象征\n5/4\nB站"
+  },
+  "realKeyLen": 35,
+  "afterFakeKey": {
+    "version": "4.6.8",
+    "mainScript": "file:///android_asset/chat/static/js/main.64fe6369.js",
+    "provider": "deepseek",
+    "keyLen": 22,
+    "custom": "{}",
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  },
+  "realKeyRestored": true,
+  "afterRestore": {
+    "version": "4.6.8",
+    "mainScript": "file:///android_asset/chat/static/js/main.64fe6369.js",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "custom": "{}",
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  },
+  "sessionCount": 744
+}

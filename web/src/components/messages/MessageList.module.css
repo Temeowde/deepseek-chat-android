@@ -155,3 +155,115 @@
 .emptySession p {
   margin: 0;
 }
+
+/* 「另有 N 条未显示」提示条：常驻可见，避免用户以为记录被删 */
+.hiddenBanner {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+  background: var(--dsw-alias-bg-layer-2, rgba(0, 0, 0, 0.03));
+  border-bottom: 1px solid var(--dsw-alias-border-l1, rgba(0, 0, 0, 0.06));
+}
+
+.hiddenBannerText { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hiddenBannerButton {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid var(--dsw-alias-border-l1, rgba(0, 0, 0, 0.12));
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.hiddenSheetScrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.hiddenSheet {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 680px);
+  max-height: 70vh;
+  background: var(--chat-paper, #fff);
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+}
+
+.hiddenSheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hiddenSheetClose {
+  border: none;
+  background: none;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.hiddenSheetBody { overflow: auto; padding: 0 8px 16px; }
+
+.hiddenRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.hiddenRow:active { background: var(--dsw-alias-bg-layer-2, rgba(0, 0, 0, 0.04)); }
+.hiddenRowPreview { font-size: 14px; }
+.hiddenRowMeta { font-size: 12px; color: var(--dsw-alias-label-secondary); }
+
+/* 「还有更新的内容在别的分支上」提示条：和隐藏分支提示条同样式，颜色更醒目一点 */
+.behindBanner {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-brand-primary, #4d6bfe);
+  background: rgba(77, 107, 254, 0.08);
+  border-bottom: 1px solid rgba(77, 107, 254, 0.18);
+}
+
+.hiddenRepairButton {
+  margin: 0 16px 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--dsw-alias-border-l1, rgba(0, 0, 0, 0.12));
+  border-radius: 10px;
+  background: transparent;
+  color: var(--dsw-alias-brand-primary, #4d6bfe);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}

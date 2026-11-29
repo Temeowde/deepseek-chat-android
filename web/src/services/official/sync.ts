@@ -1,11 +1,31 @@
 import * as db from '../chat/db.js'
+import { preserveBranchSelections } from '../chat/branches.js'
 import { useChatStore } from '../chat/store.js'
+import { isUsableLeaf, repairSessionTree, withActiveLeaf } from '../chat/branches.js'
 import type { AssistantMessage, FileAttachment, Message, ReplyBlock, Session, SessionSummary } from '../chat/types.js'
 import { officialAvailable, officialGet, officialHasToken, officialLogin, officialLogout, officialPasswordLogin } from './bridge.js'
 import { useSettings } from '../settings.js'
 
 /** 官方会话在本地用固定前缀区分，例如 off_<官方 id>。 */
 export const OFFICIAL_PREFIX = 'off_'
+
+/** candidate 是否在 ancestor 的子树里（用于判断官方游标是不是本地分支的延续）。 */
+const isDescendantOf = (candidate: string, ancestor: string, messages: readonly Message[]): boolean => {
+  if (candidate === ancestor) {
+    return false
+  }
+  const byId = new Map(messages.map((message) => [message.id, message]))
+  let cursor = byId.get(candidate)
+  const seen = new Set<string>()
+  while (cursor && !seen.has(cursor.id)) {
+    if (cursor.id === ancestor) {
+      return true
+    }
+    seen.add(cursor.id)
+    cursor = cursor.parentId ? byId.get(cursor.parentId) : undefined
+  }
+  return false
+}
 export const isOfficialSessionId = (id: string): boolean => id.startsWith(OFFICIAL_PREFIX)
 const officialIdOf = (id: string): string => id.slice(OFFICIAL_PREFIX.length)
 
@@ -424,11 +444,14 @@ const convertMessage = (message: OfficialMessage): Message | null => {
  * 不稳着建树的话，messages 会退化成一条线性列表（我们的 normalizeSession 也会按顺序重写
  * parentId），于是官方 App 里的分支在这里变成一段一段平铺出来的"重新生成的回答"。
  */
-const buildBranchTree = (messages: Message[], startId?: string): { messages: Message[]; rootMessageId?: string } => {
+const buildBranchTree = (
+  messages: Message[],
+  startId?: string
+): { messages: Message[]; rootMessageId?: string; leafId?: string } => {
   const ids = new Set(messages.map((message) => message.id))
   const children = new Map<string, string[]>()
   // 多个根消息 = 会话第一问的多个版本（官方编辑第一条提问后就是这种树）。
-  // 这里按服务器数组顺序收集根，默认显示第一个，current_message_id 落在那条根分支时再改。
+  // 这里只负责收集根；默认选哪条由下面的「最长分支」规则决定，current_message_id 命中时再改。
   const roots: string[] = []
   for (const message of messages) {
     const parentId =
@@ -444,16 +467,55 @@ const buildBranchTree = (messages: Message[], startId?: string): { messages: Mes
       children.set(parentId, [message.id])
     }
   }
-  let rootMessageId = roots[0]
-  if (!rootMessageId) {
+  if (roots.length === 0) {
     return { messages }
   }
-  const selected = new Map<string, string | undefined>()
-  // 默认选中第一个子消息（服务器按创建顺序返回，第一个就是最早生成的那条）。
-  for (const [parentId, siblings] of children) {
-    selected.set(parentId, siblings[0])
-  }
   const byId = new Map(messages.map((message) => [message.id, message]))
+  const depthMemo = new Map<string, number>()
+  const depthOf = (id: string, visiting = new Set<string>()): number => {
+    const cached = depthMemo.get(id)
+    if (cached !== undefined) {
+      return cached
+    }
+    // 损坏数据可能有环：遇到正在访问的节点按叶子处理。
+    if (visiting.has(id)) {
+      return 0
+    }
+    visiting.add(id)
+    let depth = 0
+    for (const childId of children.get(id) ?? []) {
+      depth = Math.max(depth, 1 + depthOf(childId, visiting))
+    }
+    visiting.delete(id)
+    depthMemo.set(id, depth)
+    return depth
+  }
+  const longestOf = (candidateIds: string[]): string | undefined => {
+    let best: string | undefined
+    let bestDepth = -1
+    for (const id of candidateIds) {
+      const depth = depthOf(id)
+      const at = byId.get(id)?.createdAt ?? 0
+      const bestAt = best ? (byId.get(best)?.createdAt ?? 0) : -Infinity
+      if (depth > bestDepth || (depth === bestDepth && at >= bestAt)) {
+        best = id
+        bestDepth = depth
+      }
+    }
+    return best
+  }
+  // 多个根消息 = 会话第一问的多个版本（官方编辑第一条提问后就是这种树）。
+  // 没有 current_message_id 时默认选最长的那条根分支，而不是固定第一条。
+  let rootMessageId = longestOf(roots)
+  let officialLeafId: string | undefined
+  const selected = new Map<string, string | undefined>()
+  // 每个分叉点默认选「子树最长」的那条；等长时选更晚创建的，避免旧数据导向被放弃的短分支。
+  for (const [parentId, siblings] of children) {
+    const best = longestOf(siblings)
+    if (best) {
+      selected.set(parentId, best)
+    }
+  }
   const start = startId
   if (start && byId.has(start)) {
     let cursor: string | undefined = start
@@ -501,17 +563,21 @@ const buildBranchTree = (messages: Message[], startId?: string): { messages: Mes
       tail = next
     }
     selected.set(tail ?? start, undefined)
+    officialLeafId = tail ?? start
   } else {
-    // 没有 current_message_id 时取最长的路径：从根一路跟着默认选中的子消息走到底。
+    // 没有 current_message_id 时取最长的路径：从默认根一路跟着默认选中的子消息走到底。
     // 这里先把链走完、最后只在叶子节点停下；以前边走边清空选择，走两步就断了，
     // 于是没有 current_message_id 的会话只显示第一问一答。
     let cursor: string | undefined = rootMessageId
-    let next = selected.get(cursor)
-    while (next) {
-      cursor = next
-      next = selected.get(cursor)
+    if (cursor) {
+      let next: string | undefined = selected.get(cursor)
+      while (next) {
+        cursor = next
+        next = selected.get(cursor)
+      }
+      selected.set(cursor, undefined)
+      officialLeafId = cursor
     }
-    selected.set(cursor, undefined)
   }
   return {
     messages: messages.map((message) =>
@@ -520,6 +586,7 @@ const buildBranchTree = (messages: Message[], startId?: string): { messages: Mes
         : message
     ),
     rootMessageId,
+    ...(officialLeafId ? { leafId: officialLeafId } : {}),
   }
 }
 
@@ -556,6 +623,8 @@ const convertSession = (officialId: string, data: Record<string, unknown>, summa
     updatedAt: Math.max(summary?.updatedAt ?? 0, last),
     messages: tree.messages,
     ...(tree.rootMessageId ? { rootMessageId: tree.rootMessageId } : {}),
+    // 官方游标推出来的叶子只作为「首次同步/迁移」的候选，不直接当成用户选择
+    ...(tree.leafId ? { activeLeafId: tree.leafId, activeLeafSource: 'follow-official' as const } : {}),
   }
 }
 
@@ -649,40 +718,86 @@ export const loadOfficialSession = async (id: string): Promise<Session | undefin
         : `官方接口返回 HTTP ${response.status}`
     )
   }
-  const existing = await db.loadSession(id)
+  /*
+   * 优先合并「内存里还没落盘的最新版本」：
+   * 官方同步可能在聊天刚发完、store 还没持久化时跑，只读 db 会把新消息当不存在，
+   * 随后 saveSession 用旧数据覆盖，表现就是「新聊的内容没了、只剩官方同步回来的旧内容」。
+   * 内存缓存和 DB 取消息更多的那个作为本地版本，再和官方消息合并。
+   */
+  const stored = await db.loadSession(id)
+  const cached = useChatStore.getState().sessionCache[id]
+  const existing = [stored, cached]
+    .filter((item): item is NonNullable<typeof item> => !!item)
+    .sort((left, right) => right.messages.length - left.messages.length)[0]
   const summary = useChatStore.getState().sessions.find((item) => item.id === id)
   const session = convertSession(officialId, data, summary)
   if (existing) {
+    const local = repairSessionTree(existing)
     /*
      * 官方消息 + 本地消息合并：按内容去重。
      * 官方 id 是 o_*，导入归档/本地续聊是数字/UUID，只按 id 判断会把同一段问答留两份
      * （用户导入再同步后，会话里出现成对的重复问答）。去重只删「内容完全相同的副本」，
      * 本地独有内容一条不丢。
      */
-    const { mergeOfficialWithLocal } = await import('../chat/officialMerge.js')
-    const mergedResult = mergeOfficialWithLocal(session.messages, existing.messages)
+    const { mergeOfficialWithLocal, remapSessionRefs } = await import('../chat/officialMerge.js')
+    const mergedResult = mergeOfficialWithLocal(session.messages, local.messages)
     const merged = mergedResult.messages
+    /*
+     * 只多不少：合并结果 + 被去重的本地副本数 < 本地消息数，说明这次合并会丢本地独有消息。
+     * 宁可保留本地旧版本，也不能让官方同步把本地新聊的内容覆盖掉。
+     */
+    if (merged.length + mergedResult.deduped < local.messages.length) {
+      console.warn('[official] merge would shrink local session, keep local instead:', id, {
+        local: local.messages.length,
+        merged: merged.length,
+        deduped: mergedResult.deduped,
+      })
+      return local
+    }
     if (mergedResult.deduped > 0) {
       console.info('[official] merged session deduped messages:', mergedResult.deduped, 'session:', id)
     }
     /*
-     * 合并完本地续聊消息后重建一次分支选中链：
-     * 本地续聊挂在官方最后一条消息下面，用户回到会话时应该停在最新那条上。
+     * 合并完本地续聊消息后，保留用户最后停留的分支。
+     *
+     * 本地切换分支只存在本机、不会写回官方服务器；以前这里按 createdAt 找“最新消息”
+     * 重建选中链，会把用户已调好的分支全部打乱（官方 current_message_id 也随之失效）。
+     * 现在让本地选择优先于官方游标；本地没记录的位置再按最长分支兜底。
      */
-    const newest = merged.reduce<Message | undefined>(
-      (best, message) => (!best || message.createdAt >= best.createdAt ? message : best),
-      undefined
-    )
-    if (newest) {
-      const tree = buildBranchTree(merged, newest.id)
-      session.messages = tree.messages
-      if (tree.rootMessageId) {
-        session.rootMessageId = tree.rootMessageId
-      }
-    }
-    session.updatedAt = Math.max(session.updatedAt, existing.updatedAt)
+    const preferred = remapSessionRefs(local, mergedResult.replaced)
+    /*
+     * 显示路径交给 activeLeafId：本地有 leaf 就只认它；
+     * 只有「官方游标是本地 leaf 的严格后代」（官方在本地这条分支上继续聊）时才前移，
+     * 官方游标指向别的分支/旧分支时一律不动 —— 这是「对话突然消失」的根治点。
+     */
+    const localLeaf = isUsableLeaf(preferred, preferred.activeLeafId)
+      ? preferred.activeLeafId!
+      : undefined
+    const officialLeaf = session.activeLeafId
+    const officialExtends =
+      !!localLeaf &&
+      !!officialLeaf &&
+      officialLeaf !== localLeaf &&
+      isDescendantOf(officialLeaf, localLeaf, merged)
+    const keepLeaf = officialExtends ? officialLeaf! : localLeaf
+    const preserved = preserveBranchSelections(session, preferred, merged, {
+      preserveBaseStop: true,
+    })
+    session.messages = preserved.messages
+    session.rootMessageId = preserved.rootMessageId
+    const withLeaf = keepLeaf
+      ? withActiveLeaf(preserved, keepLeaf, officialExtends ? 'follow-official' : 'user')
+      : preserved
+    Object.assign(session, {
+      messages: withLeaf.messages,
+      rootMessageId: withLeaf.rootMessageId,
+      activeLeafId: withLeaf.activeLeafId,
+      activeLeafSource: withLeaf.activeLeafSource,
+      ...(withLeaf.activeLeafHistory ? { activeLeafHistory: withLeaf.activeLeafHistory } : {}),
+    })
+    session.updatedAt = Math.max(session.updatedAt, local.updatedAt)
   }
-  await db.saveSession(session)
+  await db.saveSession(session, [], { origin: 'sync' })
   // 图片原件走普通 fetch 从 CDN 补下，后台进行，不阻塞本次打开。
   void downloadSessionImages(session)
   return session
@@ -1255,32 +1370,51 @@ export const registerVoiceDemoWatcher = () => {
  * 用本地已有的 o_ 官方消息做基准，把同内容的非官方副本去掉。
  */
 export const dedupeStoredOfficialSessions = async (): Promise<number> => {
+  const flagKey = 'chat-demo:official-dedupe-v1'
+  try {
+    if (localStorage.getItem(flagKey) === '1') {
+      return 0
+    }
+  } catch {
+    // localStorage 不可用时每次都尝试，代价可控
+  }
   const { dedupeOfficialSessionMessages } = await import('../chat/officialMerge.js')
   const summaries = await db.loadSessionSummaries()
-  /*
-   * 不能只取前 N 个：会话是按 id 乱的，真正有正文的可能排在很后面。
-   * 这里遍历全部摘要、逐个 loadSession（没有正文的会话只是一次空读，开销很小）。
-   */
   let total = 0
+  let visited = 0
   for (const summary of summaries) {
     if (!summary.id.startsWith(OFFICIAL_PREFIX)) {
       continue
     }
     try {
       const session = await db.loadSession(summary.id)
-      if (!session) {
-        continue
+      if (session) {
+        const result = dedupeOfficialSessionMessages(session.messages)
+        if (result.deduped > 0) {
+          const { remapSessionRefs } = await import('../chat/officialMerge.js')
+          // 去重会删掉本地副本，leaf/选择可能指向被删的那条：必须一起重映射
+          const remapped = remapSessionRefs(
+            { ...session, messages: result.messages },
+            (result as unknown as { replaced?: Map<string, string> }).replaced ?? new Map()
+          )
+          await db.saveSession(remapped, [], { origin: 'background' })
+          total += result.deduped
+          console.info('[official] cleaned duplicate messages:', result.deduped, 'session:', summary.id)
+        }
       }
-      const result = dedupeOfficialSessionMessages(session.messages)
-      if (result.deduped <= 0) {
-        continue
-      }
-      await db.saveSession({ ...session, messages: result.messages })
-      total += result.deduped
-      console.info('[official] cleaned duplicate messages:', result.deduped, 'session:', summary.id)
     } catch {
       // 单条会话失败不影响其它
     }
+    visited += 1
+    // 每 6 个会话让出一次主线程：旧手机上七百个会话不会一口气卡住界面
+    if (visited % 6 === 0) {
+      await new Promise((resolve) => setTimeout(resolve, 24))
+    }
+  }
+  try {
+    localStorage.setItem(flagKey, '1')
+  } catch {
+    // ignore
   }
   return total
 }
@@ -1288,9 +1422,11 @@ export const dedupeStoredOfficialSessions = async (): Promise<number> => {
 /** 绑定官方会话加载器；返回注销函数。 */
 export const registerOfficialSync = () => {
   useChatStore.getState().setOfficialLoader(loadOfficialSession)
-  void dedupeStoredOfficialSessions()
   if (officialHasToken()) {
-    void syncOfficialSummaries()
-    void syncOfficialProfile()
+    // 冷启动先让首屏和本地数据读出来，网络同步晚 1.2 秒再开始
+    window.setTimeout(() => {
+      void syncOfficialSummaries()
+      void syncOfficialProfile()
+    }, 1200)
   }
 }

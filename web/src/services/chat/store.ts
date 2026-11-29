@@ -1,5 +1,6 @@
-﻿import { describeReadAloudError, stopReadAloud, toggleReadAloud, useReadAloud } from '../speech/readAloud.js'
+import { describeReadAloudError, stopReadAloud, toggleReadAloud, useReadAloud } from '../speech/readAloud.js'
 import { showToast } from '../../components/base/toastState.js'
+import { translate } from '../../i18n/index.js'
 import { create } from 'zustand'
 import { createId } from '../../utils/id.js'
 import { ApiError, streamMessage } from '../api/client.js'
@@ -13,7 +14,7 @@ import { MAX_IMAGE_EDGE, blobToBase64, downscaleImage, INLINE_IMAGE_EDGE, isImag
 import { isBinaryDocument, MAX_INLINE_TEXT_CHARS, readBlobText } from '../textfile.js'
 import { canParseLocally, localParseKind, parseDocument } from '../docparse/index.js'
 import { useSettings } from '../settings.js'
-import { appendBranch, getVisibleMessages, normalizeSession, repairVisibleTail, selectPathToMessage, selectVersion } from './branches.js'
+import { appendBranch, getVisibleMessages, migrateActiveLeaf, normalizeSession, repairBranchSelections, repairVisibleTail, selectPathToMessage, selectVersion, withActiveLeaf } from './branches.js'
 import {
   readContextMemory,
   estimateTokens,
@@ -164,7 +165,7 @@ const refreshOfficialInBackground = (id: string, force = false): void => {
       if (remote.messages.length === 0 && current && current.messages.length > 0) {
         return
       }
-      const settled = repairVisibleTail(settleInterrupted(normalizeSession(remote)))
+      const settled = settleLoadedSession(id, remote)
       /*
        * 摘要覆盖会话时，updatedAt 不能被旧值盖回去：
        * 本地 API 续聊的时间官方服务器不认，用 ...summary 直接展开会把
@@ -175,7 +176,7 @@ const refreshOfficialInBackground = (id: string, force = false): void => {
           ? { ...settled, ...summary, updatedAt: Math.max(settled.updatedAt, summary.updatedAt) }
           : settled
       set((state) => ({ sessionCache: { ...state.sessionCache, [id]: session } }))
-      await db.saveSession(session)
+      await db.saveSession(session, [], { origin: 'background' })
     } catch {
       // 后台刷新失败就继续用缓存，不打扰用户
     }
@@ -432,6 +433,24 @@ const resolveHistoryLocation = (session: Session, location: HistoryLocation | nu
 /** 官方账号会话按需从服务端拉取，由账号模块注册。 */
 let officialLoader: ((id: string) => Promise<Session | undefined>) | null = null
 
+/**
+ * 打开会话时的统一收尾：
+ * - 修「可见链停在用户消息」的旧官方数据；
+ * - 本地会话缺 selectedChildId（旧版本/导入异常）时按最长分支补齐默认选择。
+ * 官方会话的游标可能故意停在中间，不补默认值，避免把后面的隐藏消息翻出来。
+ */
+const settleLoadedSession = (id: string, stored: Session): Session => {
+  const normalized = normalizeSession(stored)
+  // 先按最长分支补齐本地会话缺失的选择；否则 repairVisibleTail 会先挑「最新回复」，
+  // 把短分支当成默认值定下来，和「默认最长分支」相反。
+  const target = id.startsWith('off_') ? normalized : repairBranchSelections(normalized)
+  /*
+   * 旧数据没有 activeLeafId：补一次并记住来源。
+   * 有 activeLeafId 的会话从此不再由启发式改写显示路径。
+   */
+  return migrateActiveLeaf(repairVisibleTail(settleInterrupted(target)))
+}
+
 const ensureSessionLoaded = (id: string): Promise<void> => {
   // 官方会话每次打开都重新拉取，才能看到官方 App 里新增的消息。
   if (getSession(id) && !id.startsWith('off_')) {
@@ -465,7 +484,7 @@ const ensureSessionLoaded = (id: string): Promise<void> => {
         )
       // 官方会话：先用手上的缓存秒开。
       if (stored && isOfficial && epoch === historyEpoch) {
-        const cached = repairVisibleTail(settleInterrupted(normalizeSession(stored)))
+        const cached = settleLoadedSession(id, stored)
         set((state) => ({ sessionCache: { ...state.sessionCache, [id]: cached } }))
       }
       if (officialLoader && isOfficial) {
@@ -492,7 +511,7 @@ const ensureSessionLoaded = (id: string): Promise<void> => {
       if (!stored) {
         throw new Error(`Session ${id} is missing from local storage`)
       }
-      const settled = repairVisibleTail(settleInterrupted(normalizeSession(stored)))
+      const settled = settleLoadedSession(id, stored)
       // 读取期间可能已在列表重命名，保留最新元数据，不能让旧读取覆盖它。
       const session = sameSummary(settled, summary) ? settled : { ...settled, ...summary }
       touchSession(id)
@@ -691,6 +710,56 @@ const setHistoryMetadata = window.chatHistoryMetadata({
   },
   write: db.updateMetadata,
 })
+
+/**
+ * 把会话显示切到某条消息所在的分支（「找回未显示的消息」入口调用）。
+ * 只改显示位置，不改任何消息内容；用户随后仍可切回原来的分支。
+ */
+/**
+ * 用已经算好的会话对象替换内存中的会话并落库（「整理成连续主线」用）。
+ * 只替换显示结构，消息一条不删；写库走正常持久化通道。
+ */
+export const spliceSession = (sessionId: string, next: Session): boolean => {
+  const before = getSession(sessionId)
+  if (!before) {
+    return false
+  }
+  set((state) => ({
+    sessionCache: { ...state.sessionCache, [sessionId]: next },
+    sessions: state.sessions.some((item) => item.id === sessionId)
+      ? state.sessions.map((item) =>
+          item.id === sessionId
+            ? {
+                ...item,
+                title: next.title,
+                pinned: next.pinned,
+                createdAt: next.createdAt,
+                updatedAt: Math.max(item.updatedAt, next.updatedAt),
+              }
+            : item
+        )
+      : state.sessions,
+  }))
+  void persist(sessionId)
+  return true
+}
+
+export const setActiveLeaf = (sessionId: string, leafId: string): boolean => {
+  const before = getSession(sessionId)
+  if (!before || !before.messages.some((message) => message.id === leafId)) {
+    return false
+  }
+  let ok = false
+  updateSession(sessionId, (session) => {
+    const next = withActiveLeaf(session, leafId, 'user')
+    ok = next !== session
+    return next
+  })
+  if (ok) {
+    void persist(sessionId)
+  }
+  return ok
+}
 
 export const updateSessionMetadata = (id: string, fields: Partial<Pick<Session, 'title' | 'pinned'>>) => {
   const task = setHistoryMetadata(id, fields).finally(() => deletionTasks.delete(task))
@@ -1643,10 +1712,52 @@ const streamReply = async (sessionId: string, initial: AssistantMessage, request
    */
   let preparedQuestion: UserMessage = request.question
   let lastQuestionHasFiles = (request.question.files?.length ?? 0) > 0
+  /**
+   * 附件准备失败不能卡死对话：
+   * 用户反馈会话里有历史图片上传失败时，连发纯文字也只显示「上传失败」。这里一旦准备阶段失败，
+   * 就把本次请求里的附件全部丢掉、改发纯文字（附件只影响这一轮）；只在真的丢了附件时提示一次。
+   */
+  let activeRequest = request
+  let droppedAttachments = false
+  const dropAttachments = () => {
+    if (droppedAttachments) {
+      return
+    }
+    droppedAttachments = true
+    let skipped = activeRequest.question.files?.length ?? 0
+    const history = activeRequest.history.map((message): Message => {
+      if (message.role !== 'user') {
+        return message
+      }
+      skipped += message.files?.length ?? 0
+      return { ...message, files: [] }
+    })
+    const question: UserMessage = { ...activeRequest.question, files: [] }
+    if (skipped > 0) {
+      question.content = `${question.content}${question.content ? '\n\n' : ''}[这条消息里有 ${skipped} 个附件暂时发不出去，已跳过附件，请先按文字正常回复]`
+      showToast(translate('attachmentsDroppedToast'))
+    }
+    activeRequest = { ...activeRequest, history, question }
+  }
   const flush = () => {
     cancelAnimationFrame(frame)
+    clearTimeout(frame)
     frame = 0
     updateReply(sessionId, reply)
+  }
+  /*
+   * 流式回复不要每帧都重绘：长回答/低端机上 Markdown 重排很贵。
+   * 流畅模式 90ms，普通模式 45ms（约 22fps），文本仍然连续增长，但主线程轻很多。
+   */
+  const scheduleFlush = () => {
+    if (frame) {
+      return
+    }
+    const delay = document.documentElement.classList.contains('ds-perf-lite') ? 90 : 45
+    frame = window.setTimeout(() => {
+      frame = 0
+      flush()
+    }, delay)
   }
   streamFlushes.set(sessionId, flush)
 
@@ -1660,11 +1771,11 @@ const streamReply = async (sessionId: string, initial: AssistantMessage, request
         // 图片在非 DeepSeek 通道改为内联，不需要 DeepSeek Key；文档仍需 DeepSeek。
         const settings = useSettings.getState()
         const provider = settings.provider
-        const historyHasFiles = request.history.some((message) => {
+        const historyHasFiles = activeRequest.history.some((message) => {
           const files = (message as { files?: unknown[] }).files
           return Array.isArray(files) && files.length > 0
         })
-        const questionHasFiles = (request.question.files?.length ?? 0) > 0
+        const questionHasFiles = (activeRequest.question.files?.length ?? 0) > 0
         const hasAttachments = questionHasFiles || historyHasFiles
         const inlineImages = provider !== 'deepseek' && settings.search !== true
         if (hasAttachments && !inlineImages && !settings.apiKey) {
@@ -1679,7 +1790,14 @@ const streamReply = async (sessionId: string, initial: AssistantMessage, request
             '联网搜索需要 DeepSeek API Key，请到设置 → 数据管理填写'
           )
         }
-        const prepared = await prepareFiles(sessionId, request, controller.signal)
+        // 丢附件兜底后完全绕过 prepareFiles：不再触碰任何附件逻辑，保证纯文字一定能发出去
+        const prepared = droppedAttachments
+          ? {
+              history: activeRequest.history,
+              question: activeRequest.question,
+              prefix: activeRequest.prefix,
+            }
+          : await prepareFiles(sessionId, activeRequest, controller.signal)
         preparing = false
         preparedQuestion = prepared.question
         lastQuestionHasFiles = (prepared.question.files?.length ?? 0) > 0
@@ -1774,7 +1892,7 @@ const streamReply = async (sessionId: string, initial: AssistantMessage, request
           if (document.visibilityState === 'hidden') {
             flush()
           } else {
-            frame ||= requestAnimationFrame(flush)
+            scheduleFlush()
           }
         }
         reply = settleReply(reply, 'done', Date.now())
@@ -1785,6 +1903,18 @@ const streamReply = async (sessionId: string, initial: AssistantMessage, request
           break
         }
         if (preparing) {
+          // Key 相关提示要如实显示，不能因为丢附件把真正原因藏掉
+          const needsKeyError =
+            error instanceof ApiError &&
+            error.kind === 'protocol' &&
+            error.message.includes('需要 DeepSeek API Key')
+          // 其它准备失败（上传失败、读不到原件、历史图片失效…）不能卡死对话：丢掉附件改发纯文字
+          if (!droppedAttachments && !needsKeyError) {
+            // 记录真实原因，方便用户反馈时排查（界面仍按兜底继续发文字）
+            console.error('[chat] 附件准备失败，已跳过附件改发纯文字：', error)
+            dropAttachments()
+            continue
+          }
           // 自己抛的 protocol 错误（比如当次附件格式当前通道处理不了）要把原因显示出来，
           // 否则所有准备阶段失败都被统一成「上传失败」，用户不知道该删哪条消息。
           const protocolError = error instanceof ApiError && error.kind === 'protocol'
@@ -1800,13 +1930,18 @@ const streamReply = async (sessionId: string, initial: AssistantMessage, request
         if (
           attempt < FILE_RETRY_LIMIT &&
           !receivedContent &&
-          reuploadInvalidatedFiles(sessionId, request, error)
+          reuploadInvalidatedFiles(sessionId, activeRequest, error)
         ) {
           await waitForRetry(attempt, controller.signal)
           if (controller.signal.aborted) {
             reply = settleReply(reply, 'stopped', Date.now())
             break
           }
+          continue
+        }
+        // 附件失效、补传也失败：丢掉附件改发纯文字，别让整个会话聊不了
+        if (!receivedContent && !droppedAttachments && getFileErrorCode(error) !== null) {
+          dropAttachments()
           continue
         }
         if (error instanceof ApiError && error.kind === 'interrupted' && reply.stopReason) {
@@ -1850,6 +1985,8 @@ const streamReply = async (sessionId: string, initial: AssistantMessage, request
     titleRequests.delete(controller)
     streamFlushes.delete(sessionId)
     cancelAnimationFrame(frame)
+    clearTimeout(frame)
+    frame = 0
     updateReply(sessionId, reply)
     set((state) => ({
       streaming: Object.fromEntries(

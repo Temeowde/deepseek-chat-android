@@ -1,15 +1,27 @@
 import { Surface } from './mobileActions.js'
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type UIEvent } from 'react'
 import { useIsMobile } from '../../app/viewport.js'
+import { useSettings } from '../../services/settings.js'
 import { useTranslate } from '../../i18n/index.js'
 import {
   buildMessageVersions,
+  countHiddenMessages,
   getVisibleMessages,
+  listHiddenBranches,
+  newestLeafId,
+  repairSplitConversation,
   type MessageVersions,
 } from '../../services/chat/branches.js'
-import { consumeHistoryLocation, selectMessageVersion, useChatStore } from '../../services/chat/store.js'
+import {
+  consumeHistoryLocation,
+  selectMessageVersion,
+  setActiveLeaf,
+  spliceSession,
+  useChatStore,
+} from '../../services/chat/store.js'
 import type { Message, Session, UserMessage as UserMessageType } from '../../services/chat/types.js'
 import { closeSearchPanel } from '../search/searchPanelState.js'
+import { showToast } from '../base/toastState.js'
 import { AssistantMessage } from './AssistantMessage.js'
 import { ScrollToBottomContext } from './scrollContext.js'
 import { UserMessage } from './UserMessage.js'
@@ -138,7 +150,33 @@ export const MessageList = memo(function MessageList({
   const jumpFrame = useRef(0)
   const restoreScrollRef = useRef<{ messageId: string; top: number } | null>(null)
   const rangeChange = useRef<{ anchor?: MessageAnchor } | 'latest' | null>(null)
-  const messages = useMemo(() => getVisibleMessages(session), [session])
+  const visibleCache = useRef<{ sessionId: string; messages: Message[] } | null>(null)
+  /*
+   * 流式输出时只有最后一条 AI 消息的正文在变，可见链结构不变；
+   * 不能直接复用旧数组——旧数组里最后一条还是空回复，界面会一直不更新，
+   * 直到流式结束才「刷新」一下。这里只替换最后一条对象，保留其余引用。
+   */
+  const messages = useMemo(() => {
+    const cached = visibleCache.current
+    if (
+      streaming &&
+      cached?.sessionId === session.id &&
+      cached.messages.length === session.messages.length &&
+      session.messages.length > 0
+    ) {
+      const last = session.messages[session.messages.length - 1]
+      const previousLast = cached.messages[cached.messages.length - 1]
+      if (last && previousLast?.id === last.id) {
+        const next = cached.messages.slice()
+        next[next.length - 1] = last
+        visibleCache.current = { sessionId: session.id, messages: next }
+        return next
+      }
+    }
+    const next = getVisibleMessages(session)
+    visibleCache.current = { sessionId: session.id, messages: next }
+    return next
+  }, [session, streaming])
   const location = useChatStore(state => state.historyLocation?.sessionId === session.id ? state.historyLocation : null)
   const targetIndex = location ? messages.findIndex(message => message.id === location.messageId) : -1
   const [preparedLocation, setPreparedLocation] = useState(location)
@@ -167,10 +205,13 @@ export const MessageList = memo(function MessageList({
   const [previousVersions, setPreviousVersions] = useState(() =>
     buildMessageVersions(session, new Map())
   )
-  const versions = useMemo(
-    () => buildMessageVersions(session, previousVersions),
-    [session, previousVersions]
-  )
+  const versions = useMemo(() => {
+    // 流式期间版本分组不会变：直接复用旧 map，避免每帧遍历全部消息。
+    if (streaming) {
+      return previousVersions
+    }
+    return buildMessageVersions(session, previousVersions)
+  }, [session, previousVersions, streaming])
   if (versions !== previousVersions) {
     setPreviousVersions(versions)
   }
@@ -470,8 +511,104 @@ export const MessageList = memo(function MessageList({
       {t(direction === 'earlier' ? 'previousMessages' : 'nextMessages')}
     </button>
   )
+  /*
+   * 「另有 N 条未显示」提示条 + 找回列表。
+   *
+   * 背景：消息按分支存储，一屏只能显示一条路径；官方同步/切换版本后，
+   * 其他分支上的消息并不会消失，但用户看不到就会以为「聊天记录没了」。
+   * 这里常驻一条提示，点开能按分叉点列出所有不在当前路径上的对话并跳过去。
+   */
+  const hintsHidden = useSettings((state) => state.hideBranchHints)
+  const hiddenGroups = useMemo(() => listHiddenBranches(session), [session])
+  const hiddenCount = useMemo(() => countHiddenMessages(session), [session])
+  /*
+   * 用户可能停在了较早的分支上（切版本、同步游标回退、跳转找回）。
+   * 这时会话里其实还有更新的对话，必须给他一条明确的「回到最新」出口，
+   * 否则看起来就像新消息丢了。
+   */
+  const latestLeaf = useMemo(() => newestLeafId(session), [session])
+  const visibleTail = messages.at(-1)?.id
+  const behindLatest = !!latestLeaf && latestLeaf !== visibleTail
+  const [branchesOpen, setBranchesOpen] = useState(false)
+  const behindBanner = behindLatest && !hintsHidden ? (
+    <div className={styles.behindBanner}>
+      <span className={styles.hiddenBannerText}>{t('behindLatestHint')}</span>
+      <button type="button" className={styles.hiddenBannerButton} onClick={() => setActiveLeaf(session.id, latestLeaf!)}>
+        {t('behindLatestAction')}
+      </button>
+    </div>
+  ) : null
+  const hiddenBanner =
+    hiddenCount > 0 && !hintsHidden ? (
+      <div className={styles.hiddenBanner}>
+        <span className={styles.hiddenBannerText}>
+          {t('hiddenBranchBanner', { count: hiddenCount })}
+        </span>
+        <button type="button" className={styles.hiddenBannerButton} onClick={() => setBranchesOpen(true)}>
+          {t('hiddenBranchView')}
+        </button>
+      </div>
+    ) : null
+  const hiddenSheet = branchesOpen ? (
+    <div className={styles.hiddenSheetScrim} onClick={() => setBranchesOpen(false)}>
+      <div
+        className={styles.hiddenSheet}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('hiddenBranchTitle')}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className={styles.hiddenSheetHead}>
+          <span>{t('hiddenBranchTitle')}</span>
+          <button type="button" className={styles.hiddenSheetClose} onClick={() => setBranchesOpen(false)}>
+            {t('close')}
+          </button>
+        </div>
+        <button
+          type="button"
+          className={styles.hiddenRepairButton}
+          onClick={() => {
+            const result = repairSplitConversation(session)
+            if (result.spliced === 0) {
+              showToast(t('hiddenRepairNothing'))
+              return
+            }
+            spliceSession(session.id, result.session)
+            showToast(t('hiddenRepairDone', { count: result.spliced }))
+            setBranchesOpen(false)
+          }}
+        >
+          {t('hiddenRepairAction')}
+        </button>
+        <div className={styles.hiddenSheetBody}>
+          {hiddenGroups.map((group) => (
+            <button
+              key={group.forkId + ':' + group.leafId}
+              type="button"
+              className={styles.hiddenRow}
+              onClick={() => {
+                setBranchesOpen(false)
+                setActiveLeaf(session.id, group.leafId)
+              }}
+            >
+              <span className={styles.hiddenRowPreview}>{group.preview || t('hiddenBranchUntitled')}</span>
+              <span className={styles.hiddenRowMeta}>
+                {t('hiddenBranchMeta', {
+                  count: group.count,
+                  user: group.userCount,
+                  time: new Date(group.to).toLocaleString(),
+                })}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  ) : null
   const view = (
     <ScrollToBottomContext.Provider value={reading}>
+      {behindBanner}
+      {isMobile ? hiddenBanner : null}
       <div ref={isMobile ? undefined : scrollRef} className={styles.container} {...!isMobile && scrollEvents}>
         <div ref={isMobile ? scrollRef : undefined} className={styles.scroll} data-chat-scroll {...isMobile && scrollEvents}>
           <div ref={contentRef} className={styles.column}>
@@ -522,6 +659,9 @@ export const MessageList = memo(function MessageList({
         </div>}
         {footer}
       </div>
+      {hiddenSheet}
+      {behindBanner}
+      {!isMobile ? hiddenBanner : null}
     </ScrollToBottomContext.Provider>
   )
   return isMobile ? <Surface key={session.id} sessionId={session.id} messages={messages}>{view}</Surface> : view

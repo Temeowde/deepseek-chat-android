@@ -1,0 +1,81 @@
+{
+  "realKeyLen": 35,
+  "version": "4.6.4",
+  "afterSetKeyLen": 22,
+  "injection": {
+    "used": "DOM.setFileInputFiles",
+    "nodeId": 34,
+    "nodeIds": 3,
+    "filesInInput": 0
+  },
+  "card": {
+    "name": "vr-tiny.png",
+    "title": "上传失败",
+    "retryLabel": "删除",
+    "staticLabel": "上传失败",
+    "overlayText": "",
+    "hasSpinner": false
+  },
+  "toasts": [],
+  "send": {
+    "label": "发送",
+    "ariaDisabled": "true",
+    "cls": "sendButton-ed6f47 disabled-ed6f47"
+  },
+  "net": [
+    {
+      "requestId": "31170.1107",
+      "type": "Fetch",
+      "method": "POST",
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "t": 1795850830433,
+      "headers": {
+        "sec-ch-ua-platform": "\"Android\"",
+        "Referer": "",
+        "anthropic-beta": "files-api-2025-04-14",
+        "sec-ch-ua": "\"Not;A=Brand\";v=\"8\", \"Chromium\";v=\"150\", \"Android WebView\";v=\"150\"",
+        "x-api-key": "<redacted>",
+        "sec-ch-ua-mobile": "?1",
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14; RMX3560 Build/UKQ1.230924.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/150.0.7871.181 Mobile Safari/537.36",
+        "Content-Type": "multipart/form-data; boundary=----WebKitFormBoundaryKCZ9VWfhUnvSgMbo"
+      },
+      "postDataLen": null,
+      "hasPostData": true,
+      "frameUrl": "file:///android_asset/chat/index.html",
+      "status": 401,
+      "statusText": "",
+      "mimeType": "application/json",
+      "remoteIP": "119.188.175.46",
+      "responseHeaders": {
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-ds-trace-id": "095471a53d9d4279616fb315b984d331",
+        "eo-cache-status": "MISS",
+        "content-encoding": "zstd",
+        "eo-log-uuid": "14632219366573314643",
+        "access-control-allow-credentials": "true",
+        "x-content-type-options": "nosniff",
+        "date": "Sat, 28 Nov 2026 07:27:10 GMT",
+        "content-type": "application/json",
+        "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+        "server": "openresty"
+      },
+      "encodedDataLength": 295,
+      "finishedAt": 1795850830714,
+      "durationMs": 281
+    }
+  ],
+  "bodies": [
+    {
+      "url": "https://api.deepseek.com/anthropic/v1/files",
+      "status": 401,
+      "body": "{\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"Authentication Fails, Your api key: ****test is invalid (request_id: 6f2689a1-fc1e-44ca-943a-a6f185b1e81b)\"}}",
+      "base64Encoded": false
+    }
+  ],
+  "console": [],
+  "bodyText": "欢迎回来，想从哪里开始？\n深度思考\n智能搜索",
+  "screenshot": "screenshots/s2b-fakekey-401.png",
+  "logcat": [],
+  "realKeyRestored": true,
+  "afterRestoreKeyLen": 35
+}

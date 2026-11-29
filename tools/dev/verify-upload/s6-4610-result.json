@@ -1,0 +1,589 @@
+{
+  "before": {
+    "version": "4.6.10",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  },
+  "batch10": {
+    "timeline": [
+      {
+        "t": 630,
+        "total": 10,
+        "uploading": 10,
+        "failed": 0,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 807,
+        "event": "double-click-send-during-upload",
+        "c1": "clicked",
+        "c2": "clicked"
+      },
+      {
+        "t": 1095,
+        "total": 10,
+        "uploading": 10,
+        "failed": 0,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 1391,
+        "total": 10,
+        "uploading": 10,
+        "failed": 0,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 1680,
+        "total": 10,
+        "uploading": 10,
+        "failed": 0,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 1961,
+        "total": 10,
+        "uploading": 10,
+        "failed": 0,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 2251,
+        "total": 10,
+        "uploading": 10,
+        "failed": 0,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 2534,
+        "total": 10,
+        "uploading": 10,
+        "failed": 0,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 2831,
+        "total": 10,
+        "uploading": 10,
+        "failed": 0,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 3117,
+        "total": 10,
+        "uploading": 10,
+        "failed": 0,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 3399,
+        "total": 10,
+        "uploading": 10,
+        "failed": 0,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 3689,
+        "total": 10,
+        "uploading": 10,
+        "failed": 0,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 3966,
+        "total": 10,
+        "uploading": 10,
+        "failed": 0,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 4258,
+        "total": 10,
+        "uploading": 10,
+        "failed": 0,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 4545,
+        "total": 10,
+        "uploading": 7,
+        "failed": 3,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 4845,
+        "total": 10,
+        "uploading": 7,
+        "failed": 3,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 5139,
+        "total": 10,
+        "uploading": 7,
+        "failed": 3,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 5434,
+        "total": 10,
+        "uploading": 7,
+        "failed": 3,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 5731,
+        "total": 10,
+        "uploading": 7,
+        "failed": 3,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 6025,
+        "total": 10,
+        "uploading": 7,
+        "failed": 3,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 6324,
+        "total": 10,
+        "uploading": 7,
+        "failed": 3,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 6599,
+        "total": 10,
+        "uploading": 7,
+        "failed": 3,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 6885,
+        "total": 10,
+        "uploading": 7,
+        "failed": 3,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 7182,
+        "total": 10,
+        "uploading": 7,
+        "failed": 3,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 7474,
+        "total": 10,
+        "uploading": 7,
+        "failed": 3,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 7788,
+        "total": 10,
+        "uploading": 7,
+        "failed": 3,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 8083,
+        "total": 10,
+        "uploading": 7,
+        "failed": 3,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 8362,
+        "total": 10,
+        "uploading": 4,
+        "failed": 6,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 8648,
+        "total": 10,
+        "uploading": 4,
+        "failed": 6,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 8931,
+        "total": 10,
+        "uploading": 4,
+        "failed": 6,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 9218,
+        "total": 10,
+        "uploading": 4,
+        "failed": 6,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 9512,
+        "total": 10,
+        "uploading": 4,
+        "failed": 6,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 9794,
+        "total": 10,
+        "uploading": 4,
+        "failed": 6,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 10073,
+        "total": 10,
+        "uploading": 4,
+        "failed": 6,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 10366,
+        "total": 10,
+        "uploading": 4,
+        "failed": 6,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 10640,
+        "total": 10,
+        "uploading": 4,
+        "failed": 6,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 10931,
+        "total": 10,
+        "uploading": 4,
+        "failed": 6,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 11206,
+        "total": 10,
+        "uploading": 4,
+        "failed": 6,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 11500,
+        "total": 10,
+        "uploading": 4,
+        "failed": 6,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 11785,
+        "total": 10,
+        "uploading": 4,
+        "failed": 6,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      },
+      {
+        "t": 12068,
+        "total": 10,
+        "uploading": 4,
+        "failed": 6,
+        "done": 0,
+        "send": {
+          "label": "发送",
+          "ariaDisabled": "true",
+          "cls": "sendButton-ed6f47 disabled-ed6f47"
+        }
+      }
+    ],
+    "final": {
+      "total": 10,
+      "uploading": 4,
+      "failed": 6,
+      "done": 0,
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    },
+    "toasts": []
+  },
+  "deleteMidUpload": {
+    "beforeDelete": {
+      "total": 1,
+      "uploading": 1,
+      "failed": 0,
+      "done": 0,
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    },
+    "deleted": true,
+    "afterDelete": {
+      "total": 0,
+      "uploading": 0,
+      "failed": 0,
+      "done": 0,
+      "send": null
+    },
+    "afterDeleteLater": {
+      "total": 0,
+      "uploading": 0,
+      "failed": 0,
+      "done": 0,
+      "send": null
+    },
+    "console": []
+  },
+  "switchSession": {
+    "beforeSwitch": {
+      "total": 2,
+      "uploading": 2,
+      "failed": 0,
+      "done": 0,
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    },
+    "opened": "大一学生复盘与成长建议",
+    "inOther": {
+      "total": 0,
+      "uploading": 0,
+      "failed": 0,
+      "done": 0,
+      "send": null
+    },
+    "backHome": {
+      "total": 2,
+      "uploading": 2,
+      "failed": 0,
+      "done": 0,
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    },
+    "settled": {
+      "total": 2,
+      "uploading": 0,
+      "failed": 2,
+      "done": 0,
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      }
+    }
+  },
+  "realKeyRestored": true,
+  "afterRestore": {
+    "version": "4.6.10",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  }
+}

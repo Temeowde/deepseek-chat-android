@@ -42,3 +42,30 @@ web/dist/
 .vs/
 .idea/
 .vscode/
+
+# 测试与诊断产物：包含用户真实聊天数据（隐私），绝不入库
+/test-artifacts/
+*.diag.zip
+
+# 用户对话修复件（含真实聊天内容，绝不入库）
+*-修复为连续对话.zip
+*-修复版（独立会话）.zip
+
+# 逆向中间产物（体积大，可重新生成）
+tools/dev/apk-4.*.dex
+tools/dev/apk-4.*.js
+tools/dev/*.bak
+tools/dev/_aosp-*.java
+tools/dev/HostSim.java
+tools/dev/ParseSim*.java
+tools/dev/_release*.json
+
+# 真机复现产物：含用户真实会话与截图，绝不入库
+tools/dev/perf-runtime/recover/
+tools/dev/perf-runtime/**/*.webp
+*.webp
+
+# 测试截图（含界面与用户内容，不入库）
+*.png
+*.jpg
+*.jpeg

@@ -1,5 +1,5 @@
 import { createId } from '../../../utils/id.js'
-import { normalizeSession } from '../branches.js'
+import { normalizeSession, repairSplitConversation } from '../branches.js'
 import type { Message, Session } from '../types.js'
 import { archivedMessageKey } from './toArchive.js'
 
@@ -129,7 +129,13 @@ export const mergeArchivedSession = (original: Session, incoming: Session): Sess
     nodes.set(id, { ...message, id, parentId: parent, selectedChildId: undefined })
     changed = true
   }
-  if (!changed) return original
+  /*
+   * 即使没有新增消息，也要返回 normalizeSession 修复过的 local：
+   * 本地树坏了（根/选中链断了）时，导入内容全部能按内容匹配上 → changed=false，
+   * 旧代码返回未修复的 original，导入提示成功但界面「之前啥样还是啥样」。
+   * 返回 local 让 mergeStaging 把修复后的树写回。
+   */
+  if (!changed) return local
 
   // 本地当前路径及各分支的已有选择优先。导入的后续消息可以接在分支末尾。
   for (const message of incoming.messages) {
@@ -145,6 +151,12 @@ export const mergeArchivedSession = (original: Session, incoming: Session): Sess
     title: local.title || incoming.title,
     updatedAt: Math.max(local.updatedAt, incoming.updatedAt),
     rootMessageId: local.rootMessageId ?? (incoming.rootMessageId ? mapped.get(incoming.rootMessageId) : null),
+    // 合并可能给消息换了 id（去重匹配/重命名），leaf 必须跟着映射，否则显示位置会悬空
+    ...(local.activeLeafId
+      ? { activeLeafId: mapped.get(local.activeLeafId) ?? local.activeLeafId }
+      : incoming.activeLeafId
+        ? { activeLeafId: mapped.get(incoming.activeLeafId) ?? null, activeLeafSource: 'imported' as const }
+        : {}),
     messages: [...nodes.values()],
   }
 }
@@ -334,12 +346,27 @@ export const mergeSessionsByContent = (original: Session, incoming: Session): Co
     return { session: original, matched, added: 0 }
   }
   const rootMapped = incoming.rootMessageId ? mapped.get(incoming.rootMessageId) : undefined
+  /*
+   * leaf 也要跨命名空间映射：本地有 leaf 就保留（本地视图优先），
+   * 本地没有时才采用导入件带来的「当时停在哪」。
+   */
+  const leafMapped: string | null | undefined = local.activeLeafId
+    ? mapped.get(local.activeLeafId) ?? local.activeLeafId
+    : incoming.activeLeafId
+      ? mapped.get(incoming.activeLeafId) ?? null
+      : undefined
   return {
     session: {
       ...local,
       title,
       updatedAt,
       rootMessageId: local.rootMessageId ?? rootMapped ?? null,
+      ...(leafMapped !== undefined
+        ? {
+            activeLeafId: leafMapped,
+            activeLeafSource: local.activeLeafSource ?? ('imported' as const),
+          }
+        : {}),
       messages: [...nodes.values()],
     },
     matched,
@@ -431,6 +458,16 @@ export const decideImportedSession = (
     }
     return merged.session
   }
+  /*
+   * 导入后的结果必须仍是「一条主对话 + 可切换的分支」。
+   * 有些用户手上的包，消息时间上连续、但父节点被接成了并列段落（导入后看起来像
+   * 一堆互不相连的对话，切不到一起）。这里用和应用内「整理成连续对话」同一套逻辑
+   * 兜底接回主线：只接「整段时间夹在相邻两条主线消息之间」的段落，一条消息都不删。
+   */
+  const settle = (session: Session): Session => {
+    const repaired = repairSplitConversation(session)
+    return repaired.spliced > 0 ? repaired.session : session
+  }
   const official = local.official
   if (official) {
     // 官方会话优先：先折叠本地重复副本，再并入归档
@@ -444,18 +481,21 @@ export const decideImportedSession = (
       session = fold(session, copy)
     }
     const merged = mergeSessionsByContent(session, incoming)
-    return { session: merged.session, unchanged: merged.session === official, redundant }
+    const settled = settle(merged.session)
+    return { session: settled, unchanged: settled === official, redundant }
   }
   // 本机只有裸 id 副本（旧版从官方 ZIP 导入留下的）：并进已有副本，
   // 别让列表里再多一条同名会话（本项目导出的包带 off_ 前缀时尤其容易撞上）。
   const legacy = local.legacy
   if (legacy) {
     const merged = mergeSessionsByContent(legacy, incoming)
-    return { session: merged.session, unchanged: merged.session === legacy, redundant }
+    const settled = settle(merged.session)
+    return { session: settled, unchanged: settled === legacy, redundant }
   }
   if (local.direct) {
     const merged = mergeArchivedSession(local.direct, incoming)
-    return { session: merged, unchanged: merged === local.direct, redundant }
+    const settled = settle(merged)
+    return { session: settled, unchanged: settled === local.direct, redundant }
   }
-  return { session: incoming, unchanged: false, redundant: [] }
+  return { session: settle(incoming), unchanged: false, redundant: [] }
 }

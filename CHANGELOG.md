@@ -3,6 +3,42 @@
 > 3.3.0 – 4.4.x 是内部迭代版本（只出过测试包），v4.5.0 把它们合并整理成第一个对外发布版。
 > 下面按功能归类，写清楚每个能力做了什么、修了什么坑。
 
+## v4.6.22（本地验证版，等待外部测试，未发布）
+
+### 用模拟器复现并修掉老机型白屏 / 闪退（Android 9 + Chrome 69）
+
+- **Android 8/9 打开瞬间闪退**：`ChatWindowInsets` 继承了 API 30 才有的 `WindowInsetsAnimation.Callback`，MainActivity 在字节码里直接引用它，低版本类校验阶段就抛 `ClassNotFoundException: android.view.WindowInsetsAnimation$Callback`。新增 `ChatInsetsCompat` 兼容层：API 30 的类全部反射调用，低版本走 `SystemUi.installInsets`；`ScreenBridge` 的安全区读取也改走兼容层，API 26~29 用旧的 `getSystemWindowInset*`。
+- **Chrome 66~70 白屏**：老 WebView 没有 `globalThis`（Chrome 71 才有），打包 bundle 第一行就 `Uncaught ReferenceError`。在 bundle 之前加内联 polyfill。
+- **Chrome 69 白屏**：`Intl.DisplayNames` 到 Chrome 81 才有，`location.ts` 模块顶层 `new` 直接抛 TypeError。改为特性检测 + 回退到国家代码。
+- **没安装/停用 WebView 时打开闪退**：`new WebView` 抛 `MissingWebViewPackageException`，现在由 `ChatRecovery.createWebView` 捕获并弹「系统 WebView 不可用」说明，不再闪退。
+- 修复上一版安全创建补丁里的分支极性错误（`if-eqz` → `if-nez`），该错误会导致正常机型只剩白屏。
+- 新增真机/模拟器启动回归脚本 `tools/dev/repro-startup.mjs`，覆盖：冷启动、启动兜底页、旧 WebView 提示、渲染进程崩溃恢复、一次性清理标记。
+
+### 模拟器验证结果
+
+- Android 9（API 28，Chrome 69，1.5GB RAM）：修复前稳定复现 `globalThis is not defined` / `Intl.DisplayNames is not a constructor` 白屏，以及 `WindowInsetsAnimation$Callback` 闪退；修复后启动正常，回归脚本 8/8 PASS。
+- 卸载 WebView 后：修复前 `MissingWebViewPackageException` 闪退；修复后显示说明弹窗，不再闪退。
+- 700 个会话 + 40 个 300 条消息的长会话：冷启动约 0.9 秒，界面正常。
+- 本机（Android 14 / WebView 150）：回归脚本 8/8 PASS。
+## v4.6.21（未发布，已撤回）
+
+### 启动兜底：白屏不再纯白，卡死/闪退先给用户一条出路
+
+- 新增启动遮罩和兜底错误页（内联在 index.html，先于 React 执行）：React 挂载失败、JS 报错、12 秒超时都会显示「启动失败/启动超时」卡片，带「重新加载」和「复制诊断信息」；
+- 检测系统 WebView 主版本，低于 66 直接提示「系统 WebView 版本过低」，不再白屏（之前 changelog 提到过这项，但代码里没有落地）；
+- React 根节点加 ErrorBoundary：渲染期异常不再整页卸载成白屏；
+- IndexedDB 打开加 15 秒超时：被旧页面占用/存储异常时不再无限停在加载界面，错误页可重试；
+- 原生 WebView：新增 `ChatRecovery`，渲染进程被系统回收（onRenderProcessGone）或本地页面加载失败时弹「页面组件崩溃/页面加载失败」，可一键重新打开，不再只剩空白；
+- 启动后台任务降载：
+  · 官方重复消息清理改为每个数据版本只做一次，每 6 个会话让出一次主线程；
+  · 官方补正文从每次 120 个降到 12 个；
+  · 官方同步延迟 1.2 秒，首屏和本地数据先出来；
+  · 首次自动备份从启动后 30 秒延后到 90 秒，避开启动高峰；
+- 新增 `web/tests/startup-safety.test.mjs` 静态回归测试（6/6 PASS）。
+
+### 关于「白屏 / 卡死 / 闪退」
+
+这三类反馈不完全是同一个问题，但都集中在启动链路：旧 WebView 解析失败、后台任务集中爆发、JS 顶层错误/IndexedDB 卡住、WebView 渲染进程被回收。这个版本先把「失败可见、可恢复、启动不堵」做掉；如果还有用户遇到，请点兜底页上的「复制诊断信息」把 UA / WebView 版本 / 错误堆栈发回来，再按具体机型定根因。
 ## v4.6.20
 
 ### 本机备份默认开启，首次启动/升级时主动申请权限

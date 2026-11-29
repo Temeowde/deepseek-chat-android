@@ -28,6 +28,11 @@ type Settings = {
   siderCollapsed: boolean
   /** 本地保留（自动备份到公共目录）；默认关闭，用户主动开启才申请权限 */
   localBackup: boolean
+  /**
+   * 是否隐藏「另有 N 条未显示 / 回到最新」这类分支提示条。
+   * 默认 false（显示）——提示条是「记录看起来消失」时唯一的找回入口，不能默认关掉。
+   */
+  hideBranchHints: boolean
 }
 
 const KEYS = {
@@ -43,6 +48,7 @@ const KEYS = {
   safetyCheck: 'chat-demo:safety-check',
   siderCollapsed: 'chat-demo:sider-collapsed',
   localBackup: 'chat-demo:local-backup',
+  hideBranchHints: 'chat-demo:hide-branch-hints',
 } as const
 
 const read = (key: string) => {
@@ -161,6 +167,9 @@ export const useSettings = create<Settings>(() => ({
   // 之前这个字段被从类型和初始值里漏掉了：开关状态读不出来，
   // 表现为"打开了自动备份，但重启后又是关的、也从来没备份过"
   localBackup: read(KEYS.localBackup) === 'true',
+  // 默认关闭提示条：升级后观感与 4.6.20 一致，用户不会被「另有 N 条」打扰。
+  // 需要时在 设置 → 个性化 → 分支提示条 里打开，数据与找回入口始终不受影响。
+  hideBranchHints: read(KEYS.hideBranchHints) !== 'false',
 }))
 
 export const setLocale = (localePreference: LocalePreference) => {
@@ -244,6 +253,12 @@ export const setSiderCollapsed = (siderCollapsed: boolean) => {
 }
 
 /** 本地保留开关。开启由调用方负责先申请权限；这里只负责持久化状态。 */
+/** 分支提示条开关：只影响提示条显示，不影响数据与找回入口的可达性。 */
+export const setHideBranchHints = (hideBranchHints: boolean) => {
+  write(KEYS.hideBranchHints, String(hideBranchHints))
+  useSettings.setState({ hideBranchHints })
+}
+
 export const setLocalBackup = (localBackup: boolean) => {
   write(KEYS.localBackup, String(localBackup))
   useSettings.setState({ localBackup })

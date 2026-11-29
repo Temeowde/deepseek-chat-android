@@ -1,0 +1,224 @@
+{
+  "run": 1,
+  "at": "2026-11-29T04:34:21.400Z",
+  "version": "4.6.50",
+  "amRaw": [
+    "Starting: Intent { cmp=com.temeowde.dschat/.MainActivity }",
+    "Status: ok",
+    "LaunchState: COLD",
+    "Activity: com.temeowde.dschat/.MainActivity",
+    "TotalTime: 570",
+    "WaitTime: 585"
+  ],
+  "am": {
+    "totalTime": 570,
+    "waitTime": 585,
+    "thisTime": null,
+    "launchState": "COLD"
+  },
+  "amMs": 683,
+  "pid": 18028,
+  "pidMs": 736,
+  "attachMs": 838,
+  "injectResult": "ok",
+  "collect": {
+    "pageNow": 14506,
+    "readyState": "complete",
+    "hasTextarea": true,
+    "nav": {
+      "type": "navigate",
+      "startTime": 0,
+      "responseStart": 20,
+      "domInteractive": 213,
+      "domContentLoaded": 375,
+      "loadEventEnd": 532,
+      "transferSize": 300,
+      "encodedBodySize": 0
+    },
+    "legacyTiming": {
+      "responseEnd": 136,
+      "domInteractive": 214,
+      "domComplete": 531,
+      "loadEventEnd": 532
+    },
+    "paint": [
+      {
+        "name": "first-paint",
+        "start": 260
+      },
+      {
+        "name": "first-contentful-paint",
+        "start": 260
+      }
+    ],
+    "longtask": {
+      "observer": "buffered",
+      "observerError": null,
+      "count": 1,
+      "totalMs": 74,
+      "top": [
+        {
+          "start": 453,
+          "dur": 74,
+          "name": "self",
+          "attribution": [
+            "unknown/window"
+          ]
+        }
+      ],
+      "all": [
+        {
+          "start": 453,
+          "dur": 74,
+          "name": "self",
+          "attribution": [
+            "unknown/window"
+          ]
+        }
+      ]
+    },
+    "resources": {
+      "count": 0,
+      "slowest": [],
+      "first": []
+    },
+    "jsHeapMB": 9.5,
+    "listeners": {
+      "pointerdown": 0,
+      "touchend": 0,
+      "input": 0,
+      "keydown": 0,
+      "mouseleave": 0,
+      "mouseenter": 0,
+      "drop": 0,
+      "beforeinput": 0,
+      "pointerenter": 0,
+      "dragend": 0,
+      "pointercancel": 0,
+      "compositionupdate": 0,
+      "mousedown": 0,
+      "dragleave": 0,
+      "dragover": 0,
+      "mouseup": 0,
+      "pointerover": 0,
+      "lostpointercapture": 0,
+      "mouseover": 0,
+      "gotpointercapture": 0,
+      "dblclick": 0,
+      "keyup": 0,
+      "keypress": 0,
+      "pointerup": 0,
+      "compositionstart": 0,
+      "auxclick": 0,
+      "dragstart": 0,
+      "touchstart": 0,
+      "compositionend": 0,
+      "pointerout": 0,
+      "dragenter": 0,
+      "touchcancel": 0,
+      "click": 0,
+      "contextmenu": 0,
+      "mouseout": 0,
+      "pointerleave": 0
+    },
+    "globals": {
+      "dsBootReady": "function",
+      "provider": "deepseek",
+      "localBackup": "true"
+    }
+  },
+  "metrics": {
+    "Timestamp": 805940.669905,
+    "AudioHandlers": 0,
+    "AudioWorkletProcessors": 0,
+    "Documents": 9,
+    "Frames": 9,
+    "JSEventListeners": 215,
+    "LayoutObjects": 194,
+    "MediaKeySessions": 0,
+    "MediaKeys": 0,
+    "Nodes": 2603,
+    "Resources": 43,
+    "ContextLifecycleStateObservers": 11,
+    "V8PerContextDatas": 1,
+    "WorkerGlobalScopes": 0,
+    "UACSSResources": 0,
+    "RTCPeerConnections": 0,
+    "ResourceFetchers": 9,
+    "AdSubframes": 0,
+    "DetachedScriptStates": 0,
+    "ArrayBufferContents": 3,
+    "LayoutCount": 0,
+    "RecalcStyleCount": 0,
+    "LayoutDuration": 0,
+    "RecalcStyleDuration": 0,
+    "DevToolsCommandDuration": 0.000115,
+    "ScriptDuration": 0.000301,
+    "V8CompileDuration": 0,
+    "TaskDuration": 0.000947,
+    "TaskOtherDuration": 0.000531,
+    "ThreadTime": 0.001381,
+    "ProcessTime": 4.86,
+    "JSHeapUsedSize": 4128696,
+    "JSHeapTotalSize": 5767168,
+    "FirstMeaningfulPaint": 805926.586112,
+    "DomContentLoaded": 805926.514919,
+    "NavigationStart": 805926.139811
+  },
+  "gfx": {
+    "totalFrames": "73",
+    "janky": "2",
+    "jankyPct": "2.74",
+    "p50": "8ms",
+    "p90": "14ms",
+    "p95": "23ms",
+    "p99": "125ms",
+    "missedVsync": "1",
+    "slowUi": "1",
+    "slowDraw": "2",
+    "deadlineMissed": "2",
+    "highInputLatency": "142"
+  },
+  "logcat": {
+    "totalLines": 5197,
+    "matched": 893,
+    "problems": [
+      "11-29 12:34:07.708 25209  5915 W GCM-GMS : Failed to get direct boot token: java.io.IOException: SERVICE_NOT_AVAILABLE",
+      "11-29 12:34:07.829 18028 18108 E cr_PlatformSer-Internal: Unable to determine Safe Browsing user opt-in preference. Exception: com.google.android.gms.common.api.ApiException: 17: API: SafetyNet.API is not available on this device. Connection failed with: ConnectionResult{statusCode=API_UNAVAILABLE, resolution=null, message=null, clientMethodKey=null}",
+      "11-29 12:34:07.902 18028 18028 I chromium: [INFO:CONSOLE:1] \"Uncaught TypeError: Cannot read properties of null (reading 'style')\", source: file:///android_asset/chat/index.html (1)",
+      "11-29 12:34:08.254  2576  2786 D OplusScrollToTopManager: Splash Screen com.temeowde.dschat, unregisterSystemUIBroadcastReceiver failed java.lang.IllegalArgumentException: Receiver not registered: android.view.OplusScrollToTopManager$2@810168c"
+    ],
+    "sample": [
+      "11-29 12:34:07.328  1881  3770 D FlexibleWindowManager: no reused task found for ActivityRecord{fbc19e7 u0 com.temeowde.dschat/.MainActivity",
+      "11-29 12:34:07.332  1881  3333 D OplusAppSwitchListener: Detect com.temeowde.dschat switch to background",
+      "11-29 12:34:07.332  1881  3770 I PowerHalWrapper: amsBoostNotify pid:2656,activity:com.android.launcher.Launcher, package:com.android.launcher, mProcessCreatePackcom.temeowde.dschat ",
+      "11-29 12:34:07.332  1881  3333 D OplusFeatureReduceBrightness: onAppExit , info = com.temeowde.dschat",
+      "11-29 12:34:07.332  1881  3333 D OplusEapManager: mTargetExitName :com.temeowde.dschat",
+      "11-29 12:34:07.332  2484 31667 V DCSEX-AppSwitchManager: OnAppSwitchObserver: onAppExit, resuming = com.android.launcher, target = com.temeowde.dschat, is ResumingFirstStart =  false, is ResumingMultiApp =  false, extensionInfo =  Bundle[mParcelledData.dataSize=84]",
+      "11-29 12:34:07.333  1881  3770 I OplusScreenSecurityMask: onStackAdded task = Task{1c5ac3d #1245 type=standard A=10467:com.temeowde.dschat} record = null displayId = 0",
+      "11-29 12:34:07.334  1130  1271 E BufferQueueDebug: [ActivityRecord{fbc19e7 u0 com.temeowde.dschat/.MainActivity t1245}#61332](this:0xb4000071896ef8f8,id:-1,api:0,p:-1,c:-1) id info cannot be read from 'ActivityRecord{fbc19e7 u0 com.temeowde.dschat/.MainActivity t1245}#61332'",
+      "11-29 12:34:07.334  1130  1271 I BufferQueueDebug: [ActivityRecord{fbc19e7 u0 com.temeowde.dschat/.MainActivity t1245}#61332](this:0xb4000071896ef8f8,id:-1,api:0,p:-1,c:-1) BufferQueue core=(1130:/system/bin/surfaceflinger)",
+      "11-29 12:34:07.334  1037  1052 I mtkpower@impl: [notifyAppState] pc:0, com.temeowde.dschat => com.android.launcher",
+      "11-29 12:34:07.334  2484 14155 D DCSEX-AppLaunchEventRecorder: onAppSwitch from = com.temeowde.dschat to = com.android.launcher",
+      "11-29 12:34:07.334  1881  2232 I Athena  : RecordAppChangeAction: updateRecentlyUsedApp bgAppRecord=packageName:com.temeowde.dschat, uid:10467, userId:0, isTop=false, fgElapsedTime=887294005, bgElapsedTime=887342514, fgElapsedDur=48509, bgElapsedDur=0",
+      "11-29 12:34:07.335  2484 14155 D DCSEX-AppLaunchEventRecorder: recordExitApp = com.temeowde.dschat",
+      "11-29 12:34:07.335  1881  3770 D TaskFragmentExtImpl: add ActivityRecord{fbc19e7 u0 com.temeowde.dschat/.MainActivity t1245} to mActivityRecordSum = Counter{ com.temeowde.dschat/.MainActivity(1) }",
+      "11-29 12:34:07.336  1881  3770 D OplusStartingWindowManager: reviseWindowFlagsForStarting activityRecord =:ActivityRecord{fbc19e7 u0 com.temeowde.dschat/.MainActivity t1245}, RUS version:20250314",
+      "11-29 12:34:07.336  1881  3770 D ActivityTaskManager: validateStartingWindowTheme:  Pkg=com.temeowde.dschat, Translucent=false, Floating=false, ShowWallpaper=false, Disable=false, LaunchSource=4",
+      "11-29 12:34:07.336  1881  3770 D OplusAlwaysAliveManager: save launch theme 0x7f030000 for Task{1c5ac3d #1245 type=standard A=10467:com.temeowde.dschat}, act=com.android.server.wm.OplusAlwaysAliveManager@7bc23ce",
+      "11-29 12:34:07.336  1881  3770 D ActivityTaskManager: getStartingWindowType: , newTask=true, taskSwitch=true, processRunning=false, allowTaskSnapshot=true, activityCreated=false, activityAllDrawn=false, snapshot=null, record:ActivityRecord{fbc19e7 u0 com.temeowde.dschat/.MainActivity t1245}",
+      "11-29 12:34:07.336  1881  3536 D VRR [OPlusRefreshRateService]:  setFrameRateTargetControl [ 0.0 , com.temeowde.dschat , false , com.oplus.battery ]",
+      "11-29 12:34:07.336  1881  3536 D VRR [OPlusExternalRefreshRateManager]:  [FRTC] FrameRate : 0 com.temeowde.dschat false com.oplus.battery 0 1000",
+      "11-29 12:34:07.336  1881  3770 D OplusZoomWindowRUSConfigManager: isSupportZoomModeWithPolicyLocked: target = com.temeowde.dschat/.MainActivity",
+      "11-29 12:34:07.336  1881  3770 D OplusZoomWindowRUSConfigManager: targetPkg = com.temeowde.dschat",
+      "11-29 12:34:07.337  1130  1271 I VRR [FRTC]: setFrameRateTarget with [0, com.temeowde.dschat, 0, com.oplus.battery, 1, 0, 1000]",
+      "11-29 12:34:07.337  1881  3770 I PowerHalWrapper: amsBoostNotify pid:2656,activity:com.android.launcher.Launcher, package:com.android.launcher, mProcessCreatePackcom.temeowde.dschat ",
+      "11-29 12:34:07.338  3012  3118 I Athena  : AthenaDynamicReceiver: pre_app:com.temeowde.dschat, next_app:com.android.launcher(10173|2656)",
+      "11-29 12:34:07.339  1881  3770 I PowerHalWrapper: <amsBoostResume> last:null, next:com.temeowde.dschat ",
+      "11-29 12:34:07.340  1881  2396 E UAH_JNI : uah_event_acquire ! cmdId: 1 ,strPkg: com.temeowde.dschat, strIdent: com.android.server.wm, timeout: 2000",
+      "11-29 12:34:07.340  1881  2396 I [UAH_CLIENT]: UahEventAcquire, cmdid:1, pkg:com.temeowde.dschat, identity:com.android.server.wm",
+      "11-29 12:34:07.340  1881  3770 D ActivityTaskManager: notifyTaskRemoved, task: Task{1d1113d #1244 type=standard A=10467:com.temeowde.dschat} trace:com.android.server.wm.RecentTasks.removeForAddTask:1680 com.android.server.wm.RecentTasks.add:1254 com.android.server.wm.ActivityStarter.startActivityInner:2335 com.android.server.wm.ActivityStarter.startActivityUnchecked:1747 com.android.server.wm.ActivityStarter.executeRequest:1531 ",
+      "11-29 12:34:07.340  1881  3770 D ActivityTaskManager: notifyTaskAdded, task: Task{1c5ac3d #1245 type=standard A=10467:com.temeowde.dschat} trace:com.android.server.wm.RecentTasks.add:1269 com.android.server.wm.ActivityStarter.startActivityInner:2335 com.android.server.wm.ActivityStarter.startActivityUnchecked:1747 com.android.server.wm.ActivityStarter.executeRequest:1531 com.android.server.wm.ActivityStarter.execute:830 "
+    ]
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "version": "4.6.6",
+  "mockRequests": [
+    {
+      "t": 1795851257104,
+      "path": "/v1/chat/completions",
+      "contentType": "application/json",
+      "bodyLen": 508,
+      "hasImagePart": true,
+      "imagePartCount": 1,
+      "imageBase64Len": 290,
+      "hasDocumentText": false,
+      "documentSnippets": [],
+      "hasToolCalls": false,
+      "model": "mock-model",
+      "messageCount": 2,
+      "preview": "{\"model\":\"mock-model\",\"messages\":[{\"role\":\"system\",\"content\":\"You are a helpful assistant.\"},{\"role\":\"user\",\"content\":[{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAAjklEQVR42u3QMQ0AAAgDsMlBIrKRgANOriZV0EwXhygQJEiQIEGCBAlCkCBBggQJEiQIQYIECRIkSJAgBAkSJEiQIEGCBCFIkCBBggQJEoQgQYIECRIkSBCCBAkSJEiQIEGCECRIkCBBggQJQpAgQYIECRIkCEGCBAkSJEiQIEE"
+    }
+  ],
+  "uploadsToDeepSeek": [],
+  "sessionsCreated": [],
+  "before": {
+    "version": "4.6.6",
+    "providerPref": "deepseek",
+    "providerLocal": "deepseek",
+    "custom": "{}",
+    "keyLen": 35,
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索\n数据管理\n自定义 API\n导入历史对话\n上传\n导出历史对话\n下载\n可选择部分对话导出\n备份\n删除所有对话\n选择对话\n最近更新\n全选\n大一学生复盘与成长建议\n174 轮\n11/28\n大二锻炼与饮食\n152 轮\n11/27\n材料科学教材目录分析\n6 轮\n11/22\n机械设计基础第一章速成\n2 轮\n10/27\n100% 上下文溢出测试\n22"
+  },
+  "saveConfig": "{\"ok\":true}",
+  "afterSave": {
+    "version": "4.6.6",
+    "providerPref": "deepseek",
+    "providerLocal": "deepseek",
+    "custom": "{\"name\":\"vr-mock\",\"baseUrl\":\"http:\\/\\/127.0.0.1:11434\\/v1\",\"model\":\"mock-model\",\"hasKey\":false,\"local\":true,\"keyLength\":0}",
+    "keyLen": 35,
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索\n数据管理\n自定义 API\n导入历史对话\n上传\n导出历史对话\n下载\n可选择部分对话导出\n备份\n删除所有对话\n选择对话\n最近更新\n全选\n大一学生复盘与成长建议\n174 轮\n11/28\n大二锻炼与饮食\n152 轮\n11/27\n材料科学教材目录分析\n6 轮\n11/22\n机械设计基础第一章速成\n2 轮\n10/27\n100% 上下文溢出测试\n22"
+  },
+  "setProvider": true,
+  "afterReload": {
+    "version": "4.6.6",
+    "providerPref": "custom",
+    "providerLocal": "custom",
+    "custom": "{\"name\":\"vr-mock\",\"baseUrl\":\"http:\\/\\/127.0.0.1:11434\\/v1\",\"model\":\"mock-model\",\"hasKey\":false,\"local\":true,\"keyLength\":0}",
+    "keyLen": 35,
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  },
+  "s3Injection": {
+    "used": "DOM.setFileInputFiles",
+    "nodeId": 34,
+    "nodeIds": 3,
+    "filesInInput": 0
+  },
+  "s3Composer": {
+    "composer": {
+      "images": [
+        {
+          "name": "vr-tiny.png",
+          "title": "vr-tiny.png",
+          "retryLabel": "删除",
+          "staticLabel": null,
+          "overlayText": "",
+          "hasSpinner": false
+        }
+      ],
+      "cards": []
+    },
+    "elapsed": 21
+  },
+  "s3Toasts": [],
+  "s3Send": [
+    "clicked",
+    "no-send"
+  ],
+  "s3Reply": {
+    "text": "VR图片内联测试 请回复\n欢迎回来，想从哪里开始？\nVR图片内联测试 请回复\n\nMOCK-REPLY 1\n\n发消息或按住说话\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考",
+    "elapsed": 373
+  },
+  "s3MockTotal": 1,
+  "s3SessionBody": "VR图片内联测试 请回复\n欢迎回来，想从哪里开始？\nVR图片内联测试 请回复\n\nMOCK-REPLY 1\n\n发消息或按住说话\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考",
+  "s4PdfInjection": {
+    "used": "DOM.setFileInputFiles",
+    "nodeId": 83,
+    "nodeIds": 3,
+    "filesInInput": 0
+  },
+  "s4PdfComposer": {
+    "composer": {
+      "images": [],
+      "cards": [
+        {
+          "name": "vr-report.pdf",
+          "sub": "PDF 593 B",
+          "title": "vr-report.pdf"
+        }
+      ]
+    },
+    "elapsed": 15
+  },
+  "s4PdfToasts": [],
+  "s4PdfReply": {
+    "timeout": true,
+    "text": "新对话\n欢迎回来，想从哪里开始？\nvr-report.pdf\nPDF 593 B\nVR PDF 文档测试\nvr-report.pdf 没能读取出文字（可能是扫描件、加密文件或体积过大），请换一份文件，或切换到 DeepSeek 通道让它来解析\n发消息或按住说话\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考",
+    "elapsed": 25135
+  },
+  "s4PdfRequests": [],
+  "s4PdfUploadsToDeepSeek": 0,
+  "s4DocInjection": {
+    "used": "DOM.setFileInputFiles",
+    "nodeId": 126,
+    "nodeIds": 3,
+    "filesInInput": 0
+  },
+  "s4DocToasts": [
+    "Excel 和 .doc / .ppt / .xls 老格式暂时只能发到 DeepSeek 通道，这种聊天方式还不行。可以另存为新格式，或切换聊天方式。"
+  ],
+  "s4DocComposer": {
+    "images": [],
+    "cards": []
+  },
+  "s4TxtInjection": {
+    "used": "DOM.setFileInputFiles",
+    "nodeId": 166,
+    "nodeIds": 3,
+    "filesInInput": 0
+  },
+  "s4TxtComposer": {
+    "composer": {
+      "images": [],
+      "cards": [
+        {
+          "name": "vr-note.txt",
+          "sub": "TXT 50 B",
+          "title": "vr-note.txt"
+        }
+      ]
+    },
+    "elapsed": 24
+  },
+  "s4TxtReply": {
+    "text": "VR TXT 文档测试 【文件：vr-note.…\n欢迎回来，想从哪里开始？\nvr-report.pdf\nPDF 593 B\nVR PDF 文档测试\nvr-report.pdf 没能读取出文字（可能是扫描件、加密文件或体积过大），请换一份文件，或切换到 DeepSeek 通道让它来解析\nvr-note.txt\nTXT 50 B\nVR TXT 文档测试\n\nMOCK-REPLY 1\n\n发消息或按住说话\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考\nExcel 和 .doc / .ppt / .xls 老格式暂时只能发到 DeepSeek 通道，这种聊天方式还不行。可以另存为新格式，或切换聊天方式。",
+    "elapsed": 480
+  },
+  "s4TxtRequests": [
+    {
+      "t": 1795851286518,
+      "path": "/v1/chat/completions",
+      "contentType": "application/json",
+      "bodyLen": 200,
+      "hasImagePart": false,
+      "imagePartCount": 0,
+      "imageBase64Len": 0,
+      "hasDocumentText": true,
+      "documentSnippets": [
+        "VR 文本附件测试"
+      ],
+      "hasToolCalls": false,
+      "model": "mock-model",
+      "messageCount": 2,
+      "preview": "{\"model\":\"mock-model\",\"messages\":[{\"role\":\"system\",\"content\":\"You are a helpful assistant.\"},{\"role\":\"user\",\"content\":\"VR TXT 文档测试\\n\\n【文件：vr-note.txt】\\n\\nVR 文本附件测试 note.txt\\n第二行内容。\\n\"}],\"stream\":true}"
+    }
+  ],
+  "keyLenUnchanged": 35,
+  "finalBody": "VR TXT 文档测试 【文件：vr-note.…\n欢迎回来，想从哪里开始？\nvr-report.pdf\nPDF 593 B\nVR PDF 文档测试\nvr-report.pdf 没能读取出文字（可能是扫描件、加密文件或体积过大），请换一份文件，或切换到 DeepSeek 通道让它来解析\nvr-note.txt\nTXT 50 B\nVR TXT 文档测试\n\nMOCK-REPLY 1\n\n发消息或按住说话\n深度思考\n智能搜索\n回答由 AI 生成，仅供参考\nExcel 和 .doc / .ppt / .xls 老格式暂时只能发到 DeepSeek 通道，这种聊天方式还不行。可以另存为新格式，或切换聊天方式。",
+  "restored": {
+    "version": "4.6.6",
+    "providerPref": "deepseek",
+    "providerLocal": "deepseek",
+    "custom": "{}",
+    "keyLen": 35,
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "version": "4.6.4",
+  "s1": {
+    "afterClear": {
+      "appVersion": "4.6.4",
+      "mainScript": "file:///android_asset/chat/static/js/main.6dd69fe1.js",
+      "provider": "deepseek",
+      "keyLen": 0,
+      "href": "file:///android_asset/chat/index.html",
+      "textarea": true
+    },
+    "injection": {
+      "used": "DOM.setFileInputFiles",
+      "nodeId": 34,
+      "nodeIds": 3,
+      "filesInInput": 0
+    },
+    "toasts": [
+      "附件/识图需要 DeepSeek API Key，请到设置 → 数据管理填写。"
+    ],
+    "composer": {
+      "images": [],
+      "cards": []
+    },
+    "send": null,
+    "net": [],
+    "bodyText": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索\n附件/识图需要 DeepSeek API Key，请到设置 → 数据管理填写。",
+    "screenshot": "screenshots/s1-nokey.png"
+  },
+  "s2": {
+    "afterSet": {
+      "appVersion": "4.6.4",
+      "mainScript": "file:///android_asset/chat/static/js/main.6dd69fe1.js",
+      "provider": "deepseek",
+      "keyLen": 22,
+      "href": "file:///android_asset/chat/index.html",
+      "textarea": true
+    },
+    "injection": {
+      "used": "DOM.setFileInputFiles",
+      "nodeId": 34,
+      "nodeIds": 3,
+      "filesInInput": 0
+    },
+    "card": {
+      "composer": {
+        "images": [
+          {
+            "name": "vr-tiny.png",
+            "title": "上传失败",
+            "retryLabel": "删除",
+            "staticLabel": "上传失败",
+            "overlayText": "",
+            "hasSpinner": false
+          }
+        ],
+        "cards": []
+      },
+      "elapsed": 695
+    },
+    "toasts": [],
+    "send": {
+      "label": "发送",
+      "ariaDisabled": "true",
+      "cls": "sendButton-ed6f47 disabled-ed6f47"
+    },
+    "net": [],
+    "titleAttr": {
+      "title": "上传失败",
+      "html": "<div class=\"attachment-ed6f47 attachmentFailed-ed6f47\" title=\"上传失败\"><img src=\"blob:file:///406f2b6f-dee7-4662-8a61-2fd83aa0c998\" alt=\"vr-tiny.png\"><div class=\"failed-ed6f47 failedStatic-ed6f47\" aria-label=\"上传失败\"></div><button type=\"button\" class=\"remove-ed6f47 invalidRemove-ed6f47\" aria-label=\"删除\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.6074 4.40278L8.00975 6.99973L10.6074 9.59739L9.59736 10.6074L6.9997 8.00978L4.40274 10.6074L3.3927 9.59739L5.98966 6.99973L3.3927 4.40278L4.40274 3.39273L6.9997 5.98969L9.59736 3.39273L10.6074 4.40278Z\" fill=\"currentColor\"></path></svg></button></div>"
+    },
+    "afterSendClick": {
+      "clicked": "clicked",
+      "send": {
+        "label": "发送",
+        "ariaDisabled": "true",
+        "cls": "sendButton-ed6f47 disabled-ed6f47"
+      },
+      "net": [],
+      "bodyText": "欢迎回来，想从哪里开始？\n深度思考\n智能搜索",
+      "sessionHint": {
+        "historyRows": 0,
+        "url": "file:///android_asset/chat/index.html"
+      }
+    },
+    "screenshot": "screenshots/s2-fakekey.png"
+  },
+  "realKeyRestored": true,
+  "before": {
+    "appVersion": "4.6.4",
+    "mainScript": "file:///android_asset/chat/static/js/main.6dd69fe1.js",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "href": "file:///android_asset/chat/index.html",
+    "textarea": true
+  },
+  "realKeyLen": 35,
+  "restoreRoundTripOk": true,
+  "afterRestore": {
+    "appVersion": "4.6.4",
+    "mainScript": "file:///android_asset/chat/static/js/main.6dd69fe1.js",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "href": "file:///android_asset/chat/index.html",
+    "textarea": true
+  }
+}

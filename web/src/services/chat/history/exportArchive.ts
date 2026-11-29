@@ -5,6 +5,7 @@ import { BackupError } from './errors.js'
 import { EXPORT_FORMAT_VERSION, type Manifest, type SessionIndexEntry } from './format.js'
 import { INDEX_PATH, MANIFEST_PATH, imagePath, sessionPath } from './paths.js'
 import { toIndexEntry, toSessionFile, type ArchiveConversionStats } from './toArchive.js'
+import { linearizeSession } from './toArchive.js'
 import { ArchiveLimitError } from './zipWriter.js'
 
 /**
@@ -317,8 +318,30 @@ export const exportArchive = async (
         if (!(error instanceof BackupError)) {
           throw error
         }
-        // 单条会话的消息树损坏（旧数据/旧版导入）不拖垮整次导出，导入侧也允许缺会话。
-        skippedSessions += 1
+        /*
+         * 单条会话的消息树损坏（坏 parent/环/旧版数据）：
+         * 先按线性链降级重试，把内容导出出来；仍然失败才跳过。
+         * 这样用户至少能把出问题的会话单独导出反馈，而不是只看到「本地数据可能已损坏」。
+         */
+        try {
+          const repaired = linearizeSession(session)
+          const fallbackStats: ArchiveConversionStats = { invalidTimestamps: 0, invalidValues: 0 }
+          const fallbackData = toSessionFile(
+            repaired,
+            () => null,
+            fallbackStats,
+          )
+          written.add(entry)
+          messages += fallbackData.messages.length
+          await writer.add(entry, json(fallbackData))
+          index.push(toIndexEntry(fallbackData))
+          conversion.invalidTimestamps += fallbackStats.invalidTimestamps
+          conversion.invalidValues += fallbackStats.invalidValues
+          plans[position] = undefined
+          continue
+        } catch {
+          skippedSessions += 1
+        }
       }
     }
     await writer.add(INDEX_PATH, json(index))

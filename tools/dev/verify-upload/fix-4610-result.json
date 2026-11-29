@@ -1,0 +1,234 @@
+{
+  "version": "4.6.10",
+  "before": {
+    "version": "4.6.10",
+    "mainScript": "file:///android_asset/chat/static/js/main.eff6b893.js",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "custom": "{}",
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索\n数据管理\n自定义 API\n导入历史对话\n上传\n导出历史对话\n下载\n可选择部分对话导出\n备份\n删除所有对话\n选择对话\n最近更新\n清空\n置顶\n大一学生复盘与成长建议\n11/28\n置"
+  },
+  "realKeyLen": 35,
+  "A": {
+    "card": {
+      "name": "vr-tiny-9.png",
+      "title": "API Key 无效或已过期，请到设置里更换后重试",
+      "retryLabel": "API Key 无效或已过期，请到设置里更换后重试，点击重试",
+      "staticLabel": null,
+      "overlayText": "API Key 无效或已过期，请到设置里更换后重试",
+      "hasSpinner": false
+    },
+    "elapsedDetail": null,
+    "filesRequests": 2,
+    "statuses": [
+      401,
+      401
+    ],
+    "toasts": []
+  },
+  "B": {
+    "card": {
+      "name": "vr-tiny-10.png",
+      "title": "API Key 无效或已过期，请到设置里更换后重试",
+      "retryLabel": "API Key 无效或已过期，请到设置里更换后重试，点击重试",
+      "staticLabel": null,
+      "overlayText": "API Key 无效或已过期，请到设置里更换后重试",
+      "hasSpinner": false
+    },
+    "fetchAttempts": [
+      {
+        "url": "/anthropic/v1/files",
+        "t": 1795852162957
+      },
+      {
+        "url": "/anthropic/v1/files",
+        "t": 1795852164477
+      }
+    ],
+    "filesRequests": 1
+  },
+  "C": {
+    "inject": {
+      "name": "vr-zero-dt.png",
+      "size": 0
+    },
+    "toasts": [
+      "这个文件是空的（0 字节），换一个文件"
+    ],
+    "composer": {
+      "images": [],
+      "cards": []
+    }
+  },
+  "D": {
+    "inject": {
+      "name": "vr-bad.svg",
+      "size": 46
+    },
+    "toasts": [
+      "这种图片格式不支持（如 SVG/ICO/AVIF），请另存为 JPG/PNG 再上传"
+    ],
+    "composer": {
+      "images": [],
+      "cards": []
+    }
+  },
+  "E": {
+    "sendClick": "clicked",
+    "composer": {
+      "images": [
+        {
+          "name": "vr-tiny.png",
+          "title": "vr-tiny.png",
+          "retryLabel": "删除",
+          "staticLabel": null,
+          "overlayText": "",
+          "hasSpinner": true
+        }
+      ],
+      "cards": []
+    },
+    "toasts": [
+      "还有附件没上传完成或上传失败，等它传完或删掉再发送"
+    ],
+    "messagesRequests": 0,
+    "send": {
+      "label": "发送",
+      "ariaDisabled": "true",
+      "cls": "sendButton-ed6f47 disabled-ed6f47"
+    }
+  },
+  "H4": {
+    "name": "超长中文+emoji 文件名 .png",
+    "card": {
+      "name": "vr-超长中文文件名-附件上传失败复现测试-一二三四五六七八九十😀😀😀😀.png",
+      "title": "API Key 无效或已过期，请到设置里更换后重试",
+      "retryLabel": "API Key 无效或已过期，请到设置里更换后重试，点击重试",
+      "staticLabel": null,
+      "overlayText": "API Key 无效或已过期，请到设置里更换后重试",
+      "hasSpinner": false
+    },
+    "intercepted": 2
+  },
+  "H5": {
+    "name": "30MB 随机内容 .png",
+    "card": {
+      "name": "vr-30mb.png",
+      "title": "API Key 无效或已过期，请到设置里更换后重试",
+      "retryLabel": "API Key 无效或已过期，请到设置里更换后重试，点击重试",
+      "staticLabel": null,
+      "overlayText": "API Key 无效或已过期，请到设置里更换后重试",
+      "hasSpinner": false
+    },
+    "intercepted": 2
+  },
+  "matrix": [
+    {
+      "status": 402,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "账户余额不足（上传文档解析按页计费），充值后重试",
+        "retryLabel": "账户余额不足（上传文档解析按页计费），充值后重试，点击重试",
+        "staticLabel": null,
+        "overlayText": "账户余额不足（上传文档解析按页计费），充值后重试",
+        "hasSpinner": false
+      },
+      "toasts": [],
+      "intercepted": 2
+    },
+    {
+      "status": 408,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "上传超时/太慢，换 Wi-Fi 或网络好一点时重试",
+        "retryLabel": "上传超时/太慢，换 Wi-Fi 或网络好一点时重试，点击重试",
+        "staticLabel": null,
+        "overlayText": "上传超时/太慢，换 Wi-Fi 或网络好一点时重试",
+        "hasSpinner": false
+      },
+      "toasts": [],
+      "intercepted": 2
+    },
+    {
+      "status": 413,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "文件太大，换小一点的文件或先压缩再上传",
+        "retryLabel": "文件太大，换小一点的文件或先压缩再上传，点击重试",
+        "staticLabel": null,
+        "overlayText": "文件太大，换小一点的文件或先压缩再上传",
+        "hasSpinner": false
+      },
+      "toasts": [],
+      "intercepted": 2
+    },
+    {
+      "status": 429,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "上传太频繁被限流，等几十秒再重试",
+        "retryLabel": "上传太频繁被限流，等几十秒再重试，点击重试",
+        "staticLabel": null,
+        "overlayText": "上传太频繁被限流，等几十秒再重试",
+        "hasSpinner": false
+      },
+      "toasts": [],
+      "intercepted": 2
+    },
+    {
+      "status": 503,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "服务器繁忙",
+        "retryLabel": "服务器繁忙，点击重试",
+        "staticLabel": null,
+        "overlayText": "服务器繁忙",
+        "hasSpinner": false
+      },
+      "toasts": [],
+      "intercepted": 2
+    },
+    {
+      "status": 400,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "解析失败",
+        "retryLabel": "删除",
+        "staticLabel": "解析失败",
+        "overlayText": "解析失败",
+        "hasSpinner": false
+      },
+      "toasts": [],
+      "intercepted": 1
+    },
+    {
+      "status": 400,
+      "card": {
+        "name": "vr-tiny.png",
+        "title": "上传失败",
+        "retryLabel": "删除",
+        "staticLabel": "上传失败",
+        "overlayText": "",
+        "hasSpinner": false
+      },
+      "toasts": [
+        "已上传文件数达到上限（1000 个），可 删除文件"
+      ],
+      "intercepted": 1
+    }
+  ],
+  "console": [],
+  "realKeyRestored": true,
+  "afterRestore": {
+    "version": "4.6.10",
+    "mainScript": "file:///android_asset/chat/static/js/main.eff6b893.js",
+    "provider": "deepseek",
+    "keyLen": 35,
+    "custom": "{}",
+    "textarea": true,
+    "body": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+  },
+  "sessionCount": 743,
+  "finalBody": "欢迎回来，想从哪里开始？\n发消息或按住说话\n深度思考\n智能搜索"
+}
