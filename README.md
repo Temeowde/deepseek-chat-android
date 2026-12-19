@@ -4,7 +4,7 @@ DeepSeek Chat（DS Chat）是一款非官方 DeepSeek Android 客户端。从 **
 
 ## 下载
 
-**[下载 v5.0.0-beta.1 APK（全原生公测版）](https://github.com/Temeowde/deepseek-chat-android/releases/download/v5.0.0-beta.1/DeepSeek-Chat-5.0.0-beta.1.apk)** · [v4.7.2（旧版 WebView 稳定版）](https://github.com/Temeowde/deepseek-chat-android/releases/download/v4.7.2/DeepSeek-Chat-4.7.2.apk) · [所有版本](https://github.com/Temeowde/deepseek-chat-android/releases) · [更新记录](CHANGELOG.md)
+**[下载 v5.0.0-beta.1 APK](https://github.com/Temeowde/deepseek-chat-android/releases/download/v5.0.0-beta.1/DeepSeek-Chat-5.0.0-beta.1.apk)** · [v4.7.2（旧版稳定版）](https://github.com/Temeowde/deepseek-chat-android/releases/download/v4.7.2/DeepSeek-Chat-4.7.2.apk) · [所有版本](https://github.com/Temeowde/deepseek-chat-android/releases) · [更新记录](CHANGELOG.md)
 
 支持 Android 8.0 及以上（`arm64-v8a` / `armeabi-v7a`，安装包约 9.9 MB）。可直接覆盖旧版 3.x / 4.x 并无损自动迁移本地数据（**不修改或删除旧版 `app_webview`，保留完整回滚退路**）。公测期间建议升级前先在「设置 → 数据管理」导出或备份一次重要对话。
 
