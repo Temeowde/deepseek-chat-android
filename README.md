@@ -25,7 +25,7 @@
 <summary>校验 5.0.0-beta.1 安装包 · SHA-256</summary>
 
 ```text
-2c957e7a0e050704689dc902391086fffdeaac27361272b711b9cdf56f34154d
+3d561a1dd5ac93b56b1525152354d9d490edeba0ca6936d78476fc55ef2a1dae
 ```
 
 </details>
