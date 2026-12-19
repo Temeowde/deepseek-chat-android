@@ -16,7 +16,7 @@
 
 | 版本 | 适合谁 | 安装包 |
 | --- | --- | --- |
-| **v5.0.0-beta.1** · 最新公测版 | 想试用原生界面、分支树和聊天记录找回 | **[下载 5.0 APK](https://github.com/Temeowde/deepseek-chat-android/releases/download/v5.0.0-beta.1/DeepSeek-Chat-5.0.0-beta.1.apk)** |
+| **v5.0.0-beta.1** · 最新公测版 | 想试用原生界面、分支树和聊天记录找回 | **[国内高速直链](https://cnb.cool/temeowde/deepseek-chat-android/-/releases/download/v5.0.0-beta.1/DeepSeek-Chat-5.0.0-beta.1.apk)** · [GitHub 下载](https://github.com/Temeowde/deepseek-chat-android/releases/download/v5.0.0-beta.1/DeepSeek-Chat-5.0.0-beta.1.apk) |
 | **v4.7.2** · 旧版稳定版 | 仍需导出 CSV、纯文本分享等旧版功能 | [下载 4.7.2 APK](https://github.com/Temeowde/deepseek-chat-android/releases/download/v4.7.2/DeepSeek-Chat-4.7.2.apk) |
 
 两个版本均支持 Android 8.0 及以上。5.0 公测版支持 `arm64-v8a` 和 `armeabi-v7a`。
