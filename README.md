@@ -10,22 +10,22 @@
 
 **DS Chat 5.0 是一款纯原生的非官方 Android 客户端。** 这个版本用 Kotlin 重写了 4.x 的 WebView 客户端，从聊天界面、消息排版到本地存储都采用原生实现。日常启动和聊天不再创建 WebView，只有首次迁移旧数据和登录 DeepSeek 官方网页时会用到它。
 
-在含 10.7 万条消息的本地库中，切换到一段两万条消息的长对话，实测耗时 **23–27 ms**。新版 Release 安装包约 **9.9 MB**。
+在含 10.7 万条消息的本地库中，切换到一段两万条消息的长对话，实测耗时 **23–27 ms**。新版 Release 安装包约 **10.1 MB**。
 
 ## 下载
 
 | 版本 | 适合谁 | 安装包 |
 | --- | --- | --- |
-| **v5.0.0-beta.2.1** · 最新公测版 | 想试用原生界面、分支树和聊天记录找回 | **[国内高速直链](https://cnb.cool/temeowde/deepseek-chat-android/-/releases/download/v5.0.0-beta.2.1/DeepSeek-Chat-5.0.0-beta.2.1.apk)** · [GitHub 下载](https://github.com/Temeowde/deepseek-chat-android/releases/download/v5.0.0-beta.2.1/DeepSeek-Chat-5.0.0-beta.2.1.apk) |
+| **v5.0.0-beta.4** · 最新公测版 | 想试用原生界面、平板大屏适配、分支树与聊天记录找回 | **[国内高速直链](https://cnb.cool/temeowde/deepseek-chat-android/-/releases/download/v5.0.0-beta.4/DeepSeek-Chat-5.0.0-beta.4.apk)** · [GitHub 下载](https://github.com/Temeowde/deepseek-chat-android/releases/download/v5.0.0-beta.4/DeepSeek-Chat-5.0.0-beta.4.apk) |
 | **v4.7.2** · 旧版稳定版 | 仍需导出 CSV、纯文本分享等旧版功能 | [下载 4.7.2 APK](https://github.com/Temeowde/deepseek-chat-android/releases/download/v4.7.2/DeepSeek-Chat-4.7.2.apk) |
 
 两个版本均支持 Android 8.0 及以上。5.0 公测版支持 `arm64-v8a` 和 `armeabi-v7a`。
 
 <details>
-<summary>校验 5.0.0-beta.2.1 安装包 · SHA-256</summary>
+<summary>校验 5.0.0-beta.4 安装包 · SHA-256</summary>
 
 ```text
-e8aaacd76916339b367fcb4d2e0683e7be9988ba80d82c6066c28fad50f823d4
+97cce8b5523b61ebe9869af2c8ea565a07a7559606be8185db8ad340c5d59e01
 ```
 
 </details>
@@ -100,7 +100,7 @@ e8aaacd76916339b367fcb4d2e0683e7be9988ba80d82c6066c28fad50f823d4
 | 切入含 20,358 条消息的会话，当前路径 8,840 条 | 23–27 ms，命中缓存时 5–14 ms |
 | 通过侧栏连续切换 7 次会话 | `Missed Vsync = 0`，`p95 = 14 ms` |
 
-JVM 单元测试 **111/111 通过**。另有 **92 项 Android 仪器化测试**，覆盖历史记录完整性、WorkBuddy 账号池和历史样本。
+JVM 单元测试 **165/165 通过**。另有 **92 项 Android 仪器化测试**，覆盖历史记录完整性、WorkBuddy 账号池和历史样本。
 
 公测期间尤其欢迎反馈日常对话和数据管理问题。提交 [Issue](https://github.com/Temeowde/deepseek-chat-android/issues) 时，请附上复现步骤和「设置 → 帮助与反馈」中复制的版本与设备信息。遇到分支或记录异常，可在找回中心导出不含聊天正文、附件和用户设置的 `DS-structure.zip`，请勿公开上传聊天备份或密钥。
 
